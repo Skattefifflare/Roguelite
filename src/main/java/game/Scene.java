@@ -6,6 +6,11 @@ import graphics.RenderHandler;
 import input.KeyActions;
 import game.enemies.*;
 import input.mouse.*;
+import java.util.Map;
+import game.effects.EffectQueries.*;
+import game.effects.EffectContext;
+import game.effects.EffectQueries;
+import java.util.List;
 
 public final class Scene {
     private RenderHandler rh;
@@ -17,6 +22,7 @@ public final class Scene {
     private Player player;
 
     public Scene(RenderHandler rh){
+
         this.rh = rh;
 
         updateables = new ArrayList<>();
@@ -53,9 +59,27 @@ public final class Scene {
         janitor.setTarget(player);
         sort(janitor);
     }
+    private void addObject(GameObject object){
+        sort(object);
+    }
+
     private void sort(Object object){
         if (object instanceof Updateable u) {updateables.add(u);}
         if (object instanceof Renderable r) {renderables.add(r); rh.queue(r); }
         if (object instanceof Enemy e) {enemies.add(e);}
     }
+
+    private final Map<Class<?>, Object> providers = Map.of(
+        EffectQueries.EnemyQuery.class, (EnemyQuery) () -> List.copyOf(enemies),
+        EffectQueries.PlayerQuery.class, (PlayerQuery) () -> player,
+        EffectQueries.SpawnQuery.class, (SpawnQuery) this::addObject
+    );
+
+    public void wishGranter(EffectContext context){
+        for (var wish : context.queries){
+            context.granted.add(providers.get(wish).getClass()); // might not work
+        }
+    }
+
+
 }
