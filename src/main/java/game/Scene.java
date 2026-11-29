@@ -1,17 +1,14 @@
 package game;
-import java.util.ArrayList;
 import utils.*;
 import input.InputHandler;
 import graphics.RenderHandler;
 import input.KeyActions;
 import game.enemies.*;
 import input.mouse.*;
-import java.util.Map;
 import game.effects.EffectQueries.*;
-import game.effects.EffectContext;
 import game.effects.EffectQueries;
-import java.util.List;
-
+import game.effects.IQuerent;
+import java.util.*;
 public final class Scene {
     private RenderHandler rh;
 
@@ -59,27 +56,31 @@ public final class Scene {
         janitor.setTarget(player);
         sort(janitor);
     }
-    private void addObject(GameObject object){
-        sort(object);
+    private void queueNewObject(GameObject object){
+        // not implemented
     }
 
     private void sort(Object object){
         if (object instanceof Updateable u) {updateables.add(u);}
         if (object instanceof Renderable r) {renderables.add(r); rh.queue(r); }
         if (object instanceof Enemy e) {enemies.add(e);}
+        if (object instanceof IQuerent q) {q.receiveTheGreatWishGranter(this::grant); }
     }
+
 
     private final Map<Class<?>, Object> providers = Map.of(
         EffectQueries.EnemyQuery.class, (EnemyQuery) () -> List.copyOf(enemies),
         EffectQueries.PlayerQuery.class, (PlayerQuery) () -> player,
-        EffectQueries.SpawnQuery.class, (SpawnQuery) this::addObject
+        EffectQueries.SpawnQuery.class, (SpawnQuery) this::queueNewObject // will give an exception. Solve by queueing
     );
-
-    public void wishGranter(EffectContext context){
-        for (var wish : context.queries){
-            context.granted.add(providers.get(wish).getClass()); // might not work
+    private Map<Class<?>, Object> grant(Set<Class<?>> queries) {
+        Map<Class<?>, Object> granted = new HashMap<>();
+        for (Class<?> q : queries) {
+            Object p = providers.get(q);
+            if (p == null) throw new IllegalArgumentException("No provider for " + q);
+            granted.put(q, p);
         }
+        return granted;
     }
-
 
 }
