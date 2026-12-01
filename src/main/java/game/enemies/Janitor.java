@@ -20,6 +20,7 @@ public final class Janitor extends Enemy{
     @Override
     protected final void queueTextures(List<Texture> out) {
         out.add(currentSprite.getCurrentFrame());
+        out.add(healthbar.bar);
     }
 
     @Override
