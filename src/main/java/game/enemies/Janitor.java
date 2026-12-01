@@ -1,8 +1,5 @@
 package game.enemies;
-
 import java.util.List;
-
-import game.GameObject;
 import graphics.Sprite;
 import graphics.Texture;
 import utils.Vector2D;
@@ -11,16 +8,13 @@ public final class Janitor extends Enemy{
     private Sprite idle_sprite;
     private Sprite run_sprite;
     private Sprite currentSprite;
-    GameObject target;
+
 
     public Janitor(Vector2D startpos){
         super(startpos, new Vector2D(3, 3), 100);
         idle_sprite = new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 );
         run_sprite = new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05);
         currentSprite = idle_sprite;
-    }
-    public void setTarget(GameObject target){
-        this.target = target;
     }
 
     @Override

@@ -5,13 +5,17 @@ import utils.Updateable;
 import utils.Vector2D;
 
 public abstract class Enemy extends GameObject implements Updateable{
-    public int hp;
+    public double hp;
     protected final double speed;
+    GameObject target;
 
 
     public Enemy(Vector2D position, Vector2D scale, double speed) {
         super(position, scale);
         this.speed = speed;
+    }
+    public void setTarget(GameObject target){
+        this.target = target;
     }
     protected void move(GameObject target, double delta) {
         Vector2D diff = new Vector2D(target.position.x - position.x, target.position.y - position.y);
@@ -26,5 +30,13 @@ public abstract class Enemy extends GameObject implements Updateable{
         else if (diff.x > 0){
             scale.x = Math.abs(scale.x);
         }
+    }
+
+
+    public void damage(double damage){
+        hp -= damage;
+    }
+    public boolean isDead() {
+        return (hp <= 0) ? true : false;
     }
 }
