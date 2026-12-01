@@ -13,8 +13,6 @@ public abstract class Enemy extends GameObject implements Updateable{
         super(position, scale);
         this.speed = speed;
     }
-<<<<<<< HEAD
-
     protected void move(GameObject target, double delta) {
         Vector2D diff = new Vector2D(target.position.x - position.x, target.position.y - position.y);
         diff.normalize();
@@ -28,14 +26,5 @@ public abstract class Enemy extends GameObject implements Updateable{
         else if (diff.x > 0){
             scale.x = Math.abs(scale.x);
         }
-=======
-    public void setFacing() {
-         facingLeft = (direction.x < 0) ? true : false;
-    }
-    public void update(double delta) {
-    position.x += direction.x * speed * delta;
-    position.y += direction.y * speed * delta;
-    setFacing();
->>>>>>> a77c375db1c46640b8d4776945886f8b0be399f1
     }
 }
