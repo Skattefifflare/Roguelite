@@ -13,13 +13,12 @@ public abstract class Enemy extends GameObject implements Updateable{
         super(position, scale);
         this.speed = speed;
     }
-    public void setFacing(double x, double y) {
-        direction.x = x;
-        direction.y = y;
-        if (x < 0) facingLeft = false;
+    public void setFacing() {
+         facingLeft = (direction.x < 0) ? true : false;
     }
     public void update(double delta) {
     position.x += direction.x * speed * delta;
     position.y += direction.y * speed * delta;
+    setFacing();
     }
 }
