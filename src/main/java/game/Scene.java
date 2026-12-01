@@ -53,6 +53,10 @@ public final class Scene {
         player = new Player();
         sort(player);
 
+        var nerd = new Nerd(new Vector2D( 350, 150));
+        nerd.setTarget(player);
+        sort(nerd);
+
         var janitor = new Janitor(new Vector2D(300, 300));
         janitor.setTarget(player);
         sort(janitor);
