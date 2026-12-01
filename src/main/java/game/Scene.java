@@ -16,6 +16,7 @@ public final class Scene {
     private ArrayList<Renderable> renderables;
     private ArrayList<Enemy> enemies;
 
+
     private Player player;
 
     public Scene(RenderHandler rh){
