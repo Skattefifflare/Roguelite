@@ -3,16 +3,19 @@ package game.enemies;
 import game.GameObject;
 import utils.Updateable;
 import utils.Vector2D;
+import graphics.Texture;
 
 public abstract class Enemy extends GameObject implements Updateable{
     public double hp;
     protected final double speed;
-    GameObject target;
+    protected GameObject target;
+    protected Healthbar healthbar;
 
 
     public Enemy(Vector2D position, Vector2D scale, double speed) {
         super(position, scale);
         this.speed = speed;
+        healthbar = new Healthbar(hp, 3, this.position);
     }
     public void setTarget(GameObject target){
         this.target = target;
@@ -32,9 +35,9 @@ public abstract class Enemy extends GameObject implements Updateable{
         }
     }
 
-
     public void damage(double damage){
         hp -= damage;
+        healthbar.update(-damage);
     }
     public boolean isDead() {
         return (hp <= 0) ? true : false;
