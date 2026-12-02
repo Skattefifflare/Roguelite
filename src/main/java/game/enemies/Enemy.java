@@ -16,7 +16,7 @@ public abstract class Enemy extends GameObject implements Updateable{
         super(position, scale);
         this.hp = hp;
         this.speed = speed;
-        healthbar = new Healthbar(position, hp);
+        healthbar = new Healthbar(position, hp, 30);
     }
     public void setTarget(GameObject target){
         this.target = target;
