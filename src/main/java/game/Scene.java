@@ -68,7 +68,7 @@ public final class Scene {
     private void sort(Object object){
         if (object instanceof Updateable u) {updateables.add(u);}
         if (object instanceof Renderable r) {renderables.add(r); rh.queue(r); }
-        if (object instanceof Enemy e) {enemies.add(e);}
+        if (object instanceof Enemy e) {enemies.add(e); rh.queue(e.healthbar);}
         if (object instanceof IQuerent q) {q.receiveTheGreatWishGranter(this::grant); }
     }
 

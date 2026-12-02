@@ -9,13 +9,14 @@ public abstract class Enemy extends GameObject implements Updateable{
     public double hp;
     protected final double speed;
     protected GameObject target;
-    protected Healthbar healthbar;
+    public Healthbar healthbar;
 
 
-    public Enemy(Vector2D position, Vector2D scale, double speed) {
+    public Enemy(Vector2D position, Vector2D scale, double speed, double hp) {
         super(position, scale);
+        this.hp = hp;
         this.speed = speed;
-        healthbar = new Healthbar(hp, 3, this.position);
+        healthbar = new Healthbar(position, hp);
     }
     public void setTarget(GameObject target){
         this.target = target;
@@ -37,7 +38,6 @@ public abstract class Enemy extends GameObject implements Updateable{
 
     public void damage(double damage){
         hp -= damage;
-        healthbar.update(-damage);
     }
     public boolean isDead() {
         return (hp <= 0) ? true : false;

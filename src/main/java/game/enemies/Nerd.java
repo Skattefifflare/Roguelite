@@ -12,26 +12,26 @@ public class Nerd extends Enemy{
     private Sprite currentSprite;
 
     public Nerd (Vector2D startpos){
-        super(startpos, new Vector2D(3, 3), 750);
+        super(startpos, new Vector2D(3, 3), 750, 50);
         idle_sprite = new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 );
         run_sprite = new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05);
         currentSprite = idle_sprite;
-    } 
+    }
 
     @Override
     protected final void queueTextures(List<Texture> out) {
         out.add(currentSprite.getCurrentFrame());
     }
-    @Override 
-    protected void move(GameObject target, double delta) {  
-        Vector2D diff = new Vector2D(target.position.x - position.x, target.position.y - position.y);              
+    @Override
+    protected void move(GameObject target, double delta) {
+        Vector2D diff = new Vector2D(target.position.x - position.x, target.position.y - position.y);
         diff.normalize();
         position.x -= diff.x * speed * delta;
         position.y -= diff.y * speed * delta;
    }
     @Override
     public void update(double delta){
-       
+
         Vector2D diff = new Vector2D(target.position.x - position.x, target.position.y - position.y);
         if (diff.getLength() > 100)  {
             currentSprite = idle_sprite;
@@ -43,4 +43,3 @@ public class Nerd extends Enemy{
 
         }
     }
-
