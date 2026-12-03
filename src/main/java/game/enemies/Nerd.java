@@ -12,7 +12,7 @@ public class Nerd extends Enemy{
     private Sprite currentSprite;
 
     public Nerd (Vector2D startpos){
-        super(startpos, new Vector2D(3, 3), 750, 50);
+        super(startpos, new Vector2D(3, 3), 200, 50);
         idle_sprite = new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 );
         run_sprite = new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05);
         currentSprite = idle_sprite;
