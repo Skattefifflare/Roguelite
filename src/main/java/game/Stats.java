@@ -1,12 +1,12 @@
 package game;
 
 public class Stats  {
-    private double floorTimer;
-    private int floorEnemiesKilled;
-    private int roomEnemiesKilled;
-    private double roomTimer;
-    private int totalEnemiesKilled;
-    private double totalTimer;
+    private double  floorTimer;
+    private int     floorEnemiesKilled;
+    private int     roomEnemiesKilled;
+    private double  roomTimer;
+    private int     totalEnemiesKilled;
+    private double  totalTimer;
 
     public void update(double deltaSeconds){
         floorTimer += deltaSeconds;
