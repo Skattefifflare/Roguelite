@@ -67,7 +67,7 @@ public final class RenderHandler {
                 transform.translate(-scalePiv.x, -scalePiv.y);
 
                 var color = texture.color;
-                float[] channels = {color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha()};
+                float[] channels = {color.getRed()/255, color.getGreen()/255, color.getBlue()/255, color.getAlpha()/255};
                 float[] offsets = {0,0,0,0};
 
                 BufferedImage tinted = new RescaleOp(channels, offsets, null).filter(texture.image, null);

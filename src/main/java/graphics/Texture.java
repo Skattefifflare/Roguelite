@@ -1,6 +1,7 @@
 package graphics;
 import java.awt.image.BufferedImage;
 import java.awt.Color;
+import java.awt.Graphics2D;
 
 import utils.Vector2D;
 
@@ -14,7 +15,7 @@ public class Texture {
     public Color color;
 
     public Texture(BufferedImage image) {
-        this(image, Color.WHITE);
+        this(image, Color.white);
     }
     public Texture(BufferedImage image, Color color){
         this(image, color, Vector2D.zero());
@@ -32,12 +33,21 @@ public class Texture {
         this(image, color,offset, scale, scalePivot, rotation, new Vector2D(image.getWidth()/2, image.getHeight()/2));
     }
     public Texture(BufferedImage image, Color color, Vector2D offset, Vector2D scale, Vector2D scalePivot, double rotation, Vector2D rotationPivot) {
-        this.image = image;
+        this.image = toArgb(image);
         this.offset = offset;
         this.scale = scale;
         this.scalePivot = scalePivot;
         this.rotation = rotation;
         this.rotationPivot = rotationPivot;
+        this.color = color;
+    }
+    private static BufferedImage toArgb(BufferedImage src) {
+        if (src.getType() == BufferedImage.TYPE_INT_ARGB) return src;
+        BufferedImage dst = new BufferedImage(src.getWidth(), src.getHeight(), BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = dst.createGraphics();
+        g.drawImage(src, 0, 0, null);
+        g.dispose();
+        return dst;
     }
 
     public double getRotation() {return rotation;}
