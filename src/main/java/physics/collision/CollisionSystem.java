@@ -27,6 +27,7 @@ public class CollisionSystem {
     private void entityVsSolid(Entity e){
         AABB box = e.getHitBox();
 
+        //Uniform grid broaphase (maybe change to spatial hash later)
         int minX = (int)Math.floor(box.left() / TILE_SIZE);
         int minY = (int)Math.floor(box.top() / TILE_SIZE);
 
