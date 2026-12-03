@@ -3,6 +3,7 @@ package game.enemies;
 import java.util.List;
 
 import game.GameObject;
+import game.Player;
 import graphics.Sprite;
 import graphics.Texture;
 import utils.Vector2D;
@@ -11,8 +12,8 @@ public final class Janitor extends Enemy{
     private Sprite idle_sprite;
     private Sprite run_sprite;
     private Sprite currentSprite;
-
-    GameObject target;
+    private GameObject target;
+    private final double attackRadius = 30;
 
     public Janitor(Vector2D startpos){
         super(startpos, new Vector2D(3, 3), 200);
@@ -38,18 +39,29 @@ public final class Janitor extends Enemy{
    }
 
 
-    @Override
-    public void update(double delta){
-        Vector2D diff = new Vector2D(target.position.x - position.x, target.position.y - position.y);
-        if (diff.getLength() > 20){
-            diff.normalize();
-            move(diff, delta);
+    public void update(double delta) {
+        if (this.target == null) {
+            this.currentSprite = this.idle_sprite;
+            this.currentSprite.update(delta);
+            return;
+        }
 
-            currentSprite = run_sprite;
+        Vector2D diff = new Vector2D(this.target.position.x - this.position.x, this.target.position.y - this.position.y);
+        double distance = diff.getLength();
+
+        if (distance > 20.0) {
+            diff.normalize();
+            this.setFacing(diff.x, diff.y);
+            this.move(diff, delta);
+            this.currentSprite = this.run_sprite;
+        } else {
+            this.currentSprite = this.idle_sprite;
         }
-        else {
-            currentSprite = idle_sprite;
+
+        if (distance <= this.attackRadius && this.target instanceof Player player) {
+            player.takeDamage(1);
         }
-        currentSprite.update(delta);
+
+        this.currentSprite.update(delta);
     }
 }

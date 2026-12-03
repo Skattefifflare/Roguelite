@@ -12,6 +12,7 @@ public class Game {
     RenderHandler rh;
     Player player;
     Janitor janitor; //maybe remove idk yet
+    Hearts hearts;
 
     public Game() throws InterruptedException, InvocationTargetException {
         System.setProperty("sun.java2d.opengl", "false");
@@ -35,10 +36,13 @@ public class Game {
 
     private void initialize(){
         player = new Player();
-        rh.queue(player);
-        janitor = new Janitor(new Vector2D(150, 50));  //maybe remove
+        janitor = new Janitor(new Vector2D(150, 50)); //maybe remove
+
         janitor.setTarget(player);
+        hearts = new Hearts(player);
+        rh.queue(player);
         rh.queue(janitor);  //maybe remove
+        rh.queue(hearts);
         InputHandler.init(rh.getPanel());
         InputHandler.bindkey("A", KeyActions.moveLeft);
         InputHandler.bindkey("D", KeyActions.moveRight);
