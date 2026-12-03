@@ -18,7 +18,7 @@ public class Healthbar extends GameObject{
         this.maxHp = maxHp;
         bar.scale = new Vector2D(x_scale, 2);
         bar.offset.y = yOffset;
-        bar.scalePivot = new Vector2D(0.5, 0);
+        //bar.scalePivot = new Vector2D(0.5, 0);
     }
     @Override
     protected final void queueTextures(List<Texture> out) {
