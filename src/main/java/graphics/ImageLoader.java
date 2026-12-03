@@ -29,7 +29,7 @@ public class ImageLoader {
         Texture[] tiles = new Texture[tileCount];
 
         int columns = tilemap.getWidth() / tileWidth;
-        System.out.println(tilemap.getWidth() + " : " + tileWidth);
+        
         for (int i = 0; i < tileCount; i++) {
             int x = (i % columns) * tileWidth;
             int y = (i / columns) * tileHeight;
