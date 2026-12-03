@@ -9,6 +9,7 @@ public class Stats  {
     private double roomTimer;
     private int totalEnemiesKilled;
     private double totalTimer;
+    private int coins;
 
     public void update(double deltaSeconds){
         floorTimer += deltaSeconds;
@@ -36,6 +37,10 @@ public class Stats  {
         floorTimer = 0;
         totalTimer = 0;
         totalEnemiesKilled = 0;
+    }
+
+    public int getCoins() {
+        return coins;
     }
 
     public double getFloortimer() {
