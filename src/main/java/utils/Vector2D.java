@@ -29,4 +29,15 @@ public class Vector2D {
     public Vector2D copy(){
         return new Vector2D(x, y);
     }
+
+    public static Vector2D multiply(Vector2D a, Vector2D b){
+        return new Vector2D(a.x*b.x, a.y*b.y);
+    }
+
+    public static Vector2D multiply(Vector2D a, double b){
+        return new Vector2D(a.x*b, a.y*b);
+    }
+    public static Vector2D add(Vector2D a, Vector2D b){
+        return new Vector2D(a.x+b.x, a.y+b.y);
+    }
 }

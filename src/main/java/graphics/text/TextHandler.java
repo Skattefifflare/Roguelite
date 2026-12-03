@@ -34,7 +34,7 @@ public final class TextHandler{
         int baseline = fm.getAscent();
         g.dispose();
 
-        System.out.println("size: "+width+" : "+height+", baseline: "+baseline);
+        
 
         var image = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
         g = image.createGraphics();

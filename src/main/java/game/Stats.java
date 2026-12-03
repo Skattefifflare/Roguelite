@@ -1,7 +1,5 @@
 package game;
 
-import java.util.ArrayList;
-
 public class Stats  {
     private double floorTimer;
     private int floorEnemiesKilled;
@@ -10,6 +8,7 @@ public class Stats  {
     private int totalEnemiesKilled;
     private double totalTimer;
     private int coins;
+
 
     public void update(double deltaSeconds){
         floorTimer += deltaSeconds;

@@ -1,22 +1,22 @@
 package game;
-
-import graphics.Sprite;
-import graphics.Texture;
-import graphics.text.FontSizes;
-import graphics.text.TextHandler;
 import input.InputFacade;
+import graphics.Sprite;
 import input.KeyActions;
 import java.awt.Color;
 import java.util.List;
-import utils.Updateable;
+import geometry.AABB;
+import graphics.Texture;
+import graphics.text.FontSizes;
+import graphics.text.TextHandler;
 import utils.Vector2D;
 
-public class Player extends GameObject implements Updateable {
-    private Sprite idle_sprite = new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2);
-    private Sprite run_sprite = new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05);
+public class Player extends Entity {
+    private Sprite idle_sprite;
+    private Sprite run_sprite;
     private Sprite currentSprite;
+
     private Texture text;
-    private int speed = 250;
+    private double speed;
 
     private int maxHp = 3;
     private int hp = 3;
@@ -24,12 +24,17 @@ public class Player extends GameObject implements Updateable {
     private double hpCoolDownDuration = 1.5;
     private boolean dead = false;
 
-    public Player() {
-        super(new Vector2D(100.0, 100.0), new Vector2D(3.0, 3.0));
-        this.currentSprite = this.idle_sprite;
-        this.text = TextHandler.createTextTexture("hello world", "MinecraftSeven", FontSizes.medium, Color.WHITE);
-        this.text.scale = new Vector2D(0.5, 0.5);
-        this.text.offset.y = -50.0;
+    public Player(){
+        super(new Vector2D(100,100), new Vector2D(3, 3),new AABB(1,100,100,16 *3,16*3));
+        idle_sprite = new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 );
+        run_sprite = new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05);
+        currentSprite = idle_sprite;
+
+        text = TextHandler.createTextTexture("hello world", "MinecraftSeven", FontSizes.medium, Color.WHITE);
+        text.scale = new Vector2D(0.5, 0.5);
+        text.offset.y = -50;
+        speed = 250;
+
     }
 
     public int getHp() {
@@ -45,7 +50,7 @@ public class Player extends GameObject implements Updateable {
     }
 
     public void takeDamage(int amount) {
-        if (this.dead || this.hpCoolDownTimer > 0.0 || amount <= 0) {
+        if (this.dead  || this.hpCoolDownTimer > 0.0 || amount <= 0) {
             return;
         }
 
@@ -64,12 +69,18 @@ public class Player extends GameObject implements Updateable {
         this.text.offset.y = -50.0;
     }
 
+
+
+    @Override
     protected final void queueTextures(List<Texture> out) {
-        out.add(this.currentSprite.getCurrentFrame());
-        out.add(this.text);
+        out.add(currentSprite.getCurrentFrame());
+        out.add(text);
     }
 
+    @Override
     public void update(double delta) {
+        var direction = getDirection();
+
         if (this.hpCoolDownTimer > 0.0) {
             this.hpCoolDownTimer = Math.max(0.0, this.hpCoolDownTimer - delta);
         }
@@ -79,43 +90,62 @@ public class Player extends GameObject implements Updateable {
             return;
         }
 
-        Vector2D direction = this.getDirection();
-        this.move(direction, delta);
 
-        if (direction.getLength() != 0.0) {
-            this.updateSprite(delta, this.run_sprite);
-        } else {
-            this.updateSprite(delta, this.idle_sprite);
-        }
+        super.move(Vector2D.multiply(direction, speed), delta);
 
-        if (direction.x < 0.0) {
-            this.scale.x = -Math.abs(this.scale.x);
-        } else if (direction.x > 0.0) {
-            this.scale.x = Math.abs(this.scale.x);
+        if (direction.getLength() != 0) {
+            updateSprite(delta, run_sprite);
         }
+        else{
+            updateSprite(delta, idle_sprite);
+        }
+        if (direction.x < 0){
+            scale.x = -Math.abs(scale.x);
+        }
+        else if (direction.x > 0) {
+            scale.x = Math.abs(scale.x);
+        }
+        /*
+        idle_spritef (MouseFacade.justClicked(MouseButtons.left)){
+            position.y += 100;
+        }
+        position.x += MouseFacade.getScroll();
+
+        if (MouseFacade.justClicked(MouseButtons.right)){
+            position = MouseFacade.getEventPos(MouseButtons.right);
+        }
+        if (MouseFacade.clicked(MouseButtons.middle)){
+            position = MouseFacade.getMousePos();
+        }
+        */
+
     }
 
-    private Vector2D getDirection() {
+    private Vector2D getDirection(){
         Vector2D direction = new Vector2D(
-                (double) ((InputFacade.pressed(KeyActions.moveRight) ? 1 : 0) - (InputFacade.pressed(KeyActions.moveLeft) ? 1 : 0)),
-                (double) ((InputFacade.pressed(KeyActions.moveDown) ? 1 : 0) - (InputFacade.pressed(KeyActions.moveUp) ? 1 : 0))
+            (InputFacade.pressed(KeyActions.moveRight) ? 1 : 0) - (InputFacade.pressed(KeyActions.moveLeft) ? 1 : 0),
+            (InputFacade.pressed(KeyActions.moveDown) ? 1 : 0) - (InputFacade.pressed(KeyActions.moveUp) ? 1 : 0)
         );
         direction.normalize();
         return direction;
     }
+     /*
+    private void move(Vector2D direction, double delta){
+        position.x += direction.x * speed * delta;
+        position.y += direction.y * speed * delta;
 
-    private void move(Vector2D direction, double delta) {
-        this.position.x += direction.x * (double) this.speed * delta;
-        this.position.y += direction.y * (double) this.speed * delta;
     }
+     */
 
-    private void updateSprite(double delta, Sprite new_sprite) {
-        if (new_sprite != null && this.currentSprite != new_sprite) {
-            this.currentSprite.reset();
-            this.currentSprite = new_sprite;
-            this.currentSprite.update(delta);
-        } else {
-            this.currentSprite.update(delta);
+    private void updateSprite(double delta, Sprite new_sprite){
+        if (new_sprite == null || currentSprite == new_sprite) {
+            currentSprite.update(delta);
+            return;
         }
+
+        currentSprite.reset();
+        currentSprite = new_sprite;
+        currentSprite.update(delta);
     }
+
 }

@@ -1,25 +1,47 @@
 package game.enemies;
-
 import game.GameObject;
-import utils.Updateable;
+import geometry.AABB;
 import utils.Vector2D;
+import game.Entity;
 
-public abstract class Enemy extends GameObject implements Updateable{
-    protected final double speed;
-    protected final Vector2D direction = new Vector2D(0, 0);
-    protected boolean facingLeft = true;
+public abstract class Enemy extends Entity {
+    public          double hp;
+    protected final double speed; //varför final?
+    protected       GameObject target;
+    private         Healthbar healthbar;
 
-    public Enemy(Vector2D position, Vector2D scale, double speed) {
-        super(position, scale);
+
+    public Enemy(Vector2D position, Vector2D scale, double speed, double hp) {
+        super(position, scale ,new AABB(1,100,100,16 *3,16*3));
+        this.hp = hp;
         this.speed = speed;
+
+        healthbar = new Healthbar(new Vector2D(0, -8), hp);
+        addChild(healthbar);
     }
-    public void setFacing(double x, double y) {
-        direction.x = x;
-        direction.y = y;
-        if (x < 0) facingLeft = false;
+
+    public void setTarget(GameObject target){
+        this.target = target;
     }
-    public void update(double delta) {
-    position.x += direction.x * speed * delta;
-    position.y += direction.y * speed * delta;
+
+    protected void enemyMove(GameObject target, double delta) {
+        Vector2D diff = new Vector2D(target.position.x - position.x, target.position.y - position.y);
+        diff.normalize();
+
+        super.move(Vector2D.multiply(diff, speed), delta);
+
+        if (diff.x < 0){
+            scale.x = -Math.abs(scale.x);
+        }
+        else if (diff.x > 0){
+            scale.x = Math.abs(scale.x);
+        }
+    }
+
+    public void damage(double damage){
+        hp -= damage;
+    }
+    public boolean isDead() {
+        return (hp <= 0) ? true : false;
     }
 }
