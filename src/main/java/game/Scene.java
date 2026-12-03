@@ -25,24 +25,21 @@ public final class Scene {
     private Player player;
 
 
-
-
     public Scene(RenderHandler rh){
-
         this.rh = rh;
+        InputHandler.init(rh.getPanel());
+        MouseHandler.init(rh.getPanel());
+        cs = new CollisionSystem(TestGrid.TEST_GRID);
 
         updateables = new ArrayList<>();
         renderables = new ArrayList<>();
         enemies = new ArrayList<>();
         entities = new ArrayList<>();
-        cs = new CollisionSystem(TestGrid.TEST_GRID);
-
-        InputHandler.init(rh.getPanel());
-        MouseHandler.init(rh.getPanel());
 
         setKeyBinds();
         createObjects();
     }
+
     public void update(double delta){
         InputHandler.takeSnapshot();
         MouseHandler.takeSnapshot();
@@ -67,7 +64,6 @@ public final class Scene {
         var nerd = new Nerd(new Vector2D( 350, 150));
         nerd.setTarget(player);
         sort(nerd);
-
 
         for (var i=0; i < 1; i++){
             var janitor = new Janitor(new Vector2D(300+ i*50, 300));
