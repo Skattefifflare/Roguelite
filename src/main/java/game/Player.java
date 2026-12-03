@@ -18,6 +18,12 @@ public class Player extends Entity {
     private Texture text;
     private double speed;
 
+    private int maxHp = 3;
+    private int hp = 3;
+    private double hpCoolDownTimer = 0.0;
+    private double hpCoolDownDuration = 1.5;
+    private boolean dead = false;
+
     public Player(){
         super(new Vector2D(100,100), new Vector2D(3, 3),new AABB(1,100,100,16 *3,16*3));
         //super(new Vector2D(100,100), new Vector2D(3, 3));
@@ -32,6 +38,38 @@ public class Player extends Entity {
 
     }
 
+    public int getHp() {
+        return this.hp;
+    }
+
+    public int getMaxHp() {
+        return this.maxHp;
+    }
+
+    public boolean isDead() {
+        return this.dead;
+    }
+
+    public void takeDamage(int amount) {
+        if (this.dead  || this.hpCoolDownTimer > 0.0 || amount <= 0) {
+            return;
+        }
+
+        this.hp = Math.max(0, this.hp - amount);
+        this.hpCoolDownTimer = this.hpCoolDownDuration;
+
+        if (this.hp == 0) {
+            this.die();
+        }
+    }
+
+    private void die() {
+        this.dead = true;
+        this.text = TextHandler.createTextTexture("DEAD", "MinecraftSeven", FontSizes.medium, Color.RED);
+        this.text.scale = new Vector2D(0.5, 0.5);
+        this.text.offset.y = -50.0;
+    }
+
 
 
     @Override
@@ -43,6 +81,16 @@ public class Player extends Entity {
     @Override
     public void update(double delta) {
         var direction = getDirection();
+
+        if (this.hpCoolDownTimer > 0.0) {
+            this.hpCoolDownTimer = Math.max(0.0, this.hpCoolDownTimer - delta);
+        }
+
+        if (this.dead) {
+            this.updateSprite(delta, this.idle_sprite);
+            return;
+        }
+
 
         super.move(Vector2D.multiply(direction, speed), delta);
 

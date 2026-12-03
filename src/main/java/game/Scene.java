@@ -1,4 +1,5 @@
 package game;
+import graphics.Hearts;
 import utils.*;
 import input.InputHandler;
 import graphics.RenderHandler;
@@ -44,6 +45,7 @@ public final class Scene {
 
     private Player player;
 
+
     public Scene(RenderHandler rh){
 
         this.rh = rh;
@@ -88,14 +90,14 @@ public final class Scene {
         nerd.setTarget(player);
         sort(nerd);
 
+
         for (var i=0; i < 1; i++){
             var janitor = new Janitor(new Vector2D(300+ i*50, 300));
             janitor.setTarget(player);
             sort(janitor);
         }
-
-
-
+        Hearts hearts = new Hearts(player);
+        sort(hearts);
     }
     private void queueNewObject(GameObject object){
         // not implemented
@@ -107,6 +109,7 @@ public final class Scene {
         if (object instanceof Enemy e) {enemies.add(e); rh.queue(e.healthbar);}
         if (object instanceof IQuerent q) {q.receiveTheGreatWishGranter(this::grant); }
         if (object instanceof Entity e) {entities.add(e);}
+
     }
     // todo: dequeue sort method
 
