@@ -1,26 +1,30 @@
 package game;
-import input.InputFacade;
-import graphics.Sprite;
-import input.KeyActions;
 import java.util.List;
+
+import geometry.AABB;
+import graphics.Sprite;
 import graphics.Texture;
+import input.InputFacade;
+import input.KeyActions;
 
 
-public class Player extends GameObject {
+public class Player extends Entity {
     private Sprite idle_sprite;
     private Sprite run_sprite;
     private Sprite currentSprite;
 
 
 
-    private int speed = 250;
+    
     public Player(){
-        super(new Vector2D(100,100), new Vector2D(3, 3));
+        super(new Vector2D(100,100), new Vector2D(3, 3),250,new AABB(1,100,100,16 *3,16*3)); 
+        //super(new Vector2D(100,100), new Vector2D(3, 3)); 
         idle_sprite = new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 );
         run_sprite = new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05);
-
         currentSprite = idle_sprite;
     }
+
+
 
     @Override
     protected final void queueTextures(List<Texture> out) {
@@ -31,7 +35,7 @@ public class Player extends GameObject {
     public void update(double delta) {
         var direction = getDirection();
 
-        move(direction, delta);
+        super.move(direction, delta);
 
         if (direction.getLength() != 0) {
             updateSprite(delta, run_sprite);
@@ -55,10 +59,13 @@ public class Player extends GameObject {
         direction.normalize();
         return direction;
     }
+     /* 
     private void move(Vector2D direction, double delta){
         position.x += direction.x * speed * delta;
         position.y += direction.y * speed * delta;
+        
     }
+     */
 
     private void updateSprite(double delta, Sprite new_sprite){
         if (new_sprite == null || currentSprite == new_sprite) {
