@@ -26,7 +26,6 @@ public class Player extends Entity {
 
     public Player(){
         super(new Vector2D(100,100), new Vector2D(3, 3),new AABB(1,100,100,16 *3,16*3));
-        //super(new Vector2D(100,100), new Vector2D(3, 3));
         idle_sprite = new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 );
         run_sprite = new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05);
         currentSprite = idle_sprite;

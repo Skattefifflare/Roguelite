@@ -11,7 +11,6 @@ public final class Janitor extends Enemy{
     private Sprite idle_sprite;
     private Sprite run_sprite;
     private Sprite currentSprite;
-
     private GameObject target;
     private final double attackRadius = 30;
 

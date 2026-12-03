@@ -13,6 +13,7 @@ public class ImageLoader {
             }
             return ImageIO.read(stream);
         } catch (IOException e) {
+
             System.err.println("Could not read " + name);
             return null;
         }
