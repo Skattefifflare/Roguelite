@@ -19,7 +19,7 @@ public class Healthbar extends GameObject{
         bar = ImageLoader.loadTexture("whitepixel");
         bar.color = Color.red;
         this.maxHp = maxHp;
-        bar.scale = new Vector2D(1, 1);
+        bar.scale = new Vector2D(16, 3);
         //bar.scalePivot = new Vector2D(0, 0);
     }
     @Override

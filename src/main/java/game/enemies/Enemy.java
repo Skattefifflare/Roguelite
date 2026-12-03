@@ -19,7 +19,7 @@ public abstract class Enemy extends Entity {
         //super(position, scale);
         this.hp = hp;
         this.speed = speed;
-        healthbar = new Healthbar(position, hp, -40);
+        healthbar = new Healthbar(position, hp, -50);
 
     }
     public void setTarget(GameObject target){

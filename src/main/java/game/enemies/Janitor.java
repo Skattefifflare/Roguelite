@@ -11,7 +11,7 @@ public final class Janitor extends Enemy{
 
 
     public Janitor(Vector2D startpos){
-        super(startpos, new Vector2D(10, 10), 100, 50);
+        super(startpos, new Vector2D(3, 3), 100, 50);
         idle_sprite = new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 );
         run_sprite = new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05);
         currentSprite = idle_sprite;
