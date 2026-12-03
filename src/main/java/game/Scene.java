@@ -1,8 +1,8 @@
 package game;
-import graphics.Hearts;
 import utils.*;
 import input.InputHandler;
 import graphics.RenderHandler;
+import graphics.Renderable;
 import input.KeyActions;
 import game.enemies.*;
 import input.mouse.*;
@@ -51,9 +51,6 @@ public final class Scene {
             u.update(delta);
         }
         cs.update(entities);
-
-
-
     }
 
     private void setKeyBinds(){
@@ -82,17 +79,21 @@ public final class Scene {
     }
     private void queueNewObject(GameObject object){
         // not implemented
+        // waiting list for objects to be added to scene on next update
     }
 
     private void sort(Object object){
         if (object instanceof Updateable u) {updateables.add(u);}
         if (object instanceof Renderable r) {renderables.add(r); rh.queue(r); }
-        if (object instanceof Enemy e) {enemies.add(e); rh.queue(e.healthbar);}
+        if (object instanceof Enemy e) {enemies.add(e);}
         if (object instanceof IQuerent q) {q.receiveTheGreatWishGranter(this::grant); }
         if (object instanceof Entity e) {entities.add(e);}
-
     }
-    // todo: dequeue sort method
+
+    private void dequeue(Object object){
+        // todo: dequeue sort method for removing objects
+    }
+
 
 
     private final Map<Class<?>, Object> providers = Map.of(
@@ -109,5 +110,4 @@ public final class Scene {
         }
         return granted;
     }
-
 }

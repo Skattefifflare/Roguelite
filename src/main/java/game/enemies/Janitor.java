@@ -53,7 +53,5 @@ public final class Janitor extends Enemy{
             player.takeDamage(1);
         }
         currentSprite.update(delta);
-
-        healthbar.update(position, hp);
     }
 }
