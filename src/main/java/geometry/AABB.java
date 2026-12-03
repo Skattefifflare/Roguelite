@@ -1,5 +1,5 @@
 package geometry;
-import game.Vector2D;
+import utils.Vector2D;
 
 
 //offset, scale, something more? we will see? 

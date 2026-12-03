@@ -26,7 +26,7 @@ public final class Janitor extends Enemy{
     public void update(double delta){
         Vector2D diff = new Vector2D(target.position.x - position.x, target.position.y - position.y);
         if (diff.getLength() > 20){
-            move(target, delta);
+            enemyMove(target, delta);
             currentSprite = run_sprite;
         }
         else {

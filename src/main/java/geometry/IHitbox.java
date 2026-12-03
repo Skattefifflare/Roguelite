@@ -1,5 +1,5 @@
 package geometry;
-import game.Vector2D;
+import utils.Vector2D;
 
 public interface IHitbox {
         boolean contains(Vector2D point);

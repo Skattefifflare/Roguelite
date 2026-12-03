@@ -1,6 +1,6 @@
 package physics.collision;
 
-import game.Vector2D;
+import utils.Vector2D;
 import geometry.AABB;
 
 public class CollisionMath {

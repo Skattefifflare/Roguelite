@@ -23,7 +23,7 @@ public class Nerd extends Enemy{
         out.add(currentSprite.getCurrentFrame());
     }
     @Override
-    protected void move(GameObject target, double delta) {
+    protected void enemyMove(GameObject target, double delta) {
         Vector2D diff = new Vector2D(target.position.x - position.x, target.position.y - position.y);
         diff.normalize();
         position.x -= diff.x * speed * delta;
@@ -44,7 +44,7 @@ public class Nerd extends Enemy{
             currentSprite = idle_sprite;
         }
         else {
-           move(target, delta);
+           enemyMove(target, delta);
            currentSprite = run_sprite;
 
         }

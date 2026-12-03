@@ -1,19 +1,18 @@
 package game;
-
+import utils.Updateable;
+import utils.Vector2D;
 import geometry.AABB;
 
-public abstract class Entity extends GameObject{
+public abstract class Entity extends GameObject implements Updateable {
     protected AABB hitbox;
-    protected double speed;
-    public Entity(Vector2D position,Vector2D scale,double speed,AABB hitbox){
+    public Entity(Vector2D position,Vector2D scale,AABB hitbox){
         super(position, scale);
         this.hitbox = hitbox;
-        this.speed = speed;
     }
 
-    protected void move(Vector2D dir,double delta){
-        double dx = dir.x * speed * delta;
-        double dy = dir.y * speed * delta;
+    protected void move(Vector2D vector,double delta){
+        double dx = vector.x * delta;
+        double dy = vector.y  * delta;
 
         translate(dx,dy);
     }

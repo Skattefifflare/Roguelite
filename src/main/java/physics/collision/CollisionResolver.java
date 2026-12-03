@@ -1,7 +1,7 @@
 package physics.collision;
 
 import game.Entity;
-import game.Vector2D;
+import utils.Vector2D;
 import geometry.AABB;
 
 public class CollisionResolver {

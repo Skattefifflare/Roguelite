@@ -5,6 +5,7 @@ import graphics.RenderHandler;
 import input.KeyActions;
 import game.enemies.*;
 import input.mouse.*;
+import physics.collision.CollisionSystem;
 import game.effects.EffectQueries.*;
 import game.effects.EffectQueries;
 import game.effects.IQuerent;
@@ -15,6 +16,30 @@ public final class Scene {
     private ArrayList<Updateable> updateables;
     private ArrayList<Renderable> renderables;
     private ArrayList<Enemy> enemies;
+    private ArrayList<Entity> entities;
+    CollisionSystem cs;
+
+    private static final int[][] TEST_GRID = {
+    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+    
+};
 
 
     private Player player;
@@ -26,6 +51,8 @@ public final class Scene {
         updateables = new ArrayList<>();
         renderables = new ArrayList<>();
         enemies = new ArrayList<>();
+        entities = new ArrayList<>();
+        cs = new CollisionSystem(TEST_GRID);
 
         InputHandler.init(rh.getPanel());
         MouseHandler.init(rh.getPanel());
@@ -40,6 +67,11 @@ public final class Scene {
         for (var u : updateables){
             u.update(delta);
         }
+        for (var e : entities){
+            cs.update(entities);
+        }
+        
+        
     }
 
     private void setKeyBinds(){
@@ -70,7 +102,9 @@ public final class Scene {
         if (object instanceof Renderable r) {renderables.add(r); rh.queue(r); }
         if (object instanceof Enemy e) {enemies.add(e); rh.queue(e.healthbar);}
         if (object instanceof IQuerent q) {q.receiveTheGreatWishGranter(this::grant); }
+        if (object instanceof Entity e) {entities.add(e);}
     }
+    // todo: dequeue sort method
 
 
     private final Map<Class<?>, Object> providers = Map.of(
