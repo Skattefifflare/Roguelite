@@ -88,9 +88,14 @@ public final class Scene {
         nerd.setTarget(player);
         sort(nerd);
 
-        var janitor = new Janitor(new Vector2D(300, 300));
-        janitor.setTarget(player);
-        sort(janitor);
+        for (var i=0; i < 1; i++){
+            var janitor = new Janitor(new Vector2D(300+ i*50, 300));
+            janitor.setTarget(player);
+            sort(janitor);
+        }
+
+
+
     }
     private void queueNewObject(GameObject object){
         // not implemented

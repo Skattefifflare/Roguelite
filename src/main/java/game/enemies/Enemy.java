@@ -3,6 +3,8 @@ import game.GameObject;
 import geometry.AABB;
 import utils.Vector2D;
 import game.Entity;
+import graphics.ImageLoader;
+import graphics.Texture;
 
 public abstract class Enemy extends Entity {
     public double hp;
@@ -12,12 +14,13 @@ public abstract class Enemy extends Entity {
 
 
     public Enemy(Vector2D position, Vector2D scale, double speed, double hp) {
-            super(position, scale ,new AABB(1,100,100,16 *3,16*3));
+        super(position, scale ,new AABB(1,100,100,16 *3,16*3));
 
         //super(position, scale);
         this.hp = hp;
         this.speed = speed;
-        healthbar = new Healthbar(position, hp, 30);
+        healthbar = new Healthbar(position, hp, -40);
+
     }
     public void setTarget(GameObject target){
         this.target = target;

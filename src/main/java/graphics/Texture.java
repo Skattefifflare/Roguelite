@@ -24,7 +24,7 @@ public class Texture {
         this(image, color, offset, Vector2D.one());
     }
     public Texture(BufferedImage image, Color color, Vector2D offset, Vector2D scale) {
-        this(image, color, offset, scale, new Vector2D(image.getWidth()/2, image.getHeight()));
+        this(image, color, offset, scale, new Vector2D(image.getWidth()/2,0)); //image.getWidth()/2, image.getHeight()
     }
     public Texture(BufferedImage image, Color color, Vector2D offset, Vector2D scale, Vector2D scalePivot) {
         this(image, color,offset, scale, scalePivot, 0);
