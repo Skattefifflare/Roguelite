@@ -29,7 +29,7 @@ public abstract class Enemy extends Entity {
         Vector2D diff = new Vector2D(target.position.x - position.x, target.position.y - position.y);
         diff.normalize();
 
-        super.move(Vector2D.multiply(diff, speed), delta );
+        super.move(Vector2D.multiply(diff, speed), delta);
 
         if (diff.x < 0){
             scale.x = -Math.abs(scale.x);

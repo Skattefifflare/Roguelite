@@ -16,8 +16,6 @@ import game.enemies.*;
 
 public class Game {
     RenderHandler rh;
-    
-    Janitor janitor; //maybe remove idk yet
 
     Scene scene;
 
