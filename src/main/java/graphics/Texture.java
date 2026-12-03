@@ -1,5 +1,6 @@
 package graphics;
 import java.awt.image.BufferedImage;
+import java.awt.Color;
 
 import utils.Vector2D;
 
@@ -10,23 +11,27 @@ public class Texture {
     public Vector2D scalePivot;
     private double rotation;
     public Vector2D rotationPivot;
+    public Color color;
 
     public Texture(BufferedImage image) {
-        this(image, Vector2D.zero());
+        this(image, Color.WHITE);
     }
-    public Texture(BufferedImage image, Vector2D offset) {
-        this(image, offset, Vector2D.one());
+    public Texture(BufferedImage image, Color color){
+        this(image, color, Vector2D.zero());
     }
-    public Texture(BufferedImage image, Vector2D offset, Vector2D scale) {
-        this(image, offset, scale, new Vector2D(image.getWidth()/2, image.getHeight()));
+    public Texture(BufferedImage image, Color color, Vector2D offset) {
+        this(image, color, offset, Vector2D.one());
     }
-    public Texture(BufferedImage image, Vector2D offset, Vector2D scale, Vector2D scalePivot) {
-        this(image, offset, scale, scalePivot, 0);
+    public Texture(BufferedImage image, Color color, Vector2D offset, Vector2D scale) {
+        this(image, color, offset, scale, new Vector2D(image.getWidth()/2, image.getHeight()));
     }
-    public Texture(BufferedImage image, Vector2D offset, Vector2D scale, Vector2D scalePivot, double rotation) {
-        this(image, offset, scale, scalePivot, rotation, new Vector2D(image.getWidth()/2, image.getHeight()/2));
+    public Texture(BufferedImage image, Color color, Vector2D offset, Vector2D scale, Vector2D scalePivot) {
+        this(image, color,offset, scale, scalePivot, 0);
     }
-    public Texture(BufferedImage image, Vector2D offset, Vector2D scale, Vector2D scalePivot, double rotation, Vector2D rotationPivot) {
+    public Texture(BufferedImage image, Color color, Vector2D offset, Vector2D scale, Vector2D scalePivot, double rotation) {
+        this(image, color,offset, scale, scalePivot, rotation, new Vector2D(image.getWidth()/2, image.getHeight()/2));
+    }
+    public Texture(BufferedImage image, Color color, Vector2D offset, Vector2D scale, Vector2D scalePivot, double rotation, Vector2D rotationPivot) {
         this.image = image;
         this.offset = offset;
         this.scale = scale;

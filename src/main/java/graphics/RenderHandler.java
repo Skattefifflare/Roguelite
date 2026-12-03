@@ -1,10 +1,12 @@
 package graphics;
 import java.awt.*;
 import java.awt.geom.AffineTransform;
+import java.awt.image.RescaleOp;
 import java.util.ArrayList;
 import java.util.List;
 import utils.Vector2D;
-import utils.Renderable;;
+import utils.Renderable;
+import java.awt.image.BufferedImage;
 
 
 public final class RenderHandler {
@@ -64,7 +66,13 @@ public final class RenderHandler {
                 transform.scale(scaleX, scaleY);
                 transform.translate(-scalePiv.x, -scalePiv.y);
 
-                graphics.drawImage(texture.image, transform,  null);
+                var color = texture.color;
+                float[] channels = {color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha()};
+                float[] offsets = {0,0,0,0};
+
+                BufferedImage tinted = new RescaleOp(channels, offsets, null).filter(texture.image, null);
+
+                graphics.drawImage(tinted, transform,  null);
             }
         }
     }
