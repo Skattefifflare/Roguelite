@@ -4,19 +4,11 @@ import graphics.Sprite;
 import input.KeyActions;
 import java.awt.Color;
 import java.util.List;
-
 import geometry.AABB;
-import graphics.Sprite;
 import graphics.Texture;
-import input.InputFacade;
-import input.KeyActions;
-
 import graphics.text.FontSizes;
 import graphics.text.TextHandler;
-import input.mouse.MouseFacade;
-import utils.Updateable;
 import utils.Vector2D;
-import input.mouse.MouseButtons;
 
 public class Player extends Entity {
     private Sprite idle_sprite;
@@ -25,10 +17,10 @@ public class Player extends Entity {
 
     private Texture text;
     private double speed;
-    
+
     public Player(){
-        super(new Vector2D(100,100), new Vector2D(3, 3),new AABB(1,100,100,16 *3,16*3)); 
-        //super(new Vector2D(100,100), new Vector2D(3, 3)); 
+        super(new Vector2D(100,100), new Vector2D(3, 3),new AABB(1,100,100,16 *3,16*3));
+        //super(new Vector2D(100,100), new Vector2D(3, 3));
         idle_sprite = new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 );
         run_sprite = new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05);
         currentSprite = idle_sprite;
@@ -90,11 +82,11 @@ public class Player extends Entity {
         direction.normalize();
         return direction;
     }
-     /* 
+     /*
     private void move(Vector2D direction, double delta){
         position.x += direction.x * speed * delta;
         position.y += direction.y * speed * delta;
-        
+
     }
      */
 

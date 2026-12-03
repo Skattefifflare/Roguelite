@@ -4,8 +4,6 @@ import graphics.ImageLoader;
 import graphics.Texture;
 import game.GameObject;
 import java.util.List;
-import java.util.Vector;
-
 import utils.Vector2D;
 
 

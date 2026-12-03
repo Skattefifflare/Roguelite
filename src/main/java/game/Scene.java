@@ -38,7 +38,7 @@ public final class Scene {
     {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
     {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
     {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
-    
+
 };
 
 
@@ -67,11 +67,10 @@ public final class Scene {
         for (var u : updateables){
             u.update(delta);
         }
-        for (var e : entities){
-            cs.update(entities);
-        }
-        
-        
+        cs.update(entities);
+
+
+
     }
 
     private void setKeyBinds(){

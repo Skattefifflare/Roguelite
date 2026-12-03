@@ -1,10 +1,7 @@
 package game.enemies;
-
 import game.GameObject;
 import geometry.AABB;
-import utils.Updateable;
 import utils.Vector2D;
-import graphics.Texture;
 import game.Entity;
 
 public abstract class Enemy extends Entity {
@@ -15,7 +12,7 @@ public abstract class Enemy extends Entity {
 
 
     public Enemy(Vector2D position, Vector2D scale, double speed, double hp) {
-            super(position, scale ,new AABB(1,100,100,16 *3,16*3)); 
+            super(position, scale ,new AABB(1,100,100,16 *3,16*3));
 
         //super(position, scale);
         this.hp = hp;

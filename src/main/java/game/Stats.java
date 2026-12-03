@@ -1,7 +1,5 @@
 package game;
 
-import java.util.ArrayList;
-
 public class Stats  {
     private double floorTimer;
     private int floorEnemiesKilled;

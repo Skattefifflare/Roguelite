@@ -1,18 +1,9 @@
-
 import java.lang.reflect.InvocationTargetException;
-import java.util.List;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
-import game.Player;
 import graphics.RenderHandler;
-import input.InputHandler;
-import input.KeyActions;
-import physics.collision.CollisionSystem;
-import javax.swing.*;
 import game.*;
-import graphics.*;
-import java.lang.reflect.*;
-import game.enemies.*;
+
 
 public class Game {
     RenderHandler rh;
