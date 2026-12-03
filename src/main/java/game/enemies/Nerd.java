@@ -26,8 +26,7 @@ public class Nerd extends Enemy{
     protected void enemyMove(GameObject target, double delta) {
         Vector2D diff = new Vector2D(target.position.x - position.x, target.position.y - position.y);
         diff.normalize();
-        position.x -= diff.x * speed * delta;
-        position.y -= diff.y * speed * delta;
+        super.move(Vector2D.multiply(diff, -speed), delta);
         
         if (diff.x < 0){
             scale.x = -Math.abs(scale.x);
