@@ -47,6 +47,7 @@ public class Hearts extends GameObject {
         for (int i = 0; i < currentHp; i++) {
             Texture heartTex = new Texture(
                     this.heartImage,
+                    Color.white,
                     new Vector2D(i * this.spacing, 0.0),
                     new Vector2D(this.heartScale, this.heartScale),
                     new Vector2D(0.0, 0.0)
