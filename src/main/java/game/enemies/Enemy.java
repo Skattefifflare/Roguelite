@@ -2,20 +2,18 @@ package game.enemies;
 import game.GameObject;
 import geometry.AABB;
 import utils.Vector2D;
-import game.Entity;
+import game.Living;
 
-public abstract class Enemy extends Entity {
-    public          double hp;
-    protected final double speed; //varför final?
+
+public abstract class Enemy extends Living {
+    protected final double speed;
     protected       GameObject target;
     private         Healthbar healthbar;
 
 
     public Enemy(Vector2D position, Vector2D scale, double speed, double hp) {
-        super(position, scale ,new AABB(1,100,100,16 *3,16*3));
-        this.hp = hp;
+        super(position, scale ,new AABB(1,100,100,16 *3,16*3), 30);
         this.speed = speed;
-
         healthbar = new Healthbar(new Vector2D(0, -8), hp);
         addChild(healthbar);
     }
@@ -36,12 +34,5 @@ public abstract class Enemy extends Entity {
         else if (diff.x > 0){
             scale.x = Math.abs(scale.x);
         }
-    }
-
-    public void damage(double damage){
-        hp -= damage;
-    }
-    public boolean isDead() {
-        return (hp <= 0) ? true : false;
     }
 }
