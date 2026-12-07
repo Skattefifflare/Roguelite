@@ -1,28 +1,28 @@
 package game;
 
 public class Stats  {
-    private double floorTimer;
-    private int floorEnemiesKilled;
-    private int roomEnemiesKilled;
-    private double roomTimer;
-    private int totalEnemiesKilled;
-    private double totalTimer;
-    private int coins;
+    private double  floorTimer;
+    public  double  getFloortimer() {return floorTimer;}
+    private int     floorEnemiesKilled;
+    public  int     getFloorEnemiesKilled(){return floorEnemiesKilled;}
+    private int     roomEnemiesKilled;
+    private double  roomTimer;
+    private int     totalEnemiesKilled;
+    public  int     getTotalEnemiesKilled(){return totalEnemiesKilled;}
+    private double  totalTimer;
+    public  double  getTotalTime(){return totalTimer;}
+    private int     coins;
+    public  int     getCoins() {return coins;}
 
-
-    public void update(double deltaSeconds){
-        floorTimer += deltaSeconds;
-        totalTimer += deltaSeconds;
+    public void update(double delta){
+        floorTimer += delta;
+        totalTimer += delta;
     }
 
-    public void kill() {
-        addKills(1);
-    }
+    public void kill() {addKills(1);}
 
     public void addKills(int count) {
-        if (count <= 0) {
-            return;
-        }
+        if (count <= 0) {return;}
         floorEnemiesKilled += count;
         totalEnemiesKilled += count;
     }
@@ -32,30 +32,7 @@ public class Stats  {
         floorTimer = 0;
     }
     public void resetRun() {
-        floorEnemiesKilled = 0;
-        floorTimer = 0;
-        totalTimer = 0;
-        totalEnemiesKilled = 0;
+        floorEnemiesKilled = totalEnemiesKilled = 0;
+        floorTimer = totalTimer =0;
     }
-
-    public int getCoins() {
-        return coins;
-    }
-
-    public double getFloortimer() {
-        return floorTimer;
-    }
-    public int getFloorEnemiesKilled(){
-            return floorEnemiesKilled;
-    }
-
-    public int getTotalEnemiesKilled(){
-        return totalEnemiesKilled;
-    }
-
-    public double getTotalTime(){
-        return totalTimer;
-    }
-
-
 }
