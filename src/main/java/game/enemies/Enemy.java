@@ -1,6 +1,7 @@
 package game.enemies;
 import geometry.AABB;
 import utils.Vector2D;
+import java.util.EnumMap;
 import game.Living;
 import game.Player;
 import graphics.Sprite;
@@ -11,9 +12,10 @@ public abstract class Enemy extends Living {
     protected   Player      player;
     private     Healthbar   healthbar;
     private     EnemyState  currentState;
-    private     Sprite      currentSprite;
+    private     EnemyAnimation      currentAnimation;
+    protected   EnumMap<EnemyAnimation, Sprite>  animations;
 
-    public Enemy(Vector2D pos, Vector2D scale, double speed, double hp, EnemyState currentState, Sprite currentSprite){
+    public Enemy(Vector2D pos, Vector2D scale, double speed, double hp, EnemyState currentState, EnemyAnimation currentAnimation){
         super(
             pos,
             scale,
@@ -22,7 +24,7 @@ public abstract class Enemy extends Living {
         );
         this.speed = speed;
         this.currentState = currentState;
-        this.currentSprite = currentSprite;
+        this.currentAnimation = currentAnimation;
         healthbar = new Healthbar(new Vector2D(0, -8), hp);
         addChild(healthbar);
     }
@@ -34,6 +36,14 @@ public abstract class Enemy extends Living {
     @Override
     public void move(Vector2D vector,double delta){
         super.move(vector, delta);
+    }
+    public void animate(double delta){
+        Sprite.play(delta, animations.get(currentAnimation), null);
+    }
+    public void setAnimation(EnemyAnimation animation){
+        if (!animations.containsKey(animation)){
+            throw new Exception("the enemy does not have the animation: " + animation.name());
+        }
     }
 
     /*
