@@ -37,6 +37,7 @@ public abstract class Enemy extends Living {
     public void move(Vector2D vector,double delta){
         super.move(vector, delta);
     }
+
     public void animate(double delta){
         Sprite.play(delta, animations.get(currentAnimation), null);
     }
@@ -44,6 +45,14 @@ public abstract class Enemy extends Living {
         if (!animations.containsKey(animation)){
             throw new Exception("the enemy does not have the animation: " + animation.name());
         }
+    }
+
+
+    public Player getPlayer(){
+        return player;
+    }
+    public double getspeed() {
+        return speed;
     }
 
     /*
