@@ -35,4 +35,5 @@ public class Sprite {
         current.update(delta);
         return current;
     }
+
 }

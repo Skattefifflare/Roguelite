@@ -1,6 +1,6 @@
 package game.enemies;
-
 import game.GameObject;
+import graphics.Sprite;
 
 
 //Interface för alla states en Enemy kan ha.
@@ -29,7 +29,6 @@ class ChaseState implements EnemyState{
         // Spriteklassen behöver också ändras så att den skickar ut en signal när
         // en hel loop av en animation har kört. (kommer vara användbart för
         // att veta när attacker ska vara klara)
-        e.play(EnemyAnimation.run);
     }
     @Override
     public boolean update(Enemy e, double delta){
