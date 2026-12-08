@@ -98,8 +98,9 @@ class AttackState implements EnemyState {
 
         Player player = e.getPlayer();
         timer += delta;
-        if (timer < 0.3 && !damageDealt) {
+        if (timer > 0.3 && !damageDealt) {
             player.damage(damage);
+            damageDealt = true;
         }
         return timer >= 0.4;
 
