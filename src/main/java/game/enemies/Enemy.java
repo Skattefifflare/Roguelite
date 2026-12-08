@@ -35,7 +35,12 @@ public abstract class Enemy extends Living {
     public void move(Vector2D vector,double delta){
         super.move(vector, delta);
     }
-
+    public Player getPlayer(){
+        return player;
+    }
+    public double getspeed() {
+        return speed;
+    }
     /*
     protected void enemyMove(GameObject target, double delta) {
         Vector2D diff = new Vector2D(target.position.x - position.x, target.position.y - position.y);

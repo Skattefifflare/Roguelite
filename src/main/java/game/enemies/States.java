@@ -1,6 +1,10 @@
 package game.enemies;
+import javax.swing.plaf.TreeUI;
+
 import game.GameObject;
+import game.Player;
 import graphics.Sprite;
+import utils.Vector2D;
 
 
 //Interface för alla states en Enemy kan ha.
@@ -24,6 +28,7 @@ enum EnemyAnimation {idle, run, attack}
 class ChaseState implements EnemyState{
     @Override
     public void startState(Enemy e){
+        e.play(currentAnimation, runAnimation);
         //Enemy behöver public metoder som tillåter state att påverka den,
         // exempelvis en metod play för att ändra Sprite.
         // Spriteklassen behöver också ändras så att den skickar ut en signal när
@@ -32,8 +37,63 @@ class ChaseState implements EnemyState{
     }
     @Override
     public boolean update(Enemy e, double delta){
+        Player player = e.getPlayer();
+        double speed = e.getspeed();
+        Vector2D diff = new Vector2D(player.position.x - e.position.x, player.position.y - e.position.y);
+        diff.normalize();
+        
+        e.move(Vector2D.multiply(diff, speed), delta);
+
+        if (diff.x < 0){
+            e.scale.x = -Math.abs(e.scale.x);
+        }
+        else if (diff.x > 0){
+            e.scale.x = Math.abs(e.scale.x);
+        }
+        e.move(diff, 0);
+
+        if (diff.getLength() > 20){
+            return true;
+        }
+        else return false;
         //här flyttar du in logiken från Janitor som följer spelaren.
         //för Nerd skapar du ett annat interface FleeState.
         // detta tillåter oss att byta beteenden som moduler mellan fiendetyper
+    }
+    class IdleState implements EnemyState{
+        public void startState(Enemy e) {
+        e.play(currentAnimation, idleAnimation);
+        }
+        
+        @Override
+        public boolean update(Enemy e, double delta) {
+        Player player = e.getPlayer();
+        Vector2D diff = new Vector2D(player.position.x - e.position.x, player.position.y - e.position.y);
+        diff.normalize();
+        return (diff.getLength()<20) ? true : false;
+    
+        }
+    }
+    class attackState implements EnemyState{
+        double timer;
+        boolean damageDealt; 
+        double damage = 1;
+        @Override
+        public void startState(Enemy e) {
+            timer = 0;
+            damageDealt = false;
+            e.play(currentAnimation, attackAnimation)
+            
+        }
+        @Override
+        public boolean update(Enemy e, double delta) {
+            Player player = e.getPlayer();
+            timer+=delta;
+            if (timer<0.3 && !damageDealt){
+                player.damage(damage);
+            } 
+            return timer >= 0.4;
+
+        }
     }
 }
