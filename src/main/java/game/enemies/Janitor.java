@@ -1,6 +1,5 @@
 package game.enemies;
 import java.util.List;
-
 import game.GameObject;
 import game.Player;
 import graphics.Sprite;

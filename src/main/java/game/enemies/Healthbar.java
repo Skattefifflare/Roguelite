@@ -3,7 +3,6 @@ package game.enemies;
 import graphics.ImageLoader;
 import graphics.Texture;
 import game.GameObject;
-
 import java.awt.Color;
 import java.util.List;
 import utils.Vector2D;

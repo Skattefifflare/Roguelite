@@ -1,27 +1,37 @@
 package game.enemies;
-import game.GameObject;
 import geometry.AABB;
 import utils.Vector2D;
 import game.Living;
+import game.Player;
+import graphics.Sprite;
 
 
 public abstract class Enemy extends Living {
-    protected final double speed;
-    protected       GameObject target;
-    private         Healthbar healthbar;
+    protected   double      speed;
+    protected   Player      player;
+    private     Healthbar   healthbar;
+    private     EnemyState  currentState;
+    private     Sprite      currentSprite;
 
-
-    public Enemy(Vector2D position, Vector2D scale, double speed, double hp) {
-        super(position, scale ,new AABB(1,100,100,16 *3,16*3), 30);
+    public Enemy(Vector2D pos, Vector2D scale, double speed, double hp, EnemyState currentState, Sprite currentSprite){
+        super(
+            pos,
+            scale,
+            new AABB(1, pos.x, pos.y, 16*3, 16*3), //magic nums :(
+            30
+        );
         this.speed = speed;
+        this.currentState = currentState;
+        this.currentSprite = currentSprite;
         healthbar = new Healthbar(new Vector2D(0, -8), hp);
         addChild(healthbar);
     }
 
-    public void setTarget(GameObject target){
-        this.target = target;
+    public void setTarget(Player player){
+        this.player = player;
     }
 
+    /*
     protected void enemyMove(GameObject target, double delta) {
         Vector2D diff = new Vector2D(target.position.x - position.x, target.position.y - position.y);
         diff.normalize();
@@ -35,4 +45,5 @@ public abstract class Enemy extends Living {
             scale.x = Math.abs(scale.x);
         }
     }
+    */
 }

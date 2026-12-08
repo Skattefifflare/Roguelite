@@ -2,11 +2,10 @@ package geometry;
 import utils.Vector2D;
 
 
-//offset, scale, something more? we will see? 
+//offset, scale, something more? we will see?
 
 public final class AABB implements IHitbox{
     public double x,y,w,h;
-;
 
 
     public AABB(int scale,double x,double y, double width, double height ){
