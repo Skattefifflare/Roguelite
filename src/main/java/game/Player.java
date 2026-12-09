@@ -10,13 +10,15 @@ import graphics.text.FontSizes;
 import graphics.text.TextHandler;
 import utils.Vector2D;
 
-public class Player extends Entity {
+public class Player extends Entity implements PickupCollector {
     private Sprite idle_sprite;
     private Sprite run_sprite;
     private Sprite currentSprite;
 
     private Texture text;
     private double speed;
+
+    private int coins;
 
     private int maxHp = 3;
     private int hp = 3;
@@ -35,6 +37,12 @@ public class Player extends Entity {
         text.offset.y = -50;
         speed = 250;
 
+    }
+
+    public int getCoins(){return coins;}
+
+    public void collectCoins(Coins coin){
+        if(!isDead()){ coins += coin.getTotalValue();}
     }
 
     public int getHp() {
