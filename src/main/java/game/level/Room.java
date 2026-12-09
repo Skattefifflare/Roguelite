@@ -1,4 +1,5 @@
-package game;
+package game.level;
+import game.*;
 import utils.*;
 import java.util.List;
 import graphics.*;
@@ -13,6 +14,12 @@ public class Room extends GameObject {
 
     public Room(){
         super(Vector2D.zero(), Vector2D.one());
+        grid = new int[15][10];
+    }
+
+    public void addObstacle(Obstacle obstacle, Vector2D coordinate){
+        obstacles.put(obstacle, coordinate);
+        addChild(obstacle);
     }
 
     @Override
