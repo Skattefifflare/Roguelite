@@ -1,37 +1,44 @@
 package game.projectile;
+import utils.Vector2D;
 
 public class ShootingComponent {
+ 
+    private  final WeaponStats stats;
 
-    private final BulletPool bulletPool; // get sent this from somewhere
-    private  final BulletStats stats;
+    private double cooldown = 0;
 
-    private double cooldown; //for storing temp time between shots?
-
-    public ShootingComponent(BulletPool bulletpool, BulletStats stats){
-        this.bulletPool = bulletpool;
+    public ShootingComponent(WeaponStats stats){
         this.stats = stats;
     }
 
-    //
     public void update(double dt){
-        cooldown -= dt;
-
-        
+        if(cooldown > 0){
+            cooldown -= dt;
+        }
     }
 
-    public void shoot(double dt){
+    //todo: ADD distance calculation between two points
+
+    public void shoot(Vector2D pos1, Vector2D pos2){
 
         if(cooldown > 0) return;
-
         
-        Bullet bullet = bulletPool.getBullet();
+        Bullet bullet = BulletPool.getBullet();
 
-        bullet.activate(); //appropriate fields maybe some kind of dir * dt * speed ?
-        // run positional update
+        //Creates direction vector
+        Vector2D dir = new Vector2D(pos2.x - pos1.x, pos2.y - pos1.y);
+        dir.normalize();
+
+        //sets init pos and target vector
+        bullet.init(pos1, dir, stats);
+
 
         cooldown = stats.firerate; // reset shoot cooldown
     }
 
-    //TODO: implement some kind of UI component to visualise bullets left and reload time
+    //useful for entitiy systems
+    public boolean canShoot(){
+        return cooldown <= 0;
+    }
     
 }

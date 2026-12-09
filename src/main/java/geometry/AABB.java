@@ -21,8 +21,10 @@ public final class AABB implements IHitbox{
     public double right() { return x + w;}
     public double bottom() { return y + h;}
 
+
     public Vector2D getCenter(){ return new Vector2D(right() / 2, bottom() / 2);}
 
+    @Override
     public void setPosition(Vector2D oPos){
         this.x = oPos.x;
         this.y = oPos.y;
