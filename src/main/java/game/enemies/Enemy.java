@@ -1,47 +1,74 @@
 package game.enemies;
-import game.GameObject;
 import geometry.AABB;
 import utils.Vector2D;
-import game.Entity;
-
-public abstract class Enemy extends Entity {
-    public          double hp;
-    protected final double speed; //varför final?
-    protected       GameObject target;
-    private         Healthbar healthbar;
+import java.util.EnumMap;
+import game.*;
+import graphics.Sprite;
 
 
-    public Enemy(Vector2D position, Vector2D scale, double speed, double hp) {
-        super(position, scale ,new AABB(1,100,100,16 *3,16*3));
-        this.hp = hp;
+public abstract class Enemy extends Living {
+    protected   double      speed;
+    protected   Player      player;
+    private     Healthbar   healthbar;
+    protected   EnemyState  currentState;
+    private     EnemyState  previousState;
+    protected   boolean     stateDone;
+
+    protected   EnemyAnimation currentAnimation;
+    protected   EnumMap<EnemyAnimation, Sprite> animations;
+
+    public Enemy(Vector2D pos, Vector2D scale, double speed, double hp, EnemyState currentState){
+        super(
+            pos,
+            scale,
+            new AABB(1, pos.x, pos.y, 16*3, 16*3), //magic nums :(
+            30
+        );
         this.speed = speed;
-
+        this.currentState = currentState;
         healthbar = new Healthbar(new Vector2D(0, -8), hp);
         addChild(healthbar);
     }
 
-    public void setTarget(GameObject target){
-        this.target = target;
+    public final void setTarget(Player player){
+        this.player = player;
     }
 
-    protected void enemyMove(GameObject target, double delta) {
-        Vector2D diff = new Vector2D(target.position.x - position.x, target.position.y - position.y);
-        diff.normalize();
-
-        super.move(Vector2D.multiply(diff, speed), delta);
-
-        if (diff.x < 0){
-            scale.x = -Math.abs(scale.x);
+    @Override
+    public void update(double delta){
+        if (currentState != previousState){
+            if (previousState != null) previousState.endState(this);
+            previousState = currentState;
+            currentState.startState(this);
         }
-        else if (diff.x > 0){
-            scale.x = Math.abs(scale.x);
-        }
+        stateDone = currentState.update(this, delta);
     }
 
-    public void damage(double damage){
-        hp -= damage;
+
+    @Override
+    public void move(Vector2D vector,double delta){
+        super.move(vector, delta);
     }
-    public boolean isDead() {
-        return (hp <= 0) ? true : false;
+
+    public void animate(double delta){
+        Sprite.play(delta, animations.get(currentAnimation), null);
+    }
+    public void setAnimation(EnemyAnimation animation){
+        if (!animations.containsKey(animation)){
+            throw new IllegalArgumentException("the enemy does not have the animation: " + animation.name());
+        }
+        currentAnimation = animation;
+    }
+
+
+    public Player getPlayer(){
+        return player;
+    }
+    public double getspeed() {
+        return speed;
+    }
+
+    public Vector2D getPlayerDiff(){
+        return new Vector2D(player.position.x - position.x, player.position.y - position.y);
     }
 }

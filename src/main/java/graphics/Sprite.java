@@ -25,4 +25,15 @@ public class Sprite {
     public Texture getFrame(int index){
         return frames[index];
     }
+
+
+    public static Sprite play(double delta, Sprite current, Sprite next) {
+        if (next != null && next != current) {
+            current.reset();
+            current = next;
+        }
+        current.update(delta);
+        return current;
+    }
+
 }
