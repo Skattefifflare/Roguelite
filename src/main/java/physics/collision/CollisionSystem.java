@@ -4,6 +4,7 @@ import java.util.List;
 
 import game.Entity;
 import geometry.AABB;
+import utils.Vector2D;
 
 
 public class CollisionSystem {
@@ -17,7 +18,7 @@ public class CollisionSystem {
         this.grid = grid;
     }
 
-    public void update(List<Entity> entities){ 
+    public void update(List<Entity> entities){
 
         for(Entity entity : entities){
             entityVsSolid(entity);
@@ -47,7 +48,7 @@ public class CollisionSystem {
                     continue;
                 }
 
-                AABB tile  = new AABB(1, x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+                AABB tile  = new AABB(Vector2D.one(), x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
 
                 if(CollisionDetector.intersects(e.getHitBox(),tile)){
                     CollisionResolver.update(e, tile);

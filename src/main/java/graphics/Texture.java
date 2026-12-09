@@ -53,4 +53,7 @@ public class Texture {
     public double getRotation() {return rotation;}
     public void setRotation(double radians) {rotation = radians % (2 * Math.PI);}
     public void rotate(double radians) {rotation = (rotation + radians % (2*Math.PI));}
+    public Vector2D getSize(){
+        return new Vector2D(image.getWidth(), image.getHeight());
+    }
 }
