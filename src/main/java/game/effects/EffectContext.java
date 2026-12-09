@@ -7,12 +7,12 @@ import game.*;
 // a set of queries, i.e. what the effect would like to
 // know about or do to the world outside it.
 public class EffectContext{
-    public GameObject source, target; // change to correct type later
+    public Living source, target; // change to correct type later
 
     private Map<Class<?>, Object> capabilities;
 
 
-    public EffectContext(GameObject source,GameObject target,Map<Class<?>, Object> capabilities){
+    public EffectContext(Living source,Living target,Map<Class<?>, Object> capabilities){
         this.source = source;
         this.target = target;
         this.capabilities = capabilities;

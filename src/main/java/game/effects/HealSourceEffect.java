@@ -16,7 +16,7 @@ public class HealSourceEffect implements IEffect {
         if (timer >= 1){
             timer = 0;
             seconds--;
-            //world.source().hp += healAmount;
+            world.source.damage(-1);
         }
     }
     @Override

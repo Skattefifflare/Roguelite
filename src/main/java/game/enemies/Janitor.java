@@ -1,56 +1,45 @@
 package game.enemies;
-import java.util.List;
-
-import game.GameObject;
-import game.Player;
-import graphics.Sprite;
-import graphics.Texture;
+import java.util.*;
+import graphics.*;
 import utils.Vector2D;
 
 public final class Janitor extends Enemy{
-    private Sprite idle_sprite;
-    private Sprite run_sprite;
-    private Sprite currentSprite;
-    private GameObject target;
-    private final double attackRadius = 30;
+
+    private double attackRadius = 30;
+    private double chaseRadius = 300;
 
     public Janitor(Vector2D startpos){
-        super(startpos, new Vector2D(3, 3), 100, 50);
-        idle_sprite = new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 );
-        run_sprite = new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05);
-        currentSprite = idle_sprite;
-    }
-
-    public void setTarget(GameObject target) {
-        this.target = target;
+        super(
+            startpos,
+            new Vector2D(3, 3),
+            100,
+            50,
+            new IdleState()
+        );
+        animations = new EnumMap<>(Map.of(
+            EnemyAnimation.idle, new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 ),
+            EnemyAnimation.run, new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05),
+            EnemyAnimation.attack, new Sprite("BIRDMANATTACK", 16, 16, 8, 0.05)
+        ));
     }
 
     @Override
     protected final void queueTextures(List<Texture> out) {
-        out.add(currentSprite.getCurrentFrame());
+        out.add(animations.get(currentAnimation).getCurrentFrame());
     }
 
     @Override
     public void update(double delta){
-
-        if (this.target == null) {
-            this.currentSprite = this.idle_sprite;
-            this.currentSprite.update(delta);
-            return;
+        if (currentState instanceof IdleState){
+            if (getPlayerDiff().getLength() < chaseRadius) currentState = new ChaseState();
         }
-
-        Vector2D diff = new Vector2D(target.position.x - position.x, target.position.y - position.y);
-        if (diff.getLength() > 20){
-            enemyMove(target, delta);
-            currentSprite = run_sprite;
+        else if (currentState instanceof ChaseState){
+            if (getPlayerDiff().getLength() < attackRadius) currentState = new AttackState();
+            else if (getPlayerDiff().getLength() > chaseRadius) currentState = new IdleState();
         }
-        else {
-            currentSprite = idle_sprite;
+        else if (currentState instanceof AttackState){
+            if (stateDone) currentState = new ChaseState();
         }
-
-        if (diff.getLength() <= this.attackRadius && this.target instanceof Player player) {
-            player.takeDamage(1);
-        }
-        currentSprite.update(delta);
+        super.update(delta);
     }
 }
