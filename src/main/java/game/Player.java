@@ -34,7 +34,6 @@ public class Player extends Entity {
         text.scale = new Vector2D(0.5, 0.5);
         text.offset.y = -50;
         speed = 250;
-
     }
 
     public int getHp() {

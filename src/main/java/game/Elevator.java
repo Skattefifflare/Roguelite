@@ -1,11 +1,5 @@
 package game;
-
 import graphics.Texture;
-import graphics.text.FontSizes;
-import graphics.text.TextHandler;
-
-import java.awt.*;
-import java.util.HashMap;
 import java.util.List;
 
 public class Elevator {
@@ -62,12 +56,9 @@ public class Elevator {
     }
 
     public StatSummary getTotalStats() {
-
         return new StatSummary(gameStats.getTotalTime(), gameStats.getTotalEnemiesKilled());
     }
     protected final void queueTextures(List<Texture> out) {
         out.add(this.text);
     }
 }
-
-
