@@ -1,53 +1,40 @@
 package game;
 import utils.*;
-import input.InputHandler;
-import graphics.RenderHandler;
-import graphics.Renderable;
-import input.KeyActions;
+import input.*;
+import graphics.*;
 import game.enemies.*;
 import input.mouse.*;
 import physics.collision.CollisionSystem;
-import game.effects.EffectQueries.*;
-import game.effects.EffectQueries;
-import game.effects.IQuerent;
+import game.effects.*;
 import java.util.*;
+import game.level.*;
 
 
-public final class Scene {
+public final class LevelHandler {
     private RenderHandler   rh;
-    private CollisionSystem cs;
-
-    private ArrayList<Updateable>   updateables;
-    private ArrayList<Renderable>   renderables;
-    private ArrayList<Enemy>        enemies;
-    private ArrayList<Entity>       entities;
 
     private Player player;
+    private Room room1;
 
-
-    public Scene(RenderHandler rh){
+    public LevelHandler(RenderHandler rh){
         this.rh = rh;
         InputHandler.init(rh.getPanel());
         MouseHandler.init(rh.getPanel());
-        cs = new CollisionSystem(TestGrid.TEST_GRID);
-
-        updateables = new ArrayList<>();
-        renderables = new ArrayList<>();
-        enemies = new ArrayList<>();
-        entities = new ArrayList<>();
-
         setKeyBinds();
-        createObjects();
+
+        player = new Player();
+        Hearts hearts = new Hearts(player);
+
+        room1 = new Room();
+        room1.spawnPlayer(player);
     }
 
     public void update(double delta){
         InputHandler.takeSnapshot();
         MouseHandler.takeSnapshot();
 
-        for (var u : updateables){
-            u.update(delta);
-        }
-        cs.update(entities);
+        room1.update(delta);
+
     }
 
     private void setKeyBinds(){
@@ -57,39 +44,19 @@ public final class Scene {
         InputHandler.bindkey("S", KeyActions.moveDown);
     }
 
-    private void createObjects(){
-        player = new Player();
-        sort(player);
 
-        var nerd = new Nerd(new Vector2D( 350, 150));
-        nerd.setTarget(player);
-        sort(nerd);
-
-        for (var i=0; i < 1; i++){
-            var janitor = new Janitor(new Vector2D(300+ i*50, 300));
-            janitor.setTarget(player);
-            sort(janitor);
-        }
-        Hearts hearts = new Hearts(player);
-        sort(hearts);
-    }
     private void queueNewObject(GameObject object){
         // not implemented
         // waiting list for objects to be added to scene on next update
     }
 
     private void sort(Object object){
-        if (object instanceof Updateable u) {updateables.add(u);}
-        if (object instanceof Renderable r) {renderables.add(r); rh.queue(r); }
-        if (object instanceof Enemy e) {enemies.add(e);}
         if (object instanceof IQuerent q) {q.receiveTheGreatWishGranter(this::grant); }
-        if (object instanceof Entity e) {entities.add(e);}
     }
 
     private void dequeue(Object object){
         // todo: dequeue sort method for removing objects
     }
-
 
 
     private final Map<Class<?>, Object> providers = Map.of(
