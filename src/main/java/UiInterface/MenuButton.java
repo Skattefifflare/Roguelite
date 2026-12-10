@@ -10,55 +10,57 @@ import input.mouse.MouseButtons;
 import utils.Vector2D;
 import java.util.List;
 
-public abstract class MenuButton extends GameObject{
-    private AABB bounds;
-    private Texture texture;
-    
+public abstract class MenuButton extends GameObject {
+    protected AABB bounds;
+    protected Texture texture;
 
     private boolean hovered = false;
     private boolean pressed = false;
 
-
-
-    public MenuButton(Vector2D localPos, Vector2D worldPos, Vector2D size, String textureName) {
-        super(localPos, new Vector2D(1, 1));
-        this.bounds = new AABB(1, worldPos.x, worldPos.y, size.x, size.y);
-        texture = ImageLoader.loadTexture(textureName);
-        texture.scale = new Vector2D(size.x, size.y);
-    }
+    public MenuButton(Vector2D pos, Vector2D scale, String textureName) {
+    super(pos, Vector2D.one());
+    texture = ImageLoader.loadTexture(textureName);
+    texture.scale = scale;
+    texture.scalePivot = Vector2D.zero();
+    this.bounds = new AABB(scale, pos, texture.image.getWidth(), texture.image.getHeight());
+}
 
     protected abstract void onClick();
 
     protected abstract void whileHovered();
 
-        public boolean updateInput() {
+    public boolean updateInput() {
         hovered = bounds.contains(MouseFacade.getMousePos());
         boolean clicked = false;
 
-        if (hovered){
+        if (hovered) {
             whileHovered();
         }
-
-
 
         if (hovered && MouseFacade.justClicked(MouseButtons.left)) {
             pressed = true;
         }
-      
+
         if (MouseFacade.justReleased(MouseButtons.left)) {
-        clicked = pressed && hovered;
-        pressed = false;
+            clicked = pressed && hovered;
+            pressed = false;
         }
-        if (clicked){
+        if (clicked) {
             onClick();
         }
         return clicked;
     }
-    public Texture getTexture() {
-        return texture;
+
+    public double getWidth() {
+        return texture.image.getWidth() * texture.scale.x * getScale().x;
     }
+
+    public double getHeight() {
+        return texture.image.getHeight() * texture.scale.y * getScale().y;
+    }
+
     @Override
-    public void queueTextures(List<Texture> out) { 
-        out.add(texture); 
+    public void queueTextures(List<Texture> out) {
+        out.add(texture);
     }
-}   
+}

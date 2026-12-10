@@ -8,26 +8,35 @@ import graphics.text.FontSizes;
 import graphics.text.TextHandler;
 import utils.Vector2D;
 
-public class textButton extends MenuButton {
-    Texture startText;
-    public textButton(Vector2D localPos, Vector2D worldPos, Vector2D size, String label) {
-            super(localPos, worldPos, size, "whitepixel");
-            startText = TextHandler.createTextTexture(label, "MinecraftSeven", FontSizes.large, Color.RED);
-        }
-       
-        @Override
-        protected void onClick() {
-            System.out.println("start");
-        }
+public class TextButton extends MenuButton {
+    private Texture startText;
+    private final Runnable action;
 
-        @Override
-        protected void whileHovered() {
+    public TextButton(Vector2D pos, Vector2D scale, String label, String textureName, Runnable action) {
+        super(pos, scale, textureName);
+        this.action = action;
+
+        if (!label.isEmpty()) {
+            startText = TextHandler.createTextTexture(label, "MinecraftSeven", FontSizes.large, Color.BLACK);
+            startText.offset = new Vector2D(
+                    (getWidth() - startText.image.getWidth()) / 2.0,
+                    (getHeight() - startText.image.getHeight()) / 2.0);
         }
-        @Override
-        public void queueTextures(List<Texture> out) { 
-            out.add(getTexture());
-            out.add(startText); 
-            
-            
-        }
+    }
+
+    @Override
+    protected void onClick() {
+        action.run();
+    }
+
+    @Override
+    protected void whileHovered() {
+    }
+
+    @Override
+    public void queueTextures(List<Texture> out) {
+        out.add(texture);
+        if (startText != null)
+            out.add(startText);
+    }
 }
