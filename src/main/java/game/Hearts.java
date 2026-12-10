@@ -8,10 +8,10 @@ import utils.Vector2D;
 public class Hearts extends GameObject {
     private final Player    player;
     private final Texture   heart;
-    private final double    padding = 40;
+    private final double    padding = 80;
 
     public Hearts(Player player) {
-        super(new Vector2D(16, 16), new Vector2D(5, 5));
+        super(new Vector2D(16, 16), new Vector2D(7, 7));
         this.player = player;
         this.heart = ImageLoader.loadTexture("heart"); //ImageLoader tar redan hand om att skapa texturer.
     }

@@ -55,10 +55,14 @@ public class Player extends Living {
         super.move(Vector2D.multiply(direction, speed), delta);
 
         if (direction.getLength() != 0) {currentSprite = Sprite.play(delta, currentSprite, spriteRun);}
-        else{currentSprite = Sprite.play(delta, spriteIdle, currentSprite);}
+        else{currentSprite = Sprite.play(delta, currentSprite, spriteIdle);}
 
         if (direction.x < 0){scale.x = -Math.abs(scale.x);}
         else if (direction.x > 0) {scale.x = Math.abs(scale.x);}
+    }
+    public void forceMove(double delta){
+        currentSprite = Sprite.play(delta, currentSprite, spriteRun);
+        super.move(Vector2D.multiply(new Vector2D(1, 0), speed/2), delta);
     }
 
     private Vector2D getDirection(){

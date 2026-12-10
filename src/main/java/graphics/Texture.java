@@ -41,6 +41,11 @@ public class Texture {
         this.rotationPivot = rotationPivot;
         this.color = color;
     }
+
+    public Texture(Texture texture) {
+        this(texture.image, texture.color, texture.offset.copy(), texture.scale.copy(),
+             texture.scalePivot.copy(), texture.rotation, texture.rotationPivot.copy());
+    }
     private static BufferedImage toArgb(BufferedImage src) {
         if (src.getType() == BufferedImage.TYPE_INT_ARGB) return src;
         BufferedImage dst = new BufferedImage(src.getWidth(), src.getHeight(), BufferedImage.TYPE_INT_ARGB);
@@ -56,4 +61,5 @@ public class Texture {
     public Vector2D getSize(){
         return new Vector2D(image.getWidth(), image.getHeight());
     }
+
 }
