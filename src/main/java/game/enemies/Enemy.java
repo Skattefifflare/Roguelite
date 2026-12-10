@@ -21,7 +21,7 @@ public abstract class Enemy extends Living {
         super(
             pos,
             scale,
-            new AABB(1, pos.x, pos.y, 16*3, 16*3), //magic nums :(
+            new AABB(Vector2D.one(), pos, 16, 16),
             30
         );
         this.speed = speed;

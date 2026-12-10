@@ -19,7 +19,7 @@ public class Player extends Living {
     private double speed;
 
     public Player(){
-        super(new Vector2D(100,100), new Vector2D(3, 3),new AABB(1,100,100,16 *3,16*3), 3);
+        super(new Vector2D(100,100), new Vector2D(3, 3),new AABB(Vector2D.one(),100,100,16 *3,16*3), 3);
         spriteIdle = new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 );
         spriteRun = new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05);
         currentSprite = spriteIdle;
@@ -58,6 +58,10 @@ public class Player extends Living {
 
         if (direction.x < 0){scale.x = -Math.abs(scale.x);}
         else if (direction.x > 0) {scale.x = Math.abs(scale.x);}
+    }
+    public void forceMove(double delta){
+        currentSprite = Sprite.play(delta, currentSprite, spriteRun);
+        super.move(Vector2D.multiply(new Vector2D(1, 0), speed/2), delta);
     }
 
     private Vector2D getDirection(){
