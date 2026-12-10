@@ -18,7 +18,7 @@ public class Player extends Entity implements PickupCollector {
     private Texture text;
     private double speed;
 
-    private int coins;
+    private int cash;
 
     private int maxHp = 3;
     private int hp = 3;
@@ -39,17 +39,17 @@ public class Player extends Entity implements PickupCollector {
 
     }
 
-    public int getCoins(){return coins;}
+    public int getCash(){return cash;}
 
-    public void collectCoins(Cash coin) {
-        if (isDead() || coin == null || coin.isCollected()) {
+    public void collectCoins(Cash cash) {
+        if (isDead() || cash == null || cash.isCollected()) {
             return;
         }
 
-        int value = coin.getTotalValue();
+        int value = cash.getValue();
         if (value > 0) {
-            this.coins += value;
-            coin.collect();
+            this.cash += value;
+            cash.collect();
         }
     }
 

@@ -21,7 +21,7 @@ public class Cash extends Entity {
         this.cashTexture = new CashTexture("coin");
     }
 
-    public int getTotalValue() {
+    public int getValue() {
         return collected ? 0 : value;
     }
 
