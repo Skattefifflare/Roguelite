@@ -5,6 +5,6 @@ public interface PickupCollector {
     int getHp();
     int getMaxHp();
 
-    void collectCoins(Coins coin);
+    void collectCoins(Cash coin);
 
 }

@@ -41,8 +41,16 @@ public class Player extends Entity implements PickupCollector {
 
     public int getCoins(){return coins;}
 
-    public void collectCoins(Coins coin){
-        if(!isDead()){ coins += coin.getTotalValue();}
+    public void collectCoins(Cash coin) {
+        if (isDead() || coin == null || coin.isCollected()) {
+            return;
+        }
+
+        int value = coin.getTotalValue();
+        if (value > 0) {
+            this.coins += value;
+            coin.collect();
+        }
     }
 
     public int getHp() {

@@ -1,5 +1,4 @@
 package game;
-import game.projectile.CoinView;
 import utils.*;
 import input.InputHandler;
 import graphics.RenderHandler;
@@ -73,8 +72,7 @@ public final class Scene {
         }
         Hearts hearts = new Hearts(player);
         sort(hearts);
-        CoinView coins = new CoinView(player);
-        sort(coins);
+
     }
     private void queueNewObject(GameObject object){
         // not implemented
