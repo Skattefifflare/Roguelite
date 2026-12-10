@@ -1,6 +1,7 @@
 package UiInterface;
 
 import java.awt.Color;
+import java.awt.image.BufferedImage;
 import java.util.List;
 
 import graphics.Texture;
@@ -8,11 +9,17 @@ import graphics.text.FontSizes;
 import graphics.text.TextHandler;
 import utils.Vector2D;
 
-public class textButton extends MenuButton {
+public class TextButton extends MenuButton {
     Texture startText;
-    public textButton(Vector2D localPos, Vector2D worldPos, Vector2D size, String label) {
-            super(localPos, worldPos, size, "whitepixel");
-            startText = TextHandler.createTextTexture(label, "MinecraftSeven", FontSizes.large, Color.RED);
+    public TextButton(Vector2D pos, Vector2D scale, String label, String textureName) {
+            super(pos, scale, textureName);
+
+            startText = TextHandler.createTextTexture(label, "MinecraftSeven", FontSizes.large, Color.BLACK);
+            startText.offset = new Vector2D(
+                (getWidth() - startText.image.getWidth()) / 2.0,
+                (getHeight() - startText.image.getHeight()) / 2.0
+            );
+   
         }
        
         @Override
@@ -25,9 +32,7 @@ public class textButton extends MenuButton {
         }
         @Override
         public void queueTextures(List<Texture> out) { 
-            out.add(getTexture());
+            out.add(texture);
             out.add(startText); 
-            
-            
         }
 }

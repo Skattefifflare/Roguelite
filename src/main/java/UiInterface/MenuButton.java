@@ -11,21 +11,21 @@ import utils.Vector2D;
 import java.util.List;
 
 public abstract class MenuButton extends GameObject{
-    private AABB bounds;
-    private Texture texture;
+    protected AABB bounds;
+    protected Texture texture;
     
 
     private boolean hovered = false;
     private boolean pressed = false;
 
-
-
-    public MenuButton(Vector2D localPos, Vector2D worldPos, Vector2D size, String textureName) {
-        super(localPos, new Vector2D(1, 1));
-        this.bounds = new AABB(1, worldPos.x, worldPos.y, size.x, size.y);
+    public MenuButton(Vector2D pos, Vector2D scale, String textureName) {   
+        super(pos, Vector2D.one());
         texture = ImageLoader.loadTexture(textureName);
-        texture.scale = new Vector2D(size.x, size.y);
+        texture.scale = scale;
+        texture.scalePivot = Vector2D.zero();
+        this.bounds = new AABB(scale, pos, texture.image.getWidth(), texture.image.getHeight());
     }
+    
 
     protected abstract void onClick();
 
@@ -54,9 +54,11 @@ public abstract class MenuButton extends GameObject{
         }
         return clicked;
     }
-    public Texture getTexture() {
-        return texture;
-    }
+
+    public double getWidth()  { return texture.image.getWidth()  * texture.scale.x * getScale().x; }
+    public double getHeight() { return texture.image.getHeight() * texture.scale.y * getScale().y; }
+
+
     @Override
     public void queueTextures(List<Texture> out) { 
         out.add(texture); 

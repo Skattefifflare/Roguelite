@@ -17,10 +17,10 @@ public final class AABB implements IHitbox{
     public AABB(Vector2D scale, Vector2D position, double width, double height){
         this.x = position.x;
         this.y = position.y;
+
         this.w = width * scale.x;
         this.h = height * scale.y;
     }
-
 
     public double left() {return x ;}
     public double top() {return y;}
