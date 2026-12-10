@@ -20,9 +20,9 @@ public class CoinView extends GameObject {
     public CoinView(Player player) {
         super(new Vector2D(16, 16), new Vector2D(5, 5));
         this.player = player;
-        coinIcon = ImageLoader.loadTexture("coin");
-        coinIcon.offset = new Vector2D(47, 38);
-        coinIcon.scale = new Vector2D(0.50,0.50);
+        coinIcon = ImageLoader.loadTexture("coin2");
+        coinIcon.offset = new Vector2D(-660, 47);
+        coinIcon.scale = new Vector2D(0.007,0.008);
 
         updateCoin(player.getCoins());
     }
