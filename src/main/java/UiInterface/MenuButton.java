@@ -29,7 +29,7 @@ public abstract class MenuButton extends GameObject {
 
     protected abstract void whileHovered();
 
-    public boolean updateInput() {
+    public void updateInput() {
         hovered = bounds.contains(MouseFacade.getMousePos());
         boolean clicked = false;
 
@@ -48,7 +48,6 @@ public abstract class MenuButton extends GameObject {
         if (clicked) {
             onClick();
         }
-        return clicked;
     }
 
     public double getWidth() {
