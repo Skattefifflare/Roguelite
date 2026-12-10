@@ -24,6 +24,10 @@ public class Room extends GameObject {
     }
 
     public void update(double delta){
+        for (var enemy : enemies){enemy.update(delta);}
+        player.update(delta);
+        
+
         for (var o : obstacles){
             cs.solidCollision(player, o);
             for (var e : enemies){
@@ -43,5 +47,13 @@ public class Room extends GameObject {
     @Override
     protected final void queueTextures(List<Texture> out) {
 
+    }
+
+    private void queueNewObject(GameObject object){
+        // not implemented
+        // waiting list for objects to be added to scene on next update
+    }
+    private void dequeueObject(Object object){
+        // todo: dequeue sort method for removing objects
     }
 }

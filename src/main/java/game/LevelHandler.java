@@ -1,12 +1,7 @@
 package game;
-import utils.*;
 import input.*;
 import graphics.*;
-import game.enemies.*;
 import input.mouse.*;
-import physics.collision.CollisionSystem;
-import game.effects.*;
-import java.util.*;
 import game.level.*;
 
 
@@ -14,6 +9,7 @@ public final class LevelHandler {
     private RenderHandler   rh;
 
     private Player player;
+    private Hearts hearts;
     private Room room1;
 
     public LevelHandler(RenderHandler rh){
@@ -23,7 +19,7 @@ public final class LevelHandler {
         setKeyBinds();
 
         player = new Player();
-        Hearts hearts = new Hearts(player);
+        hearts = new Hearts(player);
 
         room1 = new Room();
         room1.spawnPlayer(player);
@@ -34,7 +30,8 @@ public final class LevelHandler {
         MouseHandler.takeSnapshot();
 
         room1.update(delta);
-
+        rh.queue(room1);
+        rh.queue(hearts);
     }
 
     private void setKeyBinds(){
@@ -45,25 +42,17 @@ public final class LevelHandler {
     }
 
 
-    private void queueNewObject(GameObject object){
-        // not implemented
-        // waiting list for objects to be added to scene on next update
-    }
-
+    /*
     private void sort(Object object){
         if (object instanceof IQuerent q) {q.receiveTheGreatWishGranter(this::grant); }
     }
-
-    private void dequeue(Object object){
-        // todo: dequeue sort method for removing objects
-    }
-
 
     private final Map<Class<?>, Object> providers = Map.of(
         EffectQueries.EnemyQuery.class, (EnemyQuery) () -> List.copyOf(enemies),
         EffectQueries.PlayerQuery.class, (PlayerQuery) () -> player,
         EffectQueries.SpawnQuery.class, (SpawnQuery) this::queueNewObject // will give an exception. Solve by queueing
     );
+    
     private Map<Class<?>, Object> grant(Set<Class<?>> queries) {
         Map<Class<?>, Object> granted = new HashMap<>();
         for (Class<?> q : queries) {
@@ -73,4 +62,6 @@ public final class LevelHandler {
         }
         return granted;
     }
+    */
+   
 }
