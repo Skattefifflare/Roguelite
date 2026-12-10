@@ -19,7 +19,6 @@ public class TextButton extends MenuButton {
                 (getWidth() - startText.image.getWidth()) / 2.0,
                 (getHeight() - startText.image.getHeight()) / 2.0
             );
-
         }
 
         @Override

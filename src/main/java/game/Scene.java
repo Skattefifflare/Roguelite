@@ -11,7 +11,6 @@ import game.effects.EffectQueries.*;
 import game.effects.EffectQueries;
 import game.effects.IQuerent;
 import java.util.*;
-
 import UiInterface.MainMenu;
 
 
