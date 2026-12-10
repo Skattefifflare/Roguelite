@@ -12,7 +12,7 @@ import game.effects.EffectQueries;
 import game.effects.IQuerent;
 import java.util.*;
 
-import UiInterface.MenuMain;
+import UiInterface.MainMenu;
 
 
 public final class Scene {
@@ -74,7 +74,7 @@ public final class Scene {
         }
         Hearts hearts = new Hearts(player);
         sort(hearts);
-        var menu = new MenuMain(new Vector2D(100, 100));
+        var menu = new MainMenu(new Vector2D(0, 0));
         sort(menu);
     }
     private void queueNewObject(GameObject object){
