@@ -51,7 +51,6 @@ public class Player extends Living {
             currentSprite = Sprite.play(delta, currentSprite, spriteIdle);
             return;
         }
-
         super.move(Vector2D.multiply(direction, speed), delta);
 
         if (direction.getLength() != 0) {currentSprite = Sprite.play(delta, currentSprite, spriteRun);}
@@ -73,4 +72,9 @@ public class Player extends Living {
         direction.normalize();
         return direction;
     }
+    public void forceWalk(double delta){
+            position.x += 2;
+            currentSprite = Sprite.play(delta, currentSprite, spriteRun);
+    }
+
 }
