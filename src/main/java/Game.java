@@ -8,7 +8,7 @@ import game.*;
 public class Game {
     RenderHandler rh;
 
-    Scene scene;
+    LevelHandler lh;
 
     public Game() throws InterruptedException, InvocationTargetException {
         System.setProperty("sun.java2d.opengl", "false");
@@ -24,14 +24,14 @@ public class Game {
             window.add(rh.getPanel());
             window.setVisible(true);
         });
-        scene = new Scene(rh);
+        lh = new LevelHandler(rh);
     }
     public void run(){
         gameLoop();
     }
 
     private void update(double delta) {
-        scene.update(delta);
+        lh.update(delta);
     }
     private void draw(){
         rh.draw();
