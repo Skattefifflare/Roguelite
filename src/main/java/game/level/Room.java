@@ -21,6 +21,8 @@ public class Room extends GameObject {
 
     public Room(){
          super(Vector2D.zero(), Vector2D.one());
+         obstacles = new ArrayList<>();
+         enemies = new ArrayList<>();
     }
 
     public void update(double delta){
@@ -46,7 +48,6 @@ public class Room extends GameObject {
     }
     @Override
     protected final void queueTextures(List<Texture> out) {
-
     }
 
     private void queueNewObject(GameObject object){
