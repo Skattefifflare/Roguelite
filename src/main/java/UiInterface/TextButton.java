@@ -19,9 +19,9 @@ public class TextButton extends MenuButton {
                 (getWidth() - startText.image.getWidth()) / 2.0,
                 (getHeight() - startText.image.getHeight()) / 2.0
             );
-   
+
         }
-       
+
         @Override
         protected void onClick() {
             System.out.println("start");
@@ -31,8 +31,8 @@ public class TextButton extends MenuButton {
         protected void whileHovered() {
         }
         @Override
-        public void queueTextures(List<Texture> out) { 
+        public void queueTextures(List<Texture> out) {
             out.add(texture);
-            out.add(startText); 
+            out.add(startText);
         }
 }
