@@ -10,8 +10,10 @@ public final class LevelHandler {
 
     private Player player;
     private Hearts hearts;
-    
+
     private Room room1;
+
+
 
     //private MainMenu menu;
     private boolean started;
@@ -30,32 +32,36 @@ public final class LevelHandler {
 
         room1 = RoomParser.getNextRoom();
         room1.spawnPlayer(player);
-        
-        
+
+
         rh.queue(room1);
         rh.queue(hearts);
-        
+
         //menu = new MainMenu(new Vector2D(0, 0), () -> System.out.println("start"));
         //rh.queue(menu);
+    }
+
+    public void startGame(){
+
     }
 
     public void update(double delta){
         if (!entered){enterRoom(delta);}
 
         else {player.update(delta);}
-        
+
         InputHandler.takeSnapshot();
         MouseHandler.takeSnapshot();
-        
+
         room1.update(delta);
     }
-    
+
     private void enterRoom(double delta){
         if (player.position.x > 50){entered = true; return;}
         player.forceMove(delta);
     }
     private void exitRoom(double delta){
-        int roomWidth = 1; // TODO: add real room size 
+        int roomWidth = 1; // TODO: add real room size
         if (player.position.x > roomWidth){exited = true; return;}
         player.forceMove(delta);
     }
