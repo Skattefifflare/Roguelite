@@ -8,12 +8,18 @@ public final class AABB implements IHitbox{
     public double x,y,w,h;
 
 
-    public AABB(int scale,double x,double y, double width, double height ){
+    public AABB(Vector2D scale,double x,double y, double width, double height ){
         this.x = x;
         this.y = y;
-        this.w = width * scale;
-        this.h = height * scale;
+        this.w = width * scale.x;
+        this.h = height * scale.y;
     }
+    public AABB(Vector2D scale, Vector2D position, double width, double height) {
+        this.x = position.x;
+        this.y = position.y;
+        this.w = width * scale.x;
+        this.h = height * scale.y;
+}    
 
     public double left() {return x ;}
     public double top() {return y;}
