@@ -11,8 +11,8 @@ public final class Janitor extends Enemy{
     public Janitor(Vector2D startpos){
         super(
             startpos,
-            new Vector2D(3, 3),
-            180,
+            Vector2D.one(),
+            8,
             50,
             new IdleState()
         );

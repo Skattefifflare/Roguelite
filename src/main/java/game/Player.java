@@ -19,15 +19,15 @@ public class Player extends Living {
     private double speed;
 
     public Player(){
-        super(new Vector2D(100,100), new Vector2D(3, 3),new AABB(Vector2D.one(),100,100,16 *3,16*3), 3);
+        super(new Vector2D(100,100), Vector2D.one(),new AABB(Vector2D.one(),100,100,16 *3,16*3), 3);
         spriteIdle = new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 );
+        
         spriteRun = new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05);
         currentSprite = spriteIdle;
 
         text = TextHandler.createTextTexture("hello world", "MinecraftSeven", FontSizes.medium, Color.WHITE);
         text.scale = new Vector2D(0.5, 0.5);
-        text.offset.y = -50;
-        speed = 250;
+        speed = 50;
     }
 
     @Override
@@ -56,8 +56,13 @@ public class Player extends Living {
         if (direction.getLength() != 0) {currentSprite = Sprite.play(delta, currentSprite, spriteRun);}
         else{currentSprite = Sprite.play(delta, currentSprite, spriteIdle);}
 
-        if (direction.x < 0){scale.x = -Math.abs(scale.x);}
-        else if (direction.x > 0) {scale.x = Math.abs(scale.x);}
+
+
+        if (direction.x > 0) {
+            currentSprite.flipX(false);
+        } else if (direction.x < 0) {
+            currentSprite.flipX(true);
+        }
     }
     public void forceMove(double delta){
         currentSprite = Sprite.play(delta, currentSprite, spriteRun);

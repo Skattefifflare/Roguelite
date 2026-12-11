@@ -2,9 +2,7 @@ package game;
 import input.*;
 import graphics.*;
 import input.mouse.*;
-import utils.Vector2D;
-import game.level.*;
-import game.enemies.EnemyTypes;
+import game.room.*;
 
 
 public final class LevelHandler {
@@ -27,11 +25,10 @@ public final class LevelHandler {
         player = new Player();
         hearts = new Hearts(player);
 
-        room1 = new Room();
+        room1 = RoomParser.getNextRoom();
         room1.spawnPlayer(player);
-        room1.addEnemy(EnemyTypes.janitor, new Vector2D(500, 400));
-        room1.addEnemy(EnemyTypes.nerd, new Vector2D(200, 400));
 
+        
         rh.queue(room1);
         rh.queue(hearts);
     }

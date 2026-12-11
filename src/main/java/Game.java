@@ -3,6 +3,9 @@ import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import graphics.RenderHandler;
 import game.*;
+import java.awt.GraphicsDevice;
+import java.awt.GraphicsEnvironment;
+import utils.*;
 
 
 public class Game {
@@ -13,17 +16,23 @@ public class Game {
     public Game() throws InterruptedException, InvocationTargetException {
         System.setProperty("sun.java2d.opengl", "false");
         System.setProperty("sun.java2d.d3d", "false");
+        
         SwingUtilities.invokeAndWait(() -> {
-            JFrame window = new JFrame("My Application");
+            JFrame window = new JFrame("Måndag");
 
             window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            window.setSize(800, 600);
-            window.setLocationRelativeTo(null);
+            window.setUndecorated(true);
+            
 
             rh = new RenderHandler();
             window.add(rh.getPanel());
-            window.setVisible(true);
+            
+            GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
+            gd.setFullScreenWindow(window);
+
+            ScreenSize.init(gd);
         });
+        
         lh = new LevelHandler(rh);
     }
     public void run(){

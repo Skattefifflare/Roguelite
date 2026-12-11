@@ -2,9 +2,6 @@ package game.enemies;
 import game.Player;
 import utils.Vector2D;
 
-//Interface för alla states en Enemy kan ha.
-// en konkret subklass av Enemy definierar själv vilka States den har,
-// och även vilka states som kan övergå till vilka.
 interface EnemyState {
     default void startState(Enemy e) {
     }
@@ -15,28 +12,14 @@ interface EnemyState {
     }
 }
 
-// en enum för alla animationer en fiende ska kunna göra.
-// vissa fiender kanske kommer ha andra animationer eller inte kunna göra
-// dessa. Hantera då saknade animationer i Enemy med en error, eller dela upp
-// till flera enums för olika sorters fiender.
 enum EnemyAnimation {
     idle, run, attack
 }
 
-// Du kommer kanske upptäcka att vissa states behöver fler metoder än
-// start, update och end.
-// lägg isåfall till de metoderna till den konkreta state-klassen och
-// skapa kanske ett minimalt interface för alla fiender som kan använda det
-// statet.
 class ChaseState implements EnemyState {
     @Override
     public void startState(Enemy e) {
         e.setAnimation(EnemyAnimation.run);
-        // Enemy behöver public metoder som tillåter state att påverka den,
-        // exempelvis en metod play för att ändra Sprite.
-        // Spriteklassen behöver också ändras så att den skickar ut en signal när
-        // en hel loop av en animation har kört. (kommer vara användbart för
-        // att veta när attacker ska vara klara)
     }
 
     @Override
@@ -49,10 +32,10 @@ class ChaseState implements EnemyState {
 
         e.move(Vector2D.multiply(diff, speed), delta);
 
-        if (diff.x < 0) {
-            e.scale.x = -Math.abs(e.scale.x);
-        } else if (diff.x > 0) {
-            e.scale.x = Math.abs(e.scale.x);
+        if (diff.x > 0) {
+            e.flipSprite(false);
+        } else if (diff.x < 0) {
+            e.flipSprite(true);
         }
 
         if (diff.getLength() > 20) {
@@ -75,7 +58,6 @@ class IdleState implements EnemyState {
         Vector2D diff = new Vector2D(player.position.x - e.position.x, player.position.y - e.position.y);
         diff.normalize();
         return (diff.getLength() < 20) ? true : false;
-
     }
 }
 
@@ -124,9 +106,9 @@ class FleeState implements EnemyState {
         e.move(Vector2D.multiply(diff, -speed), delta);
 
         if (diff.x > 0) {
-            e.scale.x = -Math.abs(e.scale.x);
+            e.flipSprite(false);
         } else if (diff.x < 0) {
-            e.scale.x = Math.abs(e.scale.x);
+            e.flipSprite(true);
         }
         return (diff.getLength() > 100) ? true : false;
     }

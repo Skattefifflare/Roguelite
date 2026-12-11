@@ -13,11 +13,13 @@ public abstract class Enemy extends Living {
     protected   EnemyState  currentState;
     private     EnemyState  previousState;
     protected   boolean     stateDone;
+    
 
     protected   EnemyAnimation currentAnimation;
     protected   EnumMap<EnemyAnimation, Sprite> animations;
 
     public Enemy(Vector2D pos, Vector2D scale, double speed, double hp, EnemyState currentState){
+        
         super(
             pos,
             scale,
@@ -26,7 +28,7 @@ public abstract class Enemy extends Living {
         );
         this.speed = speed;
         this.currentState = currentState;
-        healthbar = new Healthbar(new Vector2D(0, -8), hp);
+        healthbar = new Healthbar(new Vector2D(0, 0), hp);
         addChild(healthbar);
     }
 
@@ -70,5 +72,10 @@ public abstract class Enemy extends Living {
 
     public Vector2D getPlayerDiff(){
         return new Vector2D(player.position.x - position.x, player.position.y - position.y);
+    }
+
+
+    public void flipSprite(boolean flip){
+        animations.get(currentAnimation).flipX(flip);
     }
 }

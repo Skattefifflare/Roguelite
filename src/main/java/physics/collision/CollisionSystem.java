@@ -1,7 +1,7 @@
 package physics.collision;
 import java.util.List;
 import game.Entity;
-import game.level.Obstacle;
+import game.room.Obstacle;
 import geometry.AABB;
 import utils.Vector2D;
 

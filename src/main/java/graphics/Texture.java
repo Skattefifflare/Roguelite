@@ -14,6 +14,8 @@ public class Texture {
     public Vector2D rotationPivot;
     public Color color;
 
+    public boolean flipX;
+
     public Texture(BufferedImage image) {
         this(image, Color.white);
     }
@@ -45,6 +47,7 @@ public class Texture {
     public Texture(Texture texture) {
         this(texture.image, texture.color, texture.offset.copy(), texture.scale.copy(),
              texture.scalePivot.copy(), texture.rotation, texture.rotationPivot.copy());
+        this.flipX = texture.flipX;
     }
     private static BufferedImage toArgb(BufferedImage src) {
         if (src.getType() == BufferedImage.TYPE_INT_ARGB) return src;

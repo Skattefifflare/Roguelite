@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import utils.Vector2D;
+import utils.*;
 
 public final class RenderHandler {
     private record TintKey(BufferedImage image, int argb) {}
@@ -37,21 +38,38 @@ public final class RenderHandler {
 
         // temporary background
         graphics.setColor(new Color(32, 25, 35));
-        graphics.fillRect(0, 0, 1000, 1000);
+        graphics.fillRect(0, 0, ScreenSize.getWidth(), ScreenSize.getHeight());
 
         var transform = new AffineTransform();
-        for (var obj : objects) drawObject(graphics, transform, obj, Vector2D.zero()); // potential to swap vectorzero for a camera
+        for (var obj : objects) {
+            drawObject(graphics, transform, obj, Vector2D.zero(), Vector2D.one());
+        }
     }
 
-    private void drawObject(Graphics2D graphics, AffineTransform transform, Renderable obj, Vector2D parentPos) {
-        var newPos = Vector2D.add(obj.getPosition(), parentPos);
-        for (var texture : obj.getTextures()) drawTexture(graphics, transform, texture, obj.getScale(), newPos);
-        for (var child : obj.getChildren()) drawObject(graphics, transform, child, newPos);
+    private void drawObject(Graphics2D graphics, AffineTransform transform, Renderable obj, Vector2D parentPos, Vector2D parentScale) {
+        var newPos = new Vector2D(
+                parentPos.x + obj.getPosition().x * parentScale.x,
+                parentPos.y + obj.getPosition().y * parentScale.y
+            );
+        
+            var newScale = new Vector2D(
+                parentScale.x * obj.getScale().x,
+                parentScale.y * obj.getScale().y
+            );
+        
+            for (var texture : obj.getTextures()) {
+                drawTexture(graphics, transform, texture, newScale, newPos);
+            }
+        
+            for (var child : obj.getChildren()) {
+                drawObject(graphics, transform, child, newPos, newScale);
+            }
     }
 
     private void drawTexture(Graphics2D graphics, AffineTransform transform, Texture texture, Vector2D objScale, Vector2D pos) {
-        double scaleX = objScale.x * texture.scale.x;
+        double scaleX = objScale.x * texture.scale.x * (texture.flipX ? -1 : 1);
         double scaleY = objScale.y * texture.scale.y;
+        
         Vector2D scalePiv = texture.scalePivot;
         Vector2D rotPiv = texture.rotationPivot;
         rotPiv = new Vector2D(
@@ -60,17 +78,20 @@ public final class RenderHandler {
         );
 
         transform.setToIdentity();
-
-        transform.translate(
-            Math.round(pos.x + texture.offset.x),
-            Math.round(pos.y + texture.offset.y)
-        );
+        
+        transform.translate(pos.x, pos.y);
+        transform.scale(objScale.x, objScale.y);
+        transform.translate(texture.offset.x, texture.offset.y);
+        
         transform.translate(rotPiv.x, rotPiv.y);
         transform.rotate(texture.getRotation());
         transform.translate(-rotPiv.x, -rotPiv.y);
-
+        
         transform.translate(scalePiv.x, scalePiv.y);
-        transform.scale(scaleX, scaleY);
+        transform.scale(
+            texture.flipX ? -texture.scale.x : texture.scale.x,
+            texture.scale.y
+        );
         transform.translate(-scalePiv.x, -scalePiv.y);
 
         graphics.drawImage(tinted(texture), transform, null);

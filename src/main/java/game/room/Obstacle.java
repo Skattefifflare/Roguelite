@@ -1,4 +1,4 @@
-package game.level;
+package game.room;
 import java.util.*;
 
 import game.Entity;

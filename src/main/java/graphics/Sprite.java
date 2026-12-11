@@ -36,4 +36,9 @@ public class Sprite {
         return current;
     }
 
+    public void flipX(boolean flip){
+        for (var frame : frames){
+            frame.flipX = flip;
+        }
+    }
 }

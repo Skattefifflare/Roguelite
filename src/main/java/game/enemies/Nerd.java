@@ -9,7 +9,7 @@ public class Nerd extends Enemy{
 
     public Nerd (Vector2D startpos){
         super(startpos,
-            new Vector2D(3, 3),
+            Vector2D.one(),
             200,
             50,
             new IdleState()

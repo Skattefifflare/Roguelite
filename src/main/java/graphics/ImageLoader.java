@@ -19,7 +19,11 @@ public class ImageLoader {
         }
     }
     public static Texture loadTexture(String name){
-        return new Texture(loadImage(name));
+        BufferedImage image = loadImage(name);
+           if (image == null) {
+               throw new IllegalStateException("Failed to load texture: " + name);
+           }
+           return new Texture(image);
     }
 
     public static Texture[] loadTileMap(String name, int tileWidth, int tileHeight, int tileCount) {

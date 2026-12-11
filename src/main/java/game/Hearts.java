@@ -8,7 +8,7 @@ import utils.Vector2D;
 public class Hearts extends GameObject {
     private final Player    player;
     private final Texture   heart;
-    private final double    padding = 80;
+    private final double    padding = 10;
 
     public Hearts(Player player) {
         super(new Vector2D(16, 16), new Vector2D(7, 7));

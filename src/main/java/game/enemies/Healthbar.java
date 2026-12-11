@@ -17,8 +17,10 @@ public class Healthbar extends GameObject{
         super(pos, new Vector2D(1, 1));
         bar = ImageLoader.loadTexture("whitepixel");
         bar.color = Color.red;
+        bar.scale = new Vector2D(16, 1);
+        bar.offset.y = -3;
         this.maxHp = maxHp;
-        bar.scale = new Vector2D(16, 3);
+        
     }
     @Override
     protected final void queueTextures(List<Texture> out) {

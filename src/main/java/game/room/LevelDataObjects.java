@@ -1,18 +1,17 @@
-package game.level;
+package game.room;
 import java.util.List;
 
-class Coordinate {
-    public int x;
-    public int y;
-}
 
 class ObjectPlacement {
     public String type;
-    public Coordinate coord;
+    public int x;
+    public int y;
 }
 
 class RoomData {
     public int width;
     public int height;
+    public int tier;
+    public boolean elevator;
     public List<ObjectPlacement> objects;
 }
