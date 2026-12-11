@@ -11,7 +11,7 @@ import game.projectile.*;
 
 public class Room extends GameObject {
     private static final int TILE_SIZE = 32;
-    private int width, height;
+    private int width, height, tier;
     
     private CollisionSystem cs;
     private RoomTextures rt;
@@ -28,15 +28,15 @@ public class Room extends GameObject {
         super(Vector2D.zero(), new Vector2D(3, 3));
         this.width = width;
         this.height = height;
+        this.tier = tier;
         
         obstacles = new ArrayList<>();
         enemies = new ArrayList<>();
 
-        rt = new RoomTextures(tier);
-
+        rt = new RoomTextures(TILE_SIZE, width, height, tier);
 
         position.x = (ScreenSize.getWidth() - (scale.x * TILE_SIZE * width)) / 2;
-        position.y = (ScreenSize.getHeight() - (scale.y * TILE_SIZE * height)) / 2;
+        position.y = (ScreenSize.getHeight() - (scale.y * TILE_SIZE * (height+3))) / 2;
 
 
         pool = new BulletPool(100);
@@ -84,14 +84,25 @@ public class Room extends GameObject {
             throw new RuntimeException(e);
         }
     }
+    public void addObstacle(Obstacles obstacle, int x, int y){
+        Obstacle o = ObstacleFactory.newDesk(
+            tier, 
+            new Vector2D(x*TILE_SIZE, (y+2)*TILE_SIZE),
+            1 //TODO:bad idea
+        );
+        obstacles.add(o);
+        addChild(o);
+    }
+
+    
 
     public void update(double delta){
         for (var enemy : enemies){enemy.update(delta);}
 
         for (var o : obstacles){
-            cs.solidCollision(player, o);
+            CollisionSystem.solidCollision(player, o);
             for (var e : enemies){
-                cs.solidCollision(e, o);
+                CollisionSystem.solidCollision(e, o);
             }
         }
 
@@ -100,36 +111,12 @@ public class Room extends GameObject {
         }
     }
 
-    public void addObstacle(Obstacle obstacle){
-        obstacles.add(obstacle);
-        addChild(obstacle);
-    }
-    
+
     
 
     @Override
     protected final void queueTextures(List<Texture> out) {
-        out.addAll(drawRoom());
-
-    }
-    private List<Texture> drawRoom(){
-        var roomTextures = new ArrayList<Texture>();
-
-        for (int x = 0; x < width; x++){
-            var w = new Texture(rt.wall);
-            w.offset.x = x*TILE_SIZE;
-            roomTextures.add(w);
-
-            for (int y = 2; y < height; y++){ //start at 2 to account for the wall height
-                var f = new Texture(rt.floor);
-                f.offset.x =x*TILE_SIZE;
-                f.offset.y = y*TILE_SIZE + TILE_SIZE/2;
-                roomTextures.add(f);
-            }
-        }
-
-        roomTextures.add(rt.window);
-        return roomTextures;
+        out.addAll(rt.getRoomTextures(TILE_SIZE, width, height));
     }
 
     public boolean roomFinished(){

@@ -22,7 +22,7 @@ public class CollisionSystem {
     public CollisionSystem(int[][] grid){
         this.grid = grid;
     }
-    public void solidCollision(Entity entity, Obstacle obstacle){
+    public static void solidCollision(Entity entity, Obstacle obstacle){
         if (CollisionDetector.intersects(entity.getHitBox(), obstacle.getHitBox())){
             CollisionResolver.update(entity, obstacle.getHitBox());
         }

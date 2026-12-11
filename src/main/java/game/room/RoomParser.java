@@ -4,15 +4,16 @@ import java.io.File;
 import java.io.IOException;
 import javax.xml.crypto.Data;
 import game.enemies.*;
+import graphics.*;
 
 public class RoomParser{
-    private static int roomIndex = 0;
+    private static int roomIndex = 1;
     
     public static Room getNextRoom() {
         ObjectMapper mapper = new ObjectMapper();
         try {
             RoomData data = mapper.readValue(
-                new File("src/main/resources/room1.json"),
+                new File("src/main/resources/room"+roomIndex+".json"),
                 RoomData.class
             );
             Room room = new Room(data.width, data.height, data.tier);
@@ -24,6 +25,8 @@ public class RoomParser{
                     case "nerd":
                         room.addEnemy(EnemyTypes.nerd, op.x, op.y);
                         break;
+                    case "desk":
+                        room.addObstacle(Obstacles.desk, op.x, op.y);
                     default:
                         System.out.println("invalid type name in json file");
                 }

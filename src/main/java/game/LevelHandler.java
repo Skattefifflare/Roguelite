@@ -3,7 +3,6 @@ import input.*;
 import graphics.*;
 import input.mouse.*;
 import game.room.*;
-import game.projectile.*;
 
 
 public final class LevelHandler {
@@ -17,6 +16,7 @@ public final class LevelHandler {
     //private MainMenu menu;
     private boolean started;
     private boolean entered;
+    private boolean exited;
     private boolean won;
 
     public LevelHandler(RenderHandler rh){
@@ -41,13 +41,22 @@ public final class LevelHandler {
 
     public void update(double delta){
         if (!entered){enterRoom(delta);}
+
         else {player.update(delta);}
+        
         InputHandler.takeSnapshot();
         MouseHandler.takeSnapshot();
+        
         room1.update(delta);
     }
+    
     private void enterRoom(double delta){
         if (player.position.x > 50){entered = true; return;}
+        player.forceMove(delta);
+    }
+    private void exitRoom(double delta){
+        int roomWidth = 1; // TODO: add real room size 
+        if (player.position.x > roomWidth){exited = true; return;}
         player.forceMove(delta);
     }
 
