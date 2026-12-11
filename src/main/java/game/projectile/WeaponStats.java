@@ -4,7 +4,7 @@ package game.projectile;
 
 import utils.Vector2D;
 
-public enum TEAM{ PLAYER, ENEMY}
+
 
 public class WeaponStats {
     public double fireDelay;
