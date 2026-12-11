@@ -6,6 +6,7 @@ import graphics.*;
 import physics.collision.CollisionSystem;
 import java.util.*;
 import game.enemies.*;
+import game.projectile.*;
 
 
 public class Room extends GameObject {
@@ -19,6 +20,8 @@ public class Room extends GameObject {
     private ArrayList<Obstacle> obstacles;
     private ArrayList<Enemy>    enemies;
     private Player              player;
+
+    private BulletPool pool;
 
 
     public Room(int width, int height, int tier){
@@ -34,6 +37,12 @@ public class Room extends GameObject {
 
         position.x = (ScreenSize.getWidth() - (scale.x * TILE_SIZE * width)) / 2;
         position.y = (ScreenSize.getHeight() - (scale.y * TILE_SIZE * height)) / 2;
+
+
+        pool = new BulletPool(100);
+        for (var bullet : pool.getAvailalbe()){
+            addChild(bullet);
+        }
 
         /*
         var elevatorOffset = TILE_SIZE * width / 2 - elevator.image.getWidth()/2;
@@ -52,10 +61,17 @@ public class Room extends GameObject {
         this.player = player;
         this.player.position = new Vector2D(-TILE_SIZE, TILE_SIZE * 5);
         addChild(player);
+        player.setScreenToLocal(this::toLocal);
 
         for (var enemy : enemies){
             enemy.setTarget(player);
         }
+    }
+    public Vector2D toLocal(Vector2D screen) {
+        return new Vector2D(
+            (screen.x - position.x) / scale.x,
+            (screen.y - position.y) / scale.y
+        );
     }
     
     public void addEnemy(EnemyTypes enemy, int x, int y){
@@ -78,6 +94,10 @@ public class Room extends GameObject {
                 cs.solidCollision(e, o);
             }
         }
+
+        for (var bullet : pool.getActive()){
+            bullet.update(delta);
+        }
     }
 
     public void addObstacle(Obstacle obstacle){
@@ -90,6 +110,7 @@ public class Room extends GameObject {
     @Override
     protected final void queueTextures(List<Texture> out) {
         out.addAll(drawRoom());
+
     }
     private List<Texture> drawRoom(){
         var roomTextures = new ArrayList<Texture>();

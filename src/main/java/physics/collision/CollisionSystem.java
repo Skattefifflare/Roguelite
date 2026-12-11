@@ -35,7 +35,6 @@ public class CollisionSystem {
                 BulletPool.Release(bullet); //Remove if pierce = 0
             }
         }
-
     }
     
 

@@ -28,7 +28,7 @@ public class BulletPool {
     }
 
     //Removes a bullet from the active list
-    public void Release (Bullet bullet){ 
+    public static void Release (Bullet bullet){ 
         if(active.remove(bullet)){
             bullet.reset();
             available.add(bullet);
@@ -38,6 +38,7 @@ public class BulletPool {
     public List<Bullet> getAvailalbe(){
         return available;
     }
+    public List<Bullet> getActive() { return active; }
 
     //debugging methods to see if it works correctly
     public static int getActiveCount(){

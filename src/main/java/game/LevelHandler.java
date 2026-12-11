@@ -3,9 +3,7 @@ import input.*;
 import graphics.*;
 import input.mouse.*;
 import game.room.*;
-import utils.Vector2D;
-import UiInterface.MainMenu;
-import game.enemies.EnemyTypes;
+import game.projectile.*;
 
 
 public final class LevelHandler {
@@ -13,11 +11,11 @@ public final class LevelHandler {
 
     private Player player;
     private Hearts hearts;
+    
     private Room room1;
 
-    private MainMenu menu;
-    private boolean started = false;
-
+    //private MainMenu menu;
+    private boolean started;
     private boolean entered;
     private boolean won;
 
@@ -32,13 +30,13 @@ public final class LevelHandler {
 
         room1 = RoomParser.getNextRoom();
         room1.spawnPlayer(player);
-
+        
         
         rh.queue(room1);
         rh.queue(hearts);
-        menu = new MainMenu(new Vector2D(0, 0), () -> System.out.println("start"));
-        rh.queue(menu);
-
+        
+        //menu = new MainMenu(new Vector2D(0, 0), () -> System.out.println("start"));
+        //rh.queue(menu);
     }
 
     public void update(double delta){
@@ -82,5 +80,4 @@ public final class LevelHandler {
         return granted;
     }
     */
-
 }

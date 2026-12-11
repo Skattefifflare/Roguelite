@@ -23,6 +23,7 @@ public class ImageLoader {
            if (image == null) {
                throw new IllegalStateException("Failed to load texture: " + name);
            }
+           
            return new Texture(image);
     }
 

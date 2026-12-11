@@ -29,7 +29,7 @@ public class Bullet extends Entity{
 
 
     public Bullet(){
-        super(Vector2D.zero(), Vector2D.one(), new AABB(new Vector2D(1,1), 1,1,1,1));
+        super(Vector2D.zero(), new Vector2D(0.2, 0.2), new AABB(new Vector2D(1,1), 1,1,1,1));
         this.active = false;
         this.velocity = Vector2D.zero(); 
 

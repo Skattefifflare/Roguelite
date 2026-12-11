@@ -2,8 +2,14 @@ package game;
 import input.InputFacade;
 import graphics.Sprite;
 import input.KeyActions;
+import input.mouse.MouseButtons;
+import input.mouse.MouseFacade;
+
 import java.awt.Color;
 import java.util.List;
+import game.projectile.ShootingComponent;
+import game.projectile.Team;
+import game.projectile.WeaponStats;
 import geometry.AABB;
 import graphics.Texture;
 import graphics.text.FontSizes;
@@ -18,6 +24,9 @@ public class Player extends Living {
     private Texture text;
     private double speed;
 
+
+    private ShootingComponent shooting;
+
     public Player(){
         super(new Vector2D(100,100), Vector2D.one(),new AABB(Vector2D.one(),100,100,16 *3,16*3), 3);
         spriteIdle = new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 );
@@ -28,6 +37,8 @@ public class Player extends Living {
         text = TextHandler.createTextTexture("hello world", "MinecraftSeven", FontSizes.medium, Color.WHITE);
         text.scale = new Vector2D(0.5, 0.5);
         speed = 50;
+
+        shooting = new ShootingComponent(new WeaponStats(0.4, 100, 2), Team.PLAYER);
     }
 
     @Override
@@ -63,7 +74,20 @@ public class Player extends Living {
         } else if (direction.x < 0) {
             currentSprite.flipX(true);
         }
+
+
+        shooting.update(delta);
+        
+        if (MouseFacade.clicked(MouseButtons.left)){
+            shooting.shoot(position, screenToLocal.apply(MouseFacade.getMousePos()));
+        }
     }
+    private java.util.function.UnaryOperator<Vector2D> screenToLocal = v -> v;
+    
+    public void setScreenToLocal(java.util.function.UnaryOperator<Vector2D> f) {
+        screenToLocal = f;
+    }
+    
     public void forceMove(double delta){
         currentSprite = Sprite.play(delta, currentSprite, spriteRun);
         super.move(Vector2D.multiply(new Vector2D(1, 0), speed/2), delta);
