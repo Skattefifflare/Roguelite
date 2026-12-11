@@ -1,14 +1,19 @@
 package physics.collision;
 import java.util.List;
+
 import game.Entity;
+import game.enemies.Enemy;
 import game.level.Obstacle;
+import game.projectile.Bullet;
+import game.projectile.BulletPool;
+import game.projectile.Team;
 import geometry.AABB;
 import utils.Vector2D;
 
 
 public class CollisionSystem {
 
-    //TODO: move out into a real room implementation later
+    //TODO: Refactor this system to work better with abstraction and different behaviour
     public static final int TILE_SIZE = 32;
 
     private int [][] grid;
@@ -21,6 +26,18 @@ public class CollisionSystem {
             CollisionResolver.update(entity, obstacle.getHitBox());
         }
     }
+    //Make this less bad XD, comes with refactoring the class
+    public void BulletCollision(Bullet bullet,Enemy enemy){
+        if (CollisionDetector.intersects(bullet.getHitBox(), enemy.getHitBox())) {
+            bullet.onHit(enemy, Team.ENEMY); //TODO: add a need for Team in Living so that player and enemy gets their own Team
+            if (!bullet.isActive()) {
+                BulletPool.Release(bullet);
+            }
+        }
+
+    }
+    
+
      public void update(List<Entity> entities){
        for(Entity entity : entities){
             entityVsSolid(entity);

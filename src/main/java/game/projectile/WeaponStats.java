@@ -4,32 +4,31 @@ package game.projectile;
 
 import utils.Vector2D;
 
-
+public enum TEAM{ PLAYER, ENEMY}
 
 public class WeaponStats {
-    public double firerate;
+    public double fireDelay;
     public double bulletSpeed;
     public int bulletDamage;
-    public double lifeSpan;
-    public Vector2D size;
+    public Vector2D size = Vector2D.one();
     public int count = 1;
+    public double spreadAngle = 0;
+    public int pierce = 0;
 
     //Init values for weapon stats
-    public WeaponStats(double firerate, double bulletSpeed, int bulletDmg, double lifeSpan){
-        this.firerate = firerate;
+    public WeaponStats(double fireDelay, double bulletSpeed, int bulletDmg){
+        this.fireDelay = fireDelay;
         this.bulletSpeed = bulletSpeed;
         this.bulletDamage = bulletDmg;
-        this.lifeSpan = lifeSpan;
-
     }
 
-    public WeaponStats(double firerate, double bulletSpeed, int bulletDmg, double lifeSpan, Vector2D size, int count){
-        this.firerate = firerate;
+    public WeaponStats(double fireDelay, double bulletSpeed, int bulletDmg, Vector2D size, int count, double spread, int pierce){
+        this.fireDelay = fireDelay;
         this.bulletSpeed = bulletSpeed;
         this.bulletDamage = bulletDmg;
-        this.lifeSpan = lifeSpan;
         this.size = size;
         this.count = count;
-
+        this.spreadAngle = spread;
+        this.pierce = pierce;
     }
 }

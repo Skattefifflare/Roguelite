@@ -4,11 +4,12 @@ import utils.Vector2D;
 public class ShootingComponent {
  
     private  final WeaponStats stats;
-
+    private final Team team;
     private double cooldown = 0;
 
-    public ShootingComponent(WeaponStats stats){
+    public ShootingComponent(WeaponStats stats, Team team){
         this.stats = stats;
+        this.team = team;
     }
 
     public void update(double dt){
@@ -17,23 +18,29 @@ public class ShootingComponent {
         }
     }
 
-    //todo: ADD distance calculation between two points
-
     public void shoot(Vector2D pos1, Vector2D pos2){
 
-        if(cooldown > 0) return;
+        if(!canShoot()) return;
         
-        Bullet bullet = BulletPool.getBullet();
+        //Starting aim and rotation for our bullet
+        Vector2D aim = new Vector2D(pos2.x - pos1.x, pos2.y - pos1.y);
+        double base = Math.atan2(aim.y, aim.x);
 
-        //Creates direction vector
-        Vector2D dir = new Vector2D(pos2.x - pos1.x, pos2.y - pos1.y);
-        dir.normalize();
+        //Loop for all of our bullets
+        for (int i = 0; i < stats.count; i++) {
+            //Calculates offset based on spreadAngle and amount of bullets
+            double offset = stats.count == 1 ? 0
+            : stats.spreadAngle * ((double) i / (stats.count - 1) - 0.5);
 
-        //sets init pos and target vector
-        bullet.init(pos1, dir, stats);
+            //Calculates direction for each bullet
+            Vector2D dir = new Vector2D(Math.cos(base + offset), Math.sin(base + offset));
 
+            //"Creates" bullet
+            Bullet bullet = BulletPool.getBullet();
+            bullet.init(pos1, dir, stats, team);
+        }
 
-        cooldown = stats.firerate; // reset shoot cooldown
+        cooldown = stats.fireDelay; // reset shoot cooldown
     }
 
     //useful for entitiy systems

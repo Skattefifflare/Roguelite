@@ -19,7 +19,7 @@ public final class AABB implements IHitbox{
         this.y = position.y;
         this.w = width * scale.x;
         this.h = height * scale.y;
-}    
+    }    
 
     public double left() {return x ;}
     public double top() {return y;}
