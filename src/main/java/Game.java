@@ -1,7 +1,11 @@
 import java.lang.reflect.InvocationTargetException;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
+
+import UiInterface.MainMenu;
 import graphics.RenderHandler;
+import input.InputHandler;
+import input.mouse.MouseHandler;
 import game.*;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
@@ -12,6 +16,9 @@ public class Game {
     RenderHandler rh;
 
     LevelHandler lh;
+
+    MainMenu menu;
+    boolean started = false;
 
     public Game() throws InterruptedException, InvocationTargetException {
         System.setProperty("sun.java2d.opengl", "false");
@@ -34,14 +41,32 @@ public class Game {
         });
         
         lh = new LevelHandler(rh);
+
+        menu = new MainMenu(Vector2D.zero(), this::start);
+        rh.queue(menu);
     }
+
     public void run(){
         gameLoop();
     }
-
-    private void update(double delta) {
-        lh.update(delta);
+    public void start() {
+            started = true;
     }
+    private void update(double delta) {
+            if (!started) {
+                menu.update(delta);
+               
+                InputHandler.takeSnapshot();
+                MouseHandler.takeSnapshot();
+            } else {
+                if (menu != null) {     
+                    rh.deQueue(menu);
+                    menu = null;
+                }
+                lh.update(delta);
+            }
+        }
+
     private void draw(){
         rh.draw();
     }

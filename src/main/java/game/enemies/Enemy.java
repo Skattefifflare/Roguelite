@@ -13,9 +13,8 @@ public abstract class Enemy extends Living {
     protected   EnemyState  currentState;
     private     EnemyState  previousState;
     protected   boolean     stateDone;
-    
 
-    protected   EnemyAnimation currentAnimation;
+    protected   EnemyAnimation currentAnimation = EnemyAnimation.idle;
     protected   EnumMap<EnemyAnimation, Sprite> animations;
 
     public Enemy(Vector2D pos, Vector2D scale, double speed, double hp, EnemyState currentState){
