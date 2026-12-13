@@ -3,13 +3,16 @@ import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
 import UiInterface.MainMenu;
+import UiInterface.PauseMenu;
 import graphics.RenderHandler;
 import input.InputHandler;
+import input.KeyActions;
 import input.mouse.MouseHandler;
 import game.*;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 import utils.*;
+import input.InputFacade;
 
 
 public class Game {
@@ -19,6 +22,10 @@ public class Game {
 
     MainMenu menu;
     boolean started = false;
+
+    PauseMenu pauseMenu;
+    boolean paused = false;
+
 
     public Game() throws InterruptedException, InvocationTargetException {
         System.setProperty("sun.java2d.opengl", "false");
@@ -41,9 +48,12 @@ public class Game {
         });
         
         lh = new LevelHandler(rh);
+        InputHandler.bindkey("ESCAPE", KeyActions.pause);
 
-        menu = new MainMenu(Vector2D.zero(), this::start);
+        menu = new MainMenu(this::start);
         rh.queue(menu);
+
+        pauseMenu = new PauseMenu(this::resume);
     }
 
     public void run(){
@@ -52,20 +62,43 @@ public class Game {
     public void start() {
             started = true;
     }
+    public void resume(){
+        rh.deQueue(pauseMenu);
+        paused = false;
+    }
+    private void pause() {
+    rh.queue(pauseMenu);
+    paused = true;
+}
+
     private void update(double delta) {
-            if (!started) {
-                menu.update(delta);
-               
-                InputHandler.takeSnapshot();
-                MouseHandler.takeSnapshot();
-            } else {
-                if (menu != null) {     
-                    rh.deQueue(menu);
-                    menu = null;
-                }
-                lh.update(delta);
+    if (!started) {
+        menu.update(delta);
+
+        InputHandler.takeSnapshot();
+        MouseHandler.takeSnapshot();
+    } else {
+        if (menu != null) {
+            rh.deQueue(menu);
+            menu = null;
+        }
+
+        if (paused) {
+            if (InputFacade.justpressed(KeyActions.pause)) resume();
+            else pauseMenu.update(delta);
+
+            InputHandler.takeSnapshot();
+            MouseHandler.takeSnapshot();
+        } else if (InputFacade.justpressed(KeyActions.pause)) {
+            pause();
+
+            InputHandler.takeSnapshot();   
+            MouseHandler.takeSnapshot();
+        } else {
+            lh.update(delta);              
             }
         }
+    }
 
     private void draw(){
         rh.draw();

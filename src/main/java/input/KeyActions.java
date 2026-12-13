@@ -6,5 +6,6 @@ public enum KeyActions {
     moveUp,
     moveDown,
     moveLeft,
-    moveRight
+    moveRight,
+    pause
 }
