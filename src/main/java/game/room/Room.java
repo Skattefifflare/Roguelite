@@ -1,12 +1,16 @@
 package game.room;
-import game.*;
-import utils.*;
+import java.util.ArrayList;
 import java.util.List;
-import graphics.*;
+
+import game.GameObject;
+import game.Player;
+import game.enemies.Enemy;
+import game.enemies.EnemyTypes;
+import game.projectile.BulletPool;
+import graphics.Texture;
 import physics.collision.CollisionSystem;
-import java.util.*;
-import game.enemies.*;
-import game.projectile.*;
+import utils.ScreenSize;
+import utils.Vector2D;
 
 
 public class Room extends GameObject {
@@ -38,7 +42,7 @@ public class Room extends GameObject {
         position.x = (ScreenSize.getWidth() - (scale.x * TILE_SIZE * width)) / 2;
         position.y = (ScreenSize.getHeight() - (scale.y * TILE_SIZE * (height+3))) / 2;
 
-
+        cs = new CollisionSystem(null);
         pool = new BulletPool(100);
         for (var bullet : pool.getAvailalbe()){
             addChild(bullet);
@@ -106,8 +110,11 @@ public class Room extends GameObject {
             }
         }
 
-        for (var bullet : pool.getActive()){
+        for (var bullet : new ArrayList<>(pool.getActive())){
             bullet.update(delta);
+            for (var e : enemies) {
+                cs.BulletCollision(bullet, e);
+            }
         }
     }
 
