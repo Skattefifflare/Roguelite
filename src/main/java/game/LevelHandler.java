@@ -12,10 +12,10 @@ public final class LevelHandler {
     private Hearts hearts;
 
     private Room room;
-    private FadeToBlack lowTaperFade;
+    private FadeToBlack fade;
 
-    private enum RoomState{LOADING, ENTERED, RUNNING, WON, EXITED}
-    private RoomState currentState = RoomState.LOADING;
+    private enum RoomState {ENTERING, RUNNING, EXITING, LOADING}
+    private RoomState currentState = RoomState.ENTERING;
 
     public LevelHandler(RenderHandler rh){
         this.rh = rh;
@@ -29,9 +29,12 @@ public final class LevelHandler {
         room = RoomParser.getNextRoom();
         room.spawnPlayer(player);
 
+        fade = new FadeToBlack(0.5);
+
+        
         rh.queue(room); // will I have to requeue room after reassigning a new room?
         rh.queue(hearts);
-
+        rh.queue(fade);
     }
 
     public void update(double delta){
@@ -39,32 +42,38 @@ public final class LevelHandler {
         MouseHandler.takeSnapshot();
 
         switch (currentState){
-            case RoomState.EXITED:
-                currentState = RoomState.LOADING;
-                lowTaperFade.start(this::loadRoom);
-                break;
-            case RoomState.WON:
-                if (exitRoom(delta)) currentState = RoomState.EXITED;
-                break;
-            case RoomState.RUNNING:
-                player.update(delta);
-                if (room.completed()) currentState = RoomState.WON;
-                break;
-            case RoomState.ENTERED:
-
+            case ENTERING -> enterRoom(delta);
+            case RUNNING -> {
+                player.update(delta); 
+                if (room.completed()) currentState = RoomState.EXITING;
+            }
+            case EXITING -> {
+                if (exitRoom(delta)){
+                    currentState = RoomState.LOADING;
+                    fade.start(this::loadRoom);
+                }
+            }
+            case LOADING -> {}
         }
+
         room.update(delta);
-        lowTaperFade.update(delta);
+        fade.update(delta);
     }
 
+
+    
+
     private void loadRoom(){
+        rh.dequeue(room);
         room = RoomParser.getNextRoom();
         room.spawnPlayer(player);
+        rh.queueFirst(room);
+        currentState = RoomState.ENTERING;
     }
 
     private void enterRoom(double delta){
         if (player.position.x > 100){
-            currentState = RoomState.ENTERED;
+            currentState = RoomState.RUNNING;
             room.startEnemies();
             return;
         }

@@ -33,6 +33,7 @@ public class RoomParser{
                         System.out.println("invalid type name in json file: "+op.type);
                 }
             }
+            roomIndex++;
             return room;
         } catch (IOException e) {
             e.printStackTrace();
