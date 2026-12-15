@@ -53,7 +53,7 @@ public class Game {
         menu = new MainMenu(this::start);
         rh.queue(menu);
 
-        pauseMenu = new PauseMenu(this::resume);
+        pauseMenu = new PauseMenu(this::resume, this::mainMenu);
     }
 
     public void run(){
@@ -69,7 +69,10 @@ public class Game {
     private void pause() {
     rh.queue(pauseMenu);
     paused = true;
-}
+    }
+    private void mainMenu(){
+        
+    }
 
     private void update(double delta) {
     if (!started) {

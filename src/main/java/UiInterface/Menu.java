@@ -16,7 +16,11 @@ public abstract class Menu extends GameObject implements Updateable {
         super(Vector2D.zero(), Vector2D.one());
 
 }
-    
+   protected TextButton makeButton(String label, String textureName, Runnable action) {
+    return new TextButton(Vector2D.zero(),
+            new Vector2D(3 * btscale, 0.75 * btscale),
+            label, textureName, action);
+    }
     private final double renderScale = 1.25;
 
     protected void centerButtons() {
