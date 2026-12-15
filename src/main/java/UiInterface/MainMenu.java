@@ -17,20 +17,18 @@ public class MainMenu extends Menu {
     public MainMenu(Runnable onStart) {
         super();
 
-        double s = Math.max(ScreenSize.getWidth() / 480.0, ScreenSize.getHeight() / 270.0);
-
-        background = new ImageButton(new Vector2D (0,0), new Vector2D(s, s), "backgroundSlop");;
-        start = new TextButton(new Vector2D(0, 60*s), new Vector2D(3*s, 0.75*s), "start", "buttonsketch", onStart);
-        quit = new TextButton(new Vector2D(0, 180*s), new Vector2D(3*s, 0.75*s), "quit", "buttonsketch",
+        double bgscale = Math.max(ScreenSize.getWidth() / 480, ScreenSize.getHeight() / 270.0);
+        
+        background = new ImageButton(new Vector2D (0,0), new Vector2D(bgscale, bgscale), "backgroundSlop");;
+        start = new TextButton(new Vector2D(0, 0), new Vector2D(3*btscale, 0.75*btscale), "start", "buttonsketch", onStart);
+        quit = new TextButton(new Vector2D(0, 0), new Vector2D(3*btscale, 0.75*btscale), "quit", "buttonsketch",
                 () -> System.exit(0));
 
-
-        centerButton(start);
-        centerButton(quit);
 
         addChild(background);
         addChild(start);
         addChild(quit);
 
+        centerButtons();
     }
 }
