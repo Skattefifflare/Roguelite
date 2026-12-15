@@ -79,12 +79,12 @@ public class Room extends GameObject {
         this.player.position = new Vector2D(-TILE_SIZE, TILE_SIZE * 5);
         addChild(player);
         player.setScreenToLocal(this::toLocal);
+        initCollisionSystem(player);
     }
     public void startEnemies(){
         for (var enemy : enemies){
             enemy.setTarget(player);
         }
-        initCollisionSystem(player);
     }
 
     private void initCollisionSystem(Player player){
@@ -96,7 +96,7 @@ public class Room extends GameObject {
         )); 
     }
 
-    public Vector2D toLocal(Vector2D screen) {
+    public Vector2D toLocal(Vector2D screenPos) {
         return new Vector2D(
             (screenPos.x - position.x) / scale.x,
             (screenPos.y - position.y) / scale.y

@@ -60,7 +60,7 @@ public class Game {
                 MouseHandler.takeSnapshot();
             } else {
                 if (menu != null) {     
-                    rh.deQueue(menu);
+                    rh.dequeue(menu);
                     menu = null;
                 }
                 lh.update(delta);
