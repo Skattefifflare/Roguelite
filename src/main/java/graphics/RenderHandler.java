@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 import utils.Vector2D;
 import utils.*;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public final class RenderHandler {
     private record TintKey(BufferedImage image, int argb) {}
@@ -21,14 +22,17 @@ public final class RenderHandler {
     public RenderPanel getPanel() { return panel; }
 
     public RenderHandler() {
-        objects = new ArrayList<>();
+        objects = new CopyOnWriteArrayList<>(); 
         panel = new RenderPanel(this);
     }
 
     public void queue(Renderable object) {
         objects.add(object);
     }
-    public void deQueue(Renderable object){
+    public void queueFirst(Renderable object) {
+        objects.add(0, object);
+    }
+    public void dequeue(Renderable object){
         objects.remove(object);
     }
 

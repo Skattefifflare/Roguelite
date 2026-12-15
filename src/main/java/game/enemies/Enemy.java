@@ -20,7 +20,7 @@ public abstract class Enemy extends Living {
     protected   EnemyAnimation currentAnimation = EnemyAnimation.idle;
     protected   EnumMap<EnemyAnimation, Sprite> animations;
 
-    public Enemy(Vector2D pos, Vector2D scale, double speed, double hp, EnemyState currentState){
+    public Enemy(Vector2D pos, Vector2D scale, double speed, double hp){
         
         super(
             pos,
@@ -30,7 +30,8 @@ public abstract class Enemy extends Living {
             Team.ENEMY
         );
         this.speed = speed;
-        this.currentState = currentState;
+        this.currentState = new IdleState();
+        currentAnimation = EnemyAnimation.idle;
         healthbar = new Healthbar(new Vector2D(0, 0), hp);
         addChild(healthbar);
     }

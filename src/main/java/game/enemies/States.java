@@ -55,9 +55,11 @@ class IdleState implements EnemyState {
         e.animate(delta);
 
         Player player = e.getPlayer();
+        if (player == null)return false;
+        
         Vector2D diff = new Vector2D(player.position.x - e.position.x, player.position.y - e.position.y);
-        diff.normalize();
-        return (diff.getLength() < 20) ? true : false;
+        //diff.normalize();
+        return (diff.getLength() < 10) ? true : false;
     }
 }
 
@@ -110,6 +112,6 @@ class FleeState implements EnemyState {
         } else if (diff.x < 0) {
             e.flipSprite(true);
         }
-        return (diff.getLength() > 100) ? true : false;
+        return false;
     }
 }

@@ -18,9 +18,8 @@ public class Nerd extends Enemy{
     public Nerd (Vector2D startpos){
         super(startpos,
             Vector2D.one(),
-            200,
-            50,
-            new IdleState()
+            10,
+            50
         );
         shooting = new ShootingComponent(new WeaponStats(3.4, 20, 1), Team.ENEMY);
         animations = new EnumMap<>(Map.of(
@@ -37,6 +36,7 @@ public class Nerd extends Enemy{
     @Override
     public void update(double delta){
         if (currentState instanceof IdleState){
+            if (player == null)return;
             if (getPlayerDiff().getLength() < playerDist) currentState = new FleeState();
             shooting.shoot(position, player.position);
         }

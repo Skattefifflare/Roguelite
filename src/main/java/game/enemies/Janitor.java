@@ -5,7 +5,7 @@ import utils.Vector2D;
 
 public final class Janitor extends Enemy{
 
-    private double attackRadius = 30;
+    private double attackRadius = 8;
     private double chaseRadius = 700;
 
     public Janitor(Vector2D startpos){
@@ -13,8 +13,7 @@ public final class Janitor extends Enemy{
             startpos,
             Vector2D.one(),
             8,
-            50,
-            new IdleState()
+            50
         );
         animations = new EnumMap<>(Map.of(
             EnemyAnimation.idle, new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 ),
@@ -31,6 +30,7 @@ public final class Janitor extends Enemy{
     @Override
     public void update(double delta){
         if (currentState instanceof IdleState){
+            if (player == null)return;
             if (getPlayerDiff().getLength() < chaseRadius) currentState = new ChaseState();
         }
         else if (currentState instanceof ChaseState){
