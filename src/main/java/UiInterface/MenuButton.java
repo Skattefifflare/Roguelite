@@ -25,6 +25,11 @@ public abstract class MenuButton extends GameObject {
     this.bounds = new AABB(scale, pos, texture.image.getWidth(), texture.image.getHeight());
 }
 
+    public void SetPosition(double x, double y){
+        position.x = x;
+        position.y = y;
+        bounds.setPosition(position);
+    }
     protected abstract void onClick();
 
     protected abstract void whileHovered();

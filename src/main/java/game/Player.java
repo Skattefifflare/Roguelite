@@ -1,19 +1,19 @@
 package game;
-import input.InputFacade;
-import graphics.Sprite;
-import input.KeyActions;
-import input.mouse.MouseButtons;
-import input.mouse.MouseFacade;
-
 import java.awt.Color;
 import java.util.List;
+
 import game.projectile.ShootingComponent;
 import game.projectile.Team;
 import game.projectile.WeaponStats;
 import geometry.AABB;
+import graphics.Sprite;
 import graphics.Texture;
 import graphics.text.FontSizes;
 import graphics.text.TextHandler;
+import input.InputFacade;
+import input.KeyActions;
+import input.mouse.MouseButtons;
+import input.mouse.MouseFacade;
 import utils.Vector2D;
 
 public class Player extends Living {
@@ -28,7 +28,7 @@ public class Player extends Living {
     private ShootingComponent shooting;
 
     public Player(){
-        super(new Vector2D(100,100), Vector2D.one(),new AABB(Vector2D.one(),100,100,16 *3,16*3), 3);
+        super(new Vector2D(100,100), Vector2D.one(),new AABB(Vector2D.one(),100,100,16 *3,16*3), 3, Team.PLAYER);
         spriteIdle = new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 );
         
         spriteRun = new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05);
@@ -38,7 +38,7 @@ public class Player extends Living {
         text.scale = new Vector2D(0.5, 0.5);
         speed = 50;
 
-        shooting = new ShootingComponent(new WeaponStats(0.4, 100, 2), Team.PLAYER);
+        shooting = new ShootingComponent(new WeaponStats(0.4, 100, 10), Team.PLAYER);
     }
 
     @Override

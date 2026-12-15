@@ -1,10 +1,10 @@
 package physics.collision;
 
-import utils.Vector2D;
 import geometry.AABB;
+import utils.Vector2D;
+
 
 public class CollisionMath {
-
 
     public static Vector2D getOverlap(AABB a, AABB b){
         double left = Math.max(a.left(), b.left());
@@ -27,6 +27,5 @@ public class CollisionMath {
             return new Vector2D(Math.copySign(overlap.x, dx),0);
         }
             return new Vector2D(0,Math.copySign(overlap.y, dy));
-    }
-    
+    }    
 }

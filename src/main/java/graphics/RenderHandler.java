@@ -58,16 +58,16 @@ public final class RenderHandler {
                 parentPos.x + obj.getPosition().x * parentScale.x,
                 parentPos.y + obj.getPosition().y * parentScale.y
             );
-        
+
             var newScale = new Vector2D(
                 parentScale.x * obj.getScale().x,
                 parentScale.y * obj.getScale().y
             );
-        
+
             for (var texture : obj.getTextures()) {
                 drawTexture(graphics, transform, texture, newScale, newPos);
             }
-        
+
             for (var child : obj.getChildren()) {
                 drawObject(graphics, transform, child, newPos, newScale);
             }
@@ -76,7 +76,7 @@ public final class RenderHandler {
     private void drawTexture(Graphics2D graphics, AffineTransform transform, Texture texture, Vector2D objScale, Vector2D pos) {
         double scaleX = objScale.x * texture.scale.x * (texture.flipX ? -1 : 1);
         double scaleY = objScale.y * texture.scale.y;
-        
+
         Vector2D scalePiv = texture.scalePivot;
         Vector2D rotPiv = texture.rotationPivot;
         rotPiv = new Vector2D(
@@ -85,15 +85,15 @@ public final class RenderHandler {
         );
 
         transform.setToIdentity();
-        
+
         transform.translate(pos.x, pos.y);
         transform.scale(objScale.x, objScale.y);
         transform.translate(texture.offset.x, texture.offset.y);
-        
+
         transform.translate(rotPiv.x, rotPiv.y);
         transform.rotate(texture.getRotation());
         transform.translate(-rotPiv.x, -rotPiv.y);
-        
+
         transform.translate(scalePiv.x, scalePiv.y);
         transform.scale(
             texture.flipX ? -texture.scale.x : texture.scale.x,

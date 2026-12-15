@@ -4,6 +4,7 @@ import utils.Vector2D;
 
 public class Circle implements IHitbox {
 
+    //TODO: make fields consistent accros hitboxes, rely on Vector2D implementation ?
     private Vector2D position;
     private double radius;
     private Vector2D scale;
@@ -19,7 +20,13 @@ public class Circle implements IHitbox {
         this.radius = radius;
     }
     
+    public Vector2D getPosition(){
+        return position;
+    }
 
+    public double getRadius(){
+        return radius;
+    }
 
 
 
@@ -30,12 +37,19 @@ public class Circle implements IHitbox {
         return (dx * dx + dy * dy) < (radius * radius);
     }
 
-    public boolean intersects(Circle other){
+    @Override
+    public boolean intersect(IHitbox other){
+        return other.intersect(this);
+    }
+
+    @Override
+    public boolean intersect(Circle other){
 
         return true;
     }
 
-    public boolean intersects(AABB other){
+    @Override
+    public boolean intersect(AABB other){
         double dx = position.x - Math.max(other.left(), Math.min(position.x, other.right()));
         double dy = position.y - Math.max(other.top(), Math.min(position.y, other.bottom()));
 

@@ -1,49 +1,38 @@
 package physics.collision;
 import java.util.List;
 
-
-import game.Entity;
-import game.enemies.Enemy;
-import game.room.*;
-import game.projectile.Bullet;
-import game.projectile.BulletPool;
-import game.projectile.Team;
-import geometry.AABB;
-import utils.Vector2D;
+import physics.collision.rules.CollisionStrategy;
 
 
 public class CollisionSystem {
 
+    private final List<CollisionStrategy> strategies;
     //TODO: Refactor this system to work better with abstraction and different behaviour
-    public static final int TILE_SIZE = 32;
 
-    private int [][] grid;
+    // Suggested structure visitor Class for choosing type of collision. 
+    // Resolver class for holding resole logic
+    // This class for computing and looping
 
-    public CollisionSystem(int[][] grid){
-        this.grid = grid;
-    }
-    public static void solidCollision(Entity entity, Obstacle obstacle){
-        if (CollisionDetector.intersects(entity.getHitBox(), obstacle.getHitBox())){
-            CollisionResolver.update(entity, obstacle.getHitBox());
-        }
-    }
-    //Make this less bad XD, comes with refactoring the class, currently only works for Player shooting Enemy
-    public void BulletCollision(Bullet bullet,Enemy enemy){
-        if (CollisionDetector.intersects(bullet.getHitBox(), enemy.getHitBox())) {
-            enemy.damage(bullet.onHit(enemy, Team.ENEMY)); //Deal damage to enemy
-            if (!bullet.isActive()) {
-                BulletPool.Release(bullet); //Remove if pierce = 0
-            }
-        }
-    }
-    
+    //tile vs living for game collision, should be the same for obstacles and walls i think
+    //we also want to detect living vs bullet if shot you know
+    //we additionally want to be able to check if player collides with a trigger zone for elevator and pickups etc
+    //we want it to check on grid, for tiles so we can use a good broadphase
+    //public static final int TILE_SIZE = 32;
 
-     public void update(List<Entity> entities){
-       for(Entity entity : entities){
-            entityVsSolid(entity);
+    //private int [][] grid;
+
+    public CollisionSystem( List<CollisionStrategy> strategies){
+        //this.grid = grid;
+        //int[][] grid,
+        this.strategies = strategies;
+    }
+     public void update(){
+        for(CollisionStrategy strategy : strategies){
+            strategy.apply(); //iterates all strategies
         }
     }
 
+   /*  //some kind of broadphase, make better 
     private void entityVsSolid(Entity e){
         AABB box = e.getHitBox();
 
@@ -75,4 +64,5 @@ public class CollisionSystem {
             }
         }
     }
+        */
 }
