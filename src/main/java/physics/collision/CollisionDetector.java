@@ -3,6 +3,7 @@ package physics.collision;
 import geometry.AABB;
 
 
+//Do we need you? can we rehash you? 
 final class CollisionDetector {
     private CollisionDetector(){}
 

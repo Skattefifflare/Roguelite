@@ -1,11 +1,19 @@
 package game.enemies;
-import java.util.*;
-import graphics.*;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+
+import game.projectile.ShootingComponent;
+import game.projectile.Team;
+import game.projectile.WeaponStats;
+import graphics.Sprite;
+import graphics.Texture;
 import utils.Vector2D;
 
 public class Nerd extends Enemy{
 
     private double playerDist = 200;
+    private ShootingComponent shooting;
 
     public Nerd (Vector2D startpos){
         super(startpos,
@@ -14,6 +22,7 @@ public class Nerd extends Enemy{
             50,
             new IdleState()
         );
+        shooting = new ShootingComponent(new WeaponStats(3.4, 20, 1), Team.ENEMY);
         animations = new EnumMap<>(Map.of(
             EnemyAnimation.idle, new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 ),
             EnemyAnimation.run, new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05)
@@ -29,10 +38,12 @@ public class Nerd extends Enemy{
     public void update(double delta){
         if (currentState instanceof IdleState){
             if (getPlayerDiff().getLength() < playerDist) currentState = new FleeState();
+            shooting.shoot(position, player.position);
         }
         else if (currentState instanceof FleeState){
-            if (getPlayerDiff().getLength() > playerDist) currentState = new IdleState();
+            if (getPlayerDiff().getLength() > playerDist) currentState = new IdleState(); 
         }
         super.update(delta);
+        shooting.update(delta);
     }
 }

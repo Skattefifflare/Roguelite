@@ -3,12 +3,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 import game.GameObject;
+import game.Living;
 import game.Player;
 import game.enemies.Enemy;
 import game.enemies.EnemyTypes;
 import game.projectile.BulletPool;
 import graphics.Texture;
 import physics.collision.CollisionSystem;
+import physics.collision.rules.BulletStrategy;
+import physics.collision.rules.SolidStrategy;
 import utils.ScreenSize;
 import utils.Vector2D;
 
@@ -24,6 +27,7 @@ public class Room extends GameObject {
     private ArrayList<Obstacle> obstacles;
     private ArrayList<Enemy>    enemies;
     private Player              player;
+    private final List<Living> living;
 
     private BulletPool pool;
 
@@ -36,13 +40,13 @@ public class Room extends GameObject {
         
         obstacles = new ArrayList<>();
         enemies = new ArrayList<>();
+        living = new ArrayList();
 
         rt = new RoomTextures(TILE_SIZE, width, height, tier);
 
         position.x = (ScreenSize.getWidth() - (scale.x * TILE_SIZE * width)) / 2;
         position.y = (ScreenSize.getHeight() - (scale.y * TILE_SIZE * (height+3))) / 2;
 
-        cs = new CollisionSystem(null);
         pool = new BulletPool(100);
         for (var bullet : pool.getAvailalbe()){
             addChild(bullet);
@@ -70,7 +74,18 @@ public class Room extends GameObject {
         for (var enemy : enemies){
             enemy.setTarget(player);
         }
+        initCollisionSystem(player);
     }
+
+    private void initCollisionSystem(Player player){
+        living.add(this.player);
+
+        cs = new CollisionSystem(List.of(
+            new BulletStrategy(pool.getActive(), living, obstacles),
+            new SolidStrategy(living, obstacles)
+        )); 
+    }
+
     public Vector2D toLocal(Vector2D screen) {
         return new Vector2D(
             (screen.x - position.x) / scale.x,
@@ -84,6 +99,8 @@ public class Room extends GameObject {
             var newEnemy = enemy.getType().getDeclaredConstructor(Vector2D.class).newInstance(spawn);
             addChild(newEnemy);
             enemies.add(newEnemy);
+            //TODO: ugly hack fix
+            living.add(newEnemy);
         } catch (ReflectiveOperationException e) {
             throw new RuntimeException(e);
         }
@@ -103,19 +120,35 @@ public class Room extends GameObject {
     public void update(double delta){
         for (var enemy : enemies){enemy.update(delta);}
 
+        /*
         for (var o : obstacles){
             CollisionSystem.solidCollision(player, o);
             for (var e : enemies){
                 CollisionSystem.solidCollision(e, o);
             }
         }
+        */
 
+
+        for(var bullet : pool.getActive()){
+        bullet.update(delta);
+        System.out.println(BulletPool.getActiveCount());
+        System.out.println(BulletPool.getAvailableCount());
+
+        
+
+       }
+
+        cs.update();
+
+        /* 
         for (var bullet : new ArrayList<>(pool.getActive())){
             bullet.update(delta);
             for (var e : enemies) {
                 cs.BulletCollision(bullet, e);
             }
         }
+        */
     }
 
 

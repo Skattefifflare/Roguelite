@@ -13,7 +13,7 @@ public class WeaponStats {
     public Vector2D size = Vector2D.one();
     public int count = 1;
     public double spreadAngle = 0;
-    public int pierce = 1;
+    public int pierce = 0;
 
     //Init values for weapon stats
     public WeaponStats(double fireDelay, double bulletSpeed, int bulletDmg){
