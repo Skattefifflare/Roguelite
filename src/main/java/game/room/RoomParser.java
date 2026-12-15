@@ -2,12 +2,13 @@ package game.room;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.File;
 import java.io.IOException;
-import javax.xml.crypto.Data;
 import game.enemies.*;
-import graphics.*;
 
 public class RoomParser{
     private static int roomIndex = 1;
+
+
+    private static ObstacleFactory factory = new ObstacleFactory();
     
     public static Room getNextRoom() {
         ObjectMapper mapper = new ObjectMapper();
@@ -27,8 +28,9 @@ public class RoomParser{
                         break;
                     case "desk":
                         room.addObstacle(Obstacles.desk, op.x, op.y);
+                        break;
                     default:
-                        System.out.println("invalid type name in json file");
+                        System.out.println("invalid type name in json file: "+op.type);
                 }
             }
             return room;

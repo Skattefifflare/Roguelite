@@ -6,7 +6,6 @@ import geometry.*;
 
 public class ObstacleFactory{
 
-
     public static Obstacle newDesk(int tier, Vector2D position, int scale){
         var texture =ImageLoader.loadTexture("office/desks/desk"+tier);
         

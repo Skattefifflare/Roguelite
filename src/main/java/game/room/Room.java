@@ -11,32 +11,36 @@ import game.projectile.*;
 
 public class Room extends GameObject {
     private static final int TILE_SIZE = 32;
-    private int width, height, tier;
+    private int tiles_x, tiles_y, tier;
+    public final double width, height;
     
     private CollisionSystem cs;
-    private RoomTextures rt;
+    private RoomBackground background;
 
 
     private ArrayList<Obstacle> obstacles;
     private ArrayList<Enemy>    enemies;
     private Player              player;
+    private BulletPool          pool;
 
-    private BulletPool pool;
 
-
-    public Room(int width, int height, int tier){
+    public Room(int tiles_x, int tiles_y, int tier){
         super(Vector2D.zero(), new Vector2D(3, 3));
-        this.width = width;
-        this.height = height;
+        this.tiles_x = tiles_x;
+        this.tiles_y = tiles_y;
         this.tier = tier;
+
+        width  = tiles_x * TILE_SIZE;
+        height = (tiles_y+2) * TILE_SIZE; //magic number to account for wall height
         
         obstacles = new ArrayList<>();
         enemies = new ArrayList<>();
 
-        rt = new RoomTextures(TILE_SIZE, width, height, tier);
-
-        position.x = (ScreenSize.getWidth() - (scale.x * TILE_SIZE * width)) / 2;
-        position.y = (ScreenSize.getHeight() - (scale.y * TILE_SIZE * (height+3))) / 2;
+        background = new RoomBackground(TILE_SIZE, tiles_x, tiles_y, tier);
+        addChild(background);
+        
+        position.x = (ScreenSize.getWidth() - (scale.x * TILE_SIZE * tiles_x)) / 2;
+        position.y = (ScreenSize.getHeight() - (scale.y * TILE_SIZE * (tiles_y+3))) / 2;
 
 
         pool = new BulletPool(100);
@@ -61,16 +65,17 @@ public class Room extends GameObject {
         this.player = player;
         this.player.position = new Vector2D(-TILE_SIZE, TILE_SIZE * 5);
         addChild(player);
-        player.setScreenToLocal(this::toLocal);
-
+        player.setScreenToLocal(this::toLocal); 
+    }
+    public void startEnemies(){
         for (var enemy : enemies){
             enemy.setTarget(player);
         }
     }
-    public Vector2D toLocal(Vector2D screen) {
+    public Vector2D toLocal(Vector2D screenPos) {
         return new Vector2D(
-            (screen.x - position.x) / scale.x,
-            (screen.y - position.y) / scale.y
+            (screenPos.x - position.x) / scale.x,
+            (screenPos.y - position.y) / scale.y
         );
     }
     
@@ -116,7 +121,6 @@ public class Room extends GameObject {
 
     @Override
     protected final void queueTextures(List<Texture> out) {
-        out.addAll(rt.getRoomTextures(TILE_SIZE, width, height));
     }
 
     public boolean roomFinished(){

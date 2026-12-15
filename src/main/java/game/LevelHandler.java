@@ -11,9 +11,10 @@ public final class LevelHandler {
     private Player player;
     private Hearts hearts;
     
-    private Room room1;
+    private Room room;
+    private FadeToBlack lowTaperFade;
 
-    //private MainMenu menu;
+
     private boolean started;
     private boolean entered;
     private boolean exited;
@@ -28,35 +29,48 @@ public final class LevelHandler {
         player = new Player();
         hearts = new Hearts(player);
 
-        room1 = RoomParser.getNextRoom();
-        room1.spawnPlayer(player);
+        room = RoomParser.getNextRoom();
+        room.spawnPlayer(player);
         
-        
-        rh.queue(room1);
+        rh.queue(room); // will I have to requeue room after reassigning a new room?
         rh.queue(hearts);
-        
-        //menu = new MainMenu(new Vector2D(0, 0), () -> System.out.println("start"));
-        //rh.queue(menu);
     }
 
     public void update(double delta){
-        if (!entered){enterRoom(delta);}
-
-        else {player.update(delta);}
-        
         InputHandler.takeSnapshot();
         MouseHandler.takeSnapshot();
+
         
-        room1.update(delta);
+        if (!entered){enterRoom(delta);}
+        else if (won && !exited){exitRoom(delta);}
+        else {player.update(delta);}
+
+        if (won &&)
+
+        if (InputFacade.justpressed(KeyActions.skipLevel)){ //here would be the room.finished check instead
+            won = true;      
+            System.out.println("won");
+            lowTaperFade.start(this::loadRoom);
+        }
+        
+        room.update(delta);
+    }
+
+    private void loadRoom(){
+        room = RoomParser.getNextRoom();
+        room.spawnPlayer(player);        
     }
     
     private void enterRoom(double delta){
-        if (player.position.x > 50){entered = true; return;}
+        if (player.position.x > 100){
+            entered = true; 
+            room.startEnemies();
+            return;
+        }
         player.forceMove(delta);
     }
-    private void exitRoom(double delta){
-        int roomWidth = 1; // TODO: add real room size 
-        if (player.position.x > roomWidth){exited = true; return;}
+    private void exitRoom(double delta){ 
+        if (player.position.x > room.width){exited = true; System.out.println("exited");return;}
         player.forceMove(delta);
     }
 
@@ -65,9 +79,11 @@ public final class LevelHandler {
         InputHandler.bindkey("D", KeyActions.moveRight);
         InputHandler.bindkey("W", KeyActions.moveUp);
         InputHandler.bindkey("S", KeyActions.moveDown);
+        InputHandler.bindkey("E", KeyActions.skipLevel);
     }
 
-
+    
+    //WIP code for granting effects capabilities. Move to the Room or something ig
     /*
     private void sort(Object object){
         if (object instanceof IQuerent q) {q.receiveTheGreatWishGranter(this::grant); }
