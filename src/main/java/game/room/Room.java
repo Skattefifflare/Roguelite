@@ -7,13 +7,13 @@ import physics.collision.CollisionSystem;
 import java.util.*;
 import game.enemies.*;
 import game.projectile.*;
-
+import input.*;
 
 public class Room extends GameObject {
     private static final int TILE_SIZE = 32;
     private int tiles_x, tiles_y, tier;
     public final double width, height;
-    
+
     private CollisionSystem cs;
     private RoomBackground background;
 
@@ -32,13 +32,13 @@ public class Room extends GameObject {
 
         width  = tiles_x * TILE_SIZE;
         height = (tiles_y+2) * TILE_SIZE; //magic number to account for wall height
-        
+
         obstacles = new ArrayList<>();
         enemies = new ArrayList<>();
 
         background = new RoomBackground(TILE_SIZE, tiles_x, tiles_y, tier);
         addChild(background);
-        
+
         position.x = (ScreenSize.getWidth() - (scale.x * TILE_SIZE * tiles_x)) / 2;
         position.y = (ScreenSize.getHeight() - (scale.y * TILE_SIZE * (tiles_y+3))) / 2;
 
@@ -58,14 +58,14 @@ public class Room extends GameObject {
         rightDoor.scalePivot = new Vector2D(rightDoor.image.getWidth(), 0);
 
         window.offset.y =20;
-        */  
+        */
     }
-    
+
     public void spawnPlayer(Player player){
         this.player = player;
         this.player.position = new Vector2D(-TILE_SIZE, TILE_SIZE * 5);
         addChild(player);
-        player.setScreenToLocal(this::toLocal); 
+        player.setScreenToLocal(this::toLocal);
     }
     public void startEnemies(){
         for (var enemy : enemies){
@@ -78,7 +78,7 @@ public class Room extends GameObject {
             (screenPos.y - position.y) / scale.y
         );
     }
-    
+
     public void addEnemy(EnemyTypes enemy, int x, int y){
         Vector2D spawn = new Vector2D(x * TILE_SIZE, y * TILE_SIZE);
         try {
@@ -91,7 +91,7 @@ public class Room extends GameObject {
     }
     public void addObstacle(Obstacles obstacle, int x, int y){
         Obstacle o = ObstacleFactory.newDesk(
-            tier, 
+            tier,
             new Vector2D(x*TILE_SIZE, (y+2)*TILE_SIZE),
             1 //TODO:bad idea
         );
@@ -99,7 +99,7 @@ public class Room extends GameObject {
         addChild(o);
     }
 
-    
+
 
     public void update(double delta){
         for (var enemy : enemies){enemy.update(delta);}
@@ -117,13 +117,14 @@ public class Room extends GameObject {
     }
 
 
-    
+
 
     @Override
     protected final void queueTextures(List<Texture> out) {
     }
 
-    public boolean roomFinished(){
+    public boolean completed(){
+        if (InputFacade.justpressed(KeyActions.skipLevel)) return true;
         if (enemies.size() == 0) return true;
         return false;
     }
