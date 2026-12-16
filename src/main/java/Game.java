@@ -11,69 +11,76 @@ import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 import utils.*;
 
-
 public class Game {
-    RenderHandler rh;
-
-    LevelHandler lh;
-
-    MainMenu menu;
-    boolean started = false;
+    private RenderHandler rh;
+    private LevelHandler lh;
+    private MainMenu menu;
+    private boolean started = false;
 
     public Game() throws InterruptedException, InvocationTargetException {
         System.setProperty("sun.java2d.opengl", "false");
         System.setProperty("sun.java2d.d3d", "false");
-        
+
         SwingUtilities.invokeAndWait(() -> {
             JFrame window = new JFrame("Måndag");
 
             window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             window.setUndecorated(true);
-            
 
             rh = new RenderHandler();
             window.add(rh.getPanel());
-            
+
             GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
             gd.setFullScreenWindow(window);
 
             ScreenSize.init(gd);
         });
-        
-        lh = new LevelHandler(rh);
 
-        menu = new MainMenu(Vector2D.zero(), this::start);
-        rh.queue(menu);
+        lh = new LevelHandler(rh, this::openMainMenu);
+        openMainMenu();
     }
 
-    public void run(){
+    public void run() {
         gameLoop();
     }
-    public void start() {
-            started = true;
-    }
-    private void update(double delta) {
-            if (!started) {
-                menu.update(delta);
-               
-                InputHandler.takeSnapshot();
-                MouseHandler.takeSnapshot();
-            } else {
-                if (menu != null) {     
-                    rh.dequeue(menu);
-                    menu = null;
-                }
-                lh.update(delta);
-            }
-        }
 
-    private void draw(){
+    public void start() {
+        if (menu != null) {
+            rh.dequeue(menu);
+            menu = null;
+        }
+        lh.startNewRun();
+        started = true;
+    }
+
+    public void openMainMenu() {
+        started = false;
+        if (menu == null) {
+            menu = new MainMenu(Vector2D.zero(), this::start);
+            rh.queue(menu);
+        }
+    }
+
+    private void update(double delta) {
+        InputHandler.takeSnapshot();
+        MouseHandler.takeSnapshot();
+
+        if (!started) {
+            if (menu != null) {
+                menu.update(delta);
+            }
+        } else {
+            lh.update(delta);
+        }
+    }
+
+    private void draw() {
         rh.draw();
     }
 
     private void gameLoop() {
         long last = System.nanoTime();
-        while(true) {
+        while (true) {
             long now = System.nanoTime();
             double delta = (now - last) / 1_000_000_000.0;
             last = now;
