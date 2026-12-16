@@ -31,7 +31,7 @@ public final class LevelHandler {
 
         fade = new FadeToBlack(0.5);
 
-        
+
         rh.queue(room); // will I have to requeue room after reassigning a new room?
         rh.queue(hearts);
         rh.queue(fade);
@@ -48,7 +48,7 @@ public final class LevelHandler {
         switch (currentState){
             case ENTERING -> enterRoom(delta);
             case RUNNING -> {
-                player.update(delta); 
+                player.update(delta);
                 if (room.completed()) currentState = RoomState.EXITING;
             }
             case EXITING -> {
@@ -65,8 +65,6 @@ public final class LevelHandler {
     }
 
 
-    
-
     private void loadRoom(){
         rh.dequeue(room);
         room = RoomParser.getNextRoom();
@@ -76,7 +74,7 @@ public final class LevelHandler {
     }
 
     private void enterRoom(double delta){
-        if (player.position.x > 100){
+        if (player.position.x > 32){
             currentState = RoomState.RUNNING;
             room.startEnemies();
             return;
