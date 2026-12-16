@@ -10,6 +10,7 @@ import utils.Vector2D;
 public abstract class GameObject implements Renderable{
     private final List<GameObject> children = new ArrayList<>();
     public void addChild(GameObject c) { children.add(c); }
+    public void removeChild(GameObject c) {children.remove(c);}
     public List<GameObject> getChildren() { return children; }
 
 

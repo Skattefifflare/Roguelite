@@ -21,7 +21,7 @@ public abstract class Enemy extends Living {
     protected   EnumMap<EnemyAnimation, Sprite> animations;
 
     public Enemy(Vector2D pos, Vector2D scale, double speed, double hp){
-        
+
         super(
             pos,
             scale,
@@ -48,6 +48,8 @@ public abstract class Enemy extends Living {
             currentState.startState(this);
         }
         stateDone = currentState.update(this, delta);
+
+        healthbar.update(hp);
     }
 
 

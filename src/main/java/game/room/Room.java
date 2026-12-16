@@ -93,7 +93,7 @@ public class Room extends GameObject {
         cs = new CollisionSystem(List.of(
             new BulletStrategy(pool.getActive(), living, obstacles),
             new SolidStrategy(living, obstacles)
-        )); 
+        ));
     }
 
     public Vector2D toLocal(Vector2D screenPos) {
@@ -128,30 +128,25 @@ public class Room extends GameObject {
 
 
     public void update(double delta){
-        for (var enemy : enemies){enemy.update(delta);}
-
-        /*
-        for (var o : obstacles){
-            CollisionSystem.solidCollision(player, o);
-            for (var e : enemies){
-                CollisionSystem.solidCollision(e, o);
+        for (var it = enemies.iterator(); it.hasNext();) {
+                var enemy = it.next();
+                enemy.update(delta);
+                if (enemy.getHp() <= 0){
+                    it.remove();
+                    living.remove(enemy);
+                    removeChild(enemy);
+                }
             }
-        }
-        */
-
 
         for(var bullet : pool.getActive()){
         bullet.update(delta);
         System.out.println(BulletPool.getActiveCount());
         System.out.println(BulletPool.getAvailableCount());
-
-        
-
        }
 
         cs.update();
 
-        /* 
+        /*
         for (var bullet : new ArrayList<>(pool.getActive())){
             bullet.update(delta);
             for (var e : enemies) {
@@ -169,7 +164,7 @@ public class Room extends GameObject {
     }
 
     public boolean completed(){
-        if (InputFacade.justpressed(KeyActions.skipLevel)) return true;
+        if (InputFacade.justpressed(KeyActions.skipLevel)) return true; // hack for testing
         if (enemies.size() == 0) return true;
         return false;
     }
