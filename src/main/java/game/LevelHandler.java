@@ -37,10 +37,6 @@ public final class LevelHandler {
         rh.queue(fade);
     }
 
-    public void startGame(){
-
-    }
-
     public void update(double delta){
         InputHandler.takeSnapshot();
         MouseHandler.takeSnapshot();

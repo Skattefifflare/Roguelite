@@ -32,7 +32,7 @@ public class Room extends GameObject {
     private ArrayList<Obstacle> obstacles;
     private ArrayList<Enemy>    enemies;
     private Player              player;
-    private final List<Living> living;
+    private final List<Living>  living;
 
     private BulletPool pool;
 
