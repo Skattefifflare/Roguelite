@@ -5,21 +5,21 @@ import utils.Vector2D;
 
 public final class Janitor extends Enemy{
 
-    private double attackRadius = 30;
+    private double attackRadius = 15;
     private double chaseRadius = 700;
 
     public Janitor(Vector2D startpos){
         super(
             startpos,
-            Vector2D.one(),
+            new Vector2D(0.5, 0.5),
             8,
             50,
             new IdleState()
         );
         animations = new EnumMap<>(Map.of(
-            EnemyAnimation.idle, new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 ),
-            EnemyAnimation.run, new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05),
-            EnemyAnimation.attack, new Sprite("BIRDMANATTACK", 16, 16, 8, 0.05)
+            EnemyAnimation.idle, new Sprite("JanitorIdlefr", 32, 32, 5, 0.2 ),
+            EnemyAnimation.run, new Sprite("JanitorRuns", 32, 32, 7, 0.05),
+            EnemyAnimation.attack, new Sprite("JanitorAttacks", 32, 32, 8, 0.05)
         ));
     }
 
