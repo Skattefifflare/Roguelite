@@ -16,7 +16,7 @@ public class Nerd extends Enemy {
 
     private double minDist = 50;     // För nära -> backa (valfritt)
     private double desiredDist = 110; // Lagom avstånd -> sluta jaga / sluta backa
-    private double maxDist = 140;     // För långt bort -> börja jaga
+    private double maxDist = 110;     // För långt bort -> börja jaga
 
     private ShootingComponent shooting;
 

@@ -43,8 +43,8 @@ public final class Janitor extends Enemy{
             if (getPlayerDiff().getLength() < attackRadius) currentState = new AttackState();
             else if (getPlayerDiff().getLength() > chaseRadius) currentState = new IdleState();
         }
-        else if (currentState instanceof AttackState){
-            if (stateDone) currentState = new ChaseState();
+        else if (currentState instanceof AttackState a){
+            if (a.attackFinished()) currentState = new ChaseState();
         }
         super.update(delta);
     }

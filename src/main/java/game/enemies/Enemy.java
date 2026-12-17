@@ -15,7 +15,6 @@ public abstract class Enemy extends Living {
     private     Healthbar   healthbar;
     protected   EnemyState  currentState;
     private     EnemyState  previousState;
-    protected   boolean     stateDone;
     protected   EnemyAnimation currentAnimation = EnemyAnimation.idle;
     protected   EnumMap<EnemyAnimation, Sprite> animations;
 
@@ -46,7 +45,8 @@ public abstract class Enemy extends Living {
             previousState = currentState;
             currentState.startState(this);
         }
-        stateDone = currentState.update(this, delta);
+         currentState.update(this, delta);
+
 
         healthbar.update(hp);
     }
