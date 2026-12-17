@@ -18,7 +18,7 @@ public abstract class Living extends Entity {
         this.team = team;
     }
     public void damage(double damage){hp -= damage; if (hp <= 0) die();}
-    public boolean isDead(){return hp < 0 ? true : false;}
+    public boolean isDead(){return hp <= 0;}
 
     public void die(){System.out.println("RIP");} //overridea i subklass
 

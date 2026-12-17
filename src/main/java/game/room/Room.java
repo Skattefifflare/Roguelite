@@ -29,6 +29,8 @@ public class Room extends GameObject {
     private RoomBackground background;
 
 
+    private boolean ToggleCollision = false; 
+
     private ArrayList<Obstacle> obstacles;
     private ArrayList<Enemy>    enemies;
     private Player              player;
