@@ -12,7 +12,7 @@ public final class Janitor extends Enemy{
         super(
             startpos,
             Vector2D.one(),
-            8,
+            35,
             50
         );
         animations = new EnumMap<>(Map.of(

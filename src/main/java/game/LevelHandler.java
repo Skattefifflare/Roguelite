@@ -12,6 +12,7 @@ public final class LevelHandler {
     private final Runnable onMainMenu;
 
     private Player player;
+    private PlayerController playerController;
     private Hearts hearts;
     private GameOverMenu gameOverMenu;
 
@@ -42,6 +43,7 @@ public final class LevelHandler {
         RoomParser.reset();
 
         player = new Player();
+        playerController = new PlayerController(player);
         hearts = new Hearts(player);
 
         room = RoomParser.getNextRoom();
@@ -50,6 +52,7 @@ public final class LevelHandler {
             return;
         }
 
+        playerController.setRoom(room);
         room.spawnPlayer(player);
         fade = new FadeToBlack(0.5);
 
@@ -77,6 +80,9 @@ public final class LevelHandler {
             case ENTERING -> enterRoom(delta);
             case RUNNING -> {
                 player.update(delta);
+                if (playerController != null) {
+                    playerController.update(delta);
+                }
                 if (room != null && room.completed()) {
                     roomsCleared++;
                     currentState = RoomState.EXITING;
@@ -123,6 +129,9 @@ public final class LevelHandler {
         }
 
         room = nextRoom;
+        if (playerController != null) {
+            playerController.setRoom(room);
+        }
         room.spawnPlayer(player);
         rh.queueFirst(room);
 
@@ -153,6 +162,7 @@ public final class LevelHandler {
             rh.dequeue(fade);
             fade = null;
         }
+        playerController = null;
     }
 
     private void bringMenuToFront() {

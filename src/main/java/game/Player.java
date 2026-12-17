@@ -1,4 +1,5 @@
 package game;
+
 import java.awt.Color;
 import java.util.List;
 
@@ -10,10 +11,6 @@ import graphics.Sprite;
 import graphics.Texture;
 import graphics.text.FontSizes;
 import graphics.text.TextHandler;
-import input.InputFacade;
-import input.KeyActions;
-import input.mouse.MouseButtons;
-import input.mouse.MouseFacade;
 import utils.Vector2D;
 
 public class Player extends Living {
@@ -24,13 +21,11 @@ public class Player extends Living {
     private Texture text;
     private double speed;
 
-
     private ShootingComponent shooting;
 
-    public Player(){
-        super(new Vector2D(100,100), Vector2D.one(),new AABB(Vector2D.one(),100,100,16 *3,16*3), 3, Team.PLAYER);
-        spriteIdle = new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 );
-        
+    public Player() {
+        super(new Vector2D(100, 100), Vector2D.one(), new AABB(Vector2D.one(), 100, 100, 16 * 3, 16 * 3), 3, Team.PLAYER);
+        spriteIdle = new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2);
         spriteRun = new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05);
         currentSprite = spriteIdle;
 
@@ -56,54 +51,53 @@ public class Player extends Living {
 
     @Override
     public void update(double delta) {
-        var direction = getDirection();
-
         if (isDead()) {
             currentSprite = Sprite.play(delta, currentSprite, spriteIdle);
             return;
         }
-        super.move(Vector2D.multiply(direction, speed), delta);
+        shooting.update(delta);
+    }
 
-        if (direction.getLength() != 0) {currentSprite = Sprite.play(delta, currentSprite, spriteRun);}
-        else{currentSprite = Sprite.play(delta, currentSprite, spriteIdle);}
+    public void moveInDirection(Vector2D direction, double delta) {
+        if (isDead()) {
+            currentSprite = Sprite.play(delta, currentSprite, spriteIdle);
+            return;
+        }
 
+        Vector2D dir = direction != null
+                ? new Vector2D(direction.x, direction.y)
+                : Vector2D.zero();
+        dir.normalize();
 
+        super.move(Vector2D.multiply(dir, speed), delta);
 
-        if (direction.x > 0) {
+        if (dir.getLength() != 0) {
+            currentSprite = Sprite.play(delta, currentSprite, spriteRun);
+        } else {
+            currentSprite = Sprite.play(delta, currentSprite, spriteIdle);
+        }
+
+        if (dir.x > 0) {
             currentSprite.flipX(false);
-        } else if (direction.x < 0) {
+        } else if (dir.x < 0) {
             currentSprite.flipX(true);
         }
+    }
 
-
-        shooting.update(delta);
-        
-        if (MouseFacade.clicked(MouseButtons.left)){
-            shooting.shoot(position, screenToLocal.apply(MouseFacade.getMousePos()));
+    public void shootTowards(Vector2D localTarget) {
+        if (isDead() || localTarget == null) {
+            return;
         }
+        shooting.shoot(new Vector2D(position.x, position.y), localTarget);
     }
-    private java.util.function.UnaryOperator<Vector2D> screenToLocal = v -> v;
-    
-    public void setScreenToLocal(java.util.function.UnaryOperator<Vector2D> f) {
-        screenToLocal = f;
-    }
-    
-    public void forceMove(double delta){
+
+    public void forceMove(double delta) {
         currentSprite = Sprite.play(delta, currentSprite, spriteRun);
-        super.move(Vector2D.multiply(new Vector2D(1, 0), speed/2), delta);
+        super.move(Vector2D.multiply(new Vector2D(1, 0), speed / 2), delta);
     }
 
-    private Vector2D getDirection(){
-        Vector2D direction = new Vector2D(
-            (InputFacade.pressed(KeyActions.moveRight) ? 1 : 0) - (InputFacade.pressed(KeyActions.moveLeft) ? 1 : 0),
-            (InputFacade.pressed(KeyActions.moveDown) ? 1 : 0) - (InputFacade.pressed(KeyActions.moveUp) ? 1 : 0)
-        );
-        direction.normalize();
-        return direction;
+    public void forceWalk(double delta) {
+        position.x += 2;
+        currentSprite = Sprite.play(delta, currentSprite, spriteRun);
     }
-    public void forceWalk(double delta){
-            position.x += 2;
-            currentSprite = Sprite.play(delta, currentSprite, spriteRun);
-    }
-
 }
