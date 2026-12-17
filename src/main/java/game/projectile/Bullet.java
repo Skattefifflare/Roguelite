@@ -10,6 +10,13 @@ import graphics.ImageLoader;
 import graphics.Texture;
 import utils.Vector2D;
 
+/**
+ * Bullet
+ * logic for making and updating a game bullet
+ *
+ * 
+ * @author Jonathan Gustafsson
+ */
 
 public class Bullet extends Entity{
     private final Texture bulletTexture;
@@ -17,10 +24,9 @@ public class Bullet extends Entity{
 
     private boolean active;
     private Vector2D velocity;
-    private Team team;
+    private Team team; //shot by enemy or player
     private int damage;
     private int pierceLeft;
-
 
     public Bullet(){
         super(Vector2D.zero(), new Vector2D(0.2, 0.2),new AABB(new Vector2D(0.2, 0.2),new Vector2D(0,0), 1, 1));
@@ -42,10 +48,9 @@ public class Bullet extends Entity{
         this.active = true;
     }
 
-
     public int onHit(Living target){
         if(!active || target.getTeam() == team || !alreadyHit.add(target)) return 0; //no hit
-        if(pierceLeft-- <= 0) deactivate(); //check pierce count the lower it by 1, if 0 deactivate.
+        if(pierceLeft-- <= 0) deactivate(); //check pierce count then lower it by 1, if 0 deactivate.
         return damage;
     }
 

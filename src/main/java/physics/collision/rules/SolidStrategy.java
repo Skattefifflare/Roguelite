@@ -15,7 +15,7 @@ public class SolidStrategy implements CollisionStrategy{
     private final List<AABB> walls;
 
 
-    public SolidStrategy(List<Living> living, List<Obstacle> obstacles, List<AABB> walls){ //TODO: figure out how to add Tiles should they just be obstacles? 
+    public SolidStrategy(List<Living> living, List<Obstacle> obstacles, List<AABB> walls){
         this.living = living;
         this.obstacles = obstacles;
         this.walls = walls;
@@ -29,7 +29,7 @@ public class SolidStrategy implements CollisionStrategy{
         }
     }
 
-    //fix something for other tiles, need to kinda specify what is an obstacle what is a tile ?
+    
     private void hitObstacle(Living l){
         for(Obstacle o : obstacles){
             if(l.getHitBox().intersect(o.getHitBox())){
@@ -38,7 +38,7 @@ public class SolidStrategy implements CollisionStrategy{
         }
     }
 
-    //TODO: ugly hack slao them together
+
     private void hitWall(Living l){
         for (AABB wall: walls) {
             if (l.getHitBox().intersect(wall)) {
