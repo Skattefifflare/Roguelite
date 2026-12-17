@@ -16,16 +16,15 @@ public abstract class Enemy extends Living {
     protected   EnemyState  currentState;
     private     EnemyState  previousState;
     protected   boolean     stateDone;
-
     protected   EnemyAnimation currentAnimation = EnemyAnimation.idle;
     protected   EnumMap<EnemyAnimation, Sprite> animations;
 
-    public Enemy(Vector2D pos, Vector2D scale, double speed, double hp){
+    public Enemy(Vector2D pos, Vector2D scale, AABB hitbox,double speed, double hp){
 
         super(
             pos,
             scale,
-            new AABB(Vector2D.one(), pos, 16, 16),
+            hitbox,
             30,
             Team.ENEMY
         );

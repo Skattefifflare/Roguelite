@@ -1,6 +1,11 @@
 package game.enemies;
-import java.util.*;
-import graphics.*;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+
+import geometry.AABB;
+import graphics.Sprite;
+import graphics.Texture;
 import utils.Vector2D;
 
 public final class Janitor extends Enemy{
@@ -12,6 +17,7 @@ public final class Janitor extends Enemy{
         super(
             startpos,
             Vector2D.one(),
+            new AABB(Vector2D.one(),startpos.x, startpos.y, 20, 32),
             8,
             50
         );

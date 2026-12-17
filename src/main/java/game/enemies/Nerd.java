@@ -6,6 +6,7 @@ import java.util.Map;
 import game.projectile.ShootingComponent;
 import game.projectile.Team;
 import game.projectile.WeaponStats;
+import geometry.AABB;
 import graphics.Sprite;
 import graphics.Texture;
 import utils.Vector2D;
@@ -18,6 +19,7 @@ public class Nerd extends Enemy{
     public Nerd (Vector2D startpos){
         super(startpos,
             Vector2D.one(),
+            new AABB(Vector2D.one(),startpos.x, startpos.y, 16, 16),
             10,
             50
         );
