@@ -18,7 +18,7 @@ public final class Janitor extends Enemy{
             startpos,
             Vector2D.one(),
             new AABB(Vector2D.one(),startpos.x, startpos.y, 20, 32),
-            8,
+            30,
             50
         );
         animations = new EnumMap<>(Map.of(
