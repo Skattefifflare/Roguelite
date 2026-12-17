@@ -1,43 +1,60 @@
 package game.room;
-import game.*;
-import utils.*;
+import java.util.ArrayList;
 import java.util.List;
-import graphics.*;
+
+import game.GameObject;
+import game.Living;
+import game.Player;
+import game.enemies.Enemy;
+import game.enemies.EnemyTypes;
+import game.projectile.BulletPool;
+import graphics.Texture;
 import physics.collision.CollisionSystem;
 import java.util.*;
 import game.enemies.*;
 import game.projectile.*;
+import input.*;
+import physics.collision.rules.BulletStrategy;
+import physics.collision.rules.SolidStrategy;
+import utils.ScreenSize;
+import utils.Vector2D;
 
 
 public class Room extends GameObject {
     private static final int TILE_SIZE = 32;
-    private int width, height, tier;
-    
+    private int tiles_x, tiles_y, tier;
+    public final double width, height;
+
     private CollisionSystem cs;
-    private RoomTextures rt;
+    private RoomBackground background;
 
 
     private ArrayList<Obstacle> obstacles;
     private ArrayList<Enemy>    enemies;
     private Player              player;
+    private final List<Living>  living;
 
     private BulletPool pool;
 
 
-    public Room(int width, int height, int tier){
+    public Room(int tiles_x, int tiles_y, int tier){
         super(Vector2D.zero(), new Vector2D(3, 3));
-        this.width = width;
-        this.height = height;
+        this.tiles_x = tiles_x;
+        this.tiles_y = tiles_y;
         this.tier = tier;
-        
+
+        width  = tiles_x * TILE_SIZE;
+        height = (tiles_y+2) * TILE_SIZE; //magic number to account for wall height
+
         obstacles = new ArrayList<>();
         enemies = new ArrayList<>();
+        living = new ArrayList();
 
-        rt = new RoomTextures(TILE_SIZE, width, height, tier);
+        background = new RoomBackground(TILE_SIZE, tiles_x, tiles_y, tier);
+        addChild(background);
 
-        position.x = (ScreenSize.getWidth() - (scale.x * TILE_SIZE * width)) / 2;
-        position.y = (ScreenSize.getHeight() - (scale.y * TILE_SIZE * (height+3))) / 2;
-
+        position.x = (ScreenSize.getWidth() - (scale.x * TILE_SIZE * tiles_x)) / 2;
+        position.y = (ScreenSize.getHeight() - (scale.y * TILE_SIZE * (tiles_y+3))) / 2;
 
         pool = new BulletPool(100);
         for (var bullet : pool.getAvailalbe()){
@@ -54,39 +71,53 @@ public class Room extends GameObject {
         rightDoor.scalePivot = new Vector2D(rightDoor.image.getWidth(), 0);
 
         window.offset.y =20;
-        */  
+        */
     }
-    
+
     public void spawnPlayer(Player player){
         this.player = player;
         this.player.position = new Vector2D(-TILE_SIZE, TILE_SIZE * 5);
         addChild(player);
         player.setScreenToLocal(this::toLocal);
-
+        initCollisionSystem(player);
+    }
+    public void startEnemies(){
         for (var enemy : enemies){
             enemy.setTarget(player);
         }
     }
-    public Vector2D toLocal(Vector2D screen) {
+
+    private void initCollisionSystem(Player player){
+        living.add(this.player);
+
+        cs = new CollisionSystem(List.of(
+            new BulletStrategy(pool.getActive(), living, obstacles),
+            new SolidStrategy(living, obstacles)
+        ));
+    }
+
+    public Vector2D toLocal(Vector2D screenPos) {
         return new Vector2D(
-            (screen.x - position.x) / scale.x,
-            (screen.y - position.y) / scale.y
+            (screenPos.x - position.x) / scale.x,
+            (screenPos.y - position.y) / scale.y
         );
     }
-    
+
     public void addEnemy(EnemyTypes enemy, int x, int y){
         Vector2D spawn = new Vector2D(x * TILE_SIZE, y * TILE_SIZE);
         try {
             var newEnemy = enemy.getType().getDeclaredConstructor(Vector2D.class).newInstance(spawn);
             addChild(newEnemy);
             enemies.add(newEnemy);
+            //TODO: ugly hack fix
+            living.add(newEnemy);
         } catch (ReflectiveOperationException e) {
             throw new RuntimeException(e);
         }
     }
     public void addObstacle(Obstacles obstacle, int x, int y){
         Obstacle o = ObstacleFactory.newDesk(
-            tier, 
+            tier,
             new Vector2D(x*TILE_SIZE, (y+2)*TILE_SIZE),
             1 //TODO:bad idea
         );
@@ -94,32 +125,46 @@ public class Room extends GameObject {
         addChild(o);
     }
 
-    
+
 
     public void update(double delta){
-        for (var enemy : enemies){enemy.update(delta);}
+        for (var it = enemies.iterator(); it.hasNext();) {
+                var enemy = it.next();
+                enemy.update(delta);
+                if (enemy.getHp() <= 0){
+                    it.remove();
+                    living.remove(enemy);
+                    removeChild(enemy);
+                }
+            }
 
-        for (var o : obstacles){
-            CollisionSystem.solidCollision(player, o);
-            for (var e : enemies){
-                CollisionSystem.solidCollision(e, o);
+        for(var bullet : pool.getActive()){
+        bullet.update(delta);
+        System.out.println(BulletPool.getActiveCount());
+        System.out.println(BulletPool.getAvailableCount());
+       }
+
+        cs.update();
+
+        /*
+        for (var bullet : new ArrayList<>(pool.getActive())){
+            bullet.update(delta);
+            for (var e : enemies) {
+                cs.BulletCollision(bullet, e);
             }
         }
-
-        for (var bullet : pool.getActive()){
-            bullet.update(delta);
-        }
+        */
     }
 
 
-    
+
 
     @Override
     protected final void queueTextures(List<Texture> out) {
-        out.addAll(rt.getRoomTextures(TILE_SIZE, width, height));
     }
 
-    public boolean roomFinished(){
+    public boolean completed(){
+        if (InputFacade.justpressed(KeyActions.skipLevel)) return true; // hack for testing
         if (enemies.size() == 0) return true;
         return false;
     }

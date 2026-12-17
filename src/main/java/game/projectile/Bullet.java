@@ -51,8 +51,8 @@ public class Bullet extends Entity{
     //TODO: Method to return damage see if it can be integrated with the enemy states.
     //TODO: Needs to be called through a shared Collision resolving class i think.
     //Am currently working on such a class, but need to figure out a good way to abstract it.
-    public int onHit(Living target, Team targetTeam){
-        if(!active || targetTeam == team || !alreadyHit.add(target)) return 0; //no hit
+    public int onHit(Living target){
+        if(!active || target.getTeam() == team || !alreadyHit.add(target)) return 0; //no hit
         if(pierceLeft-- <= 0) deactivate(); //check pierce count the lower it by 1, if 0 deactivate.
         return damage;
     }

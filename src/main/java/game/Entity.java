@@ -1,11 +1,11 @@
 package game;
+import geometry.IHitbox;
 import utils.Updateable;
 import utils.Vector2D;
-import geometry.AABB;
 
 public abstract class Entity extends GameObject implements Updateable {
-    protected AABB hitbox;
-    public Entity(Vector2D position,Vector2D scale,AABB hitbox){
+    protected IHitbox hitbox;
+    public Entity(Vector2D position,Vector2D scale,IHitbox hitbox){
         super(position, scale);
         this.hitbox = hitbox;
     }
@@ -23,7 +23,7 @@ public abstract class Entity extends GameObject implements Updateable {
         hitbox.setPosition(position);
     }
 
-    public AABB getHitBox(){
+    public IHitbox getHitBox(){
         return this.hitbox;
     }
 }

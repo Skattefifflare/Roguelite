@@ -3,6 +3,7 @@ import utils.Vector2D;
 
 
 //offset, scale, something more? we will see?
+//Clean up this mess
 
 public final class AABB implements IHitbox{
     public double x,y,w,h;
@@ -35,6 +36,28 @@ public final class AABB implements IHitbox{
         this.y = oPos.y;
     }
 
+    @Override
+    public boolean intersect(IHitbox other){
+        return other.intersect(this);
+    }
+
+    @Override
+    public boolean intersect(AABB other){
+        return this.left() < other.right() &&
+        this.right() > other.left() &&
+        this.top() < other.bottom() &&
+        this.bottom() > other.top();
+    }
+
+    @Override
+    public boolean intersect(Circle other){
+        double dx = other.getPosition().x - Math.max(this.left(), Math.min(other.getPosition().x, this.right()));
+        double dy = other.getPosition().y - Math.max(this.top(), Math.min(other.getPosition().y, this.bottom()));
+
+        return (dx * dx + dy * dy) < (other.getRadius() * other.getRadius());
+    }
+
+    @Override
     public boolean contains(Vector2D point){
         return point.x >= x && point.x < right()
         && point.y >= y && point.y < bottom();

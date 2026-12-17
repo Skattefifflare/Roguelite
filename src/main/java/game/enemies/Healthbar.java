@@ -1,10 +1,11 @@
 package game.enemies;
 
-import graphics.ImageLoader;
-import graphics.Texture;
-import game.GameObject;
 import java.awt.Color;
 import java.util.List;
+
+import game.GameObject;
+import graphics.ImageLoader;
+import graphics.Texture;
 import utils.Vector2D;
 
 
@@ -20,15 +21,14 @@ public class Healthbar extends GameObject{
         bar.scale = new Vector2D(16, 1);
         bar.offset.y = -3;
         this.maxHp = maxHp;
-        
+
     }
     @Override
     protected final void queueTextures(List<Texture> out) {
         out.add(bar);
     }
 
-    public void update(Vector2D pos, double currentHp){
-        bar.scale.x = (currentHp/maxHp) * scaleX;
-        position = pos;
+    public void update(double currentHp){
+        bar.scale.x = Math.max(0, (currentHp/maxHp) * scaleX);
     }
 }

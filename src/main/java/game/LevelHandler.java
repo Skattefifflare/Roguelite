@@ -11,15 +11,11 @@ public final class LevelHandler {
     private Player player;
     private Hearts hearts;
 
-    private Room room1;
+    private Room room;
+    private FadeToBlack fade;
 
-
-
-    //private MainMenu menu;
-    private boolean started;
-    private boolean entered;
-    private boolean exited;
-    private boolean won;
+    private enum RoomState {ENTERING, RUNNING, EXITING, LOADING}
+    private RoomState currentState = RoomState.ENTERING;
 
     public LevelHandler(RenderHandler rh){
         this.rh = rh;
@@ -30,40 +26,61 @@ public final class LevelHandler {
         player = new Player();
         hearts = new Hearts(player);
 
-        room1 = RoomParser.getNextRoom();
-        room1.spawnPlayer(player);
+        room = RoomParser.getNextRoom();
+        room.spawnPlayer(player);
+
+        fade = new FadeToBlack(0.5);
 
 
-        rh.queue(room1);
+        rh.queue(room); // will I have to requeue room after reassigning a new room?
         rh.queue(hearts);
-
-        //menu = new MainMenu(new Vector2D(0, 0), () -> System.out.println("start"));
-        //rh.queue(menu);
-    }
-
-    public void startGame(){
-
+        rh.queue(fade);
     }
 
     public void update(double delta){
-        if (!entered){enterRoom(delta);}
-
-        else {player.update(delta);}
-
         InputHandler.takeSnapshot();
         MouseHandler.takeSnapshot();
 
-        room1.update(delta);
+        switch (currentState){
+            case ENTERING -> enterRoom(delta);
+            case RUNNING -> {
+                player.update(delta);
+                if (room.completed()) currentState = RoomState.EXITING;
+            }
+            case EXITING -> {
+                if (exitRoom(delta)){
+                    currentState = RoomState.LOADING;
+                    fade.start(this::loadRoom);
+                }
+            }
+            case LOADING -> {}
+        }
+
+        room.update(delta);
+        fade.update(delta);
+    }
+
+
+    private void loadRoom(){
+        rh.dequeue(room);
+        room = RoomParser.getNextRoom();
+        room.spawnPlayer(player);
+        rh.queueFirst(room);
+        currentState = RoomState.ENTERING;
     }
 
     private void enterRoom(double delta){
-        if (player.position.x > 50){entered = true; return;}
+        if (player.position.x > 32){
+            currentState = RoomState.RUNNING;
+            room.startEnemies();
+            return;
+        }
         player.forceMove(delta);
     }
-    private void exitRoom(double delta){
-        int roomWidth = 1; // TODO: add real room size
-        if (player.position.x > roomWidth){exited = true; return;}
+    private boolean exitRoom(double delta){
+        if (player.position.x > room.width) return true;
         player.forceMove(delta);
+        return false;
     }
 
     private void setKeyBinds(){
@@ -71,9 +88,11 @@ public final class LevelHandler {
         InputHandler.bindkey("D", KeyActions.moveRight);
         InputHandler.bindkey("W", KeyActions.moveUp);
         InputHandler.bindkey("S", KeyActions.moveDown);
+        InputHandler.bindkey("E", KeyActions.skipLevel);
     }
 
 
+    //WIP code for granting effects capabilities. Move to the Room or something ig
     /*
     private void sort(Object object){
         if (object instanceof IQuerent q) {q.receiveTheGreatWishGranter(this::grant); }
