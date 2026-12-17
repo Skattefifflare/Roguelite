@@ -10,7 +10,7 @@ import utils.Vector2D;
 
 public final class Janitor extends Enemy{
 
-    private double attackRadius = 20;
+    private double attackRadius = 15;
     private double chaseRadius = 700;
 
     public Janitor(Vector2D startpos){
