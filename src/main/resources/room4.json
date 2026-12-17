@@ -1,0 +1,62 @@
+{
+  "width": 10,
+  "height": 7,
+  "tier": 3,
+  "objects": [
+    {
+      "type": "desk",
+      "x": 2,
+      "y": 2
+    },
+    {
+      "type": "desk",
+      "x": 3,
+      "y": 2
+    },
+    {
+      "type": "desk",
+      "x": 2,
+      "y": 5
+    },
+    {
+      "type": "desk",
+      "x": 3,
+      "y": 5
+    },
+    {
+      "type": "desk",
+      "x": 7,
+      "y": 2
+    },
+    {
+      "type": "desk",
+      "x": 8,
+      "y": 2
+    },
+    {
+      "type": "desk",
+      "x": 7,
+      "y": 5
+    },
+    {
+      "type": "desk",
+      "x": 8,
+      "y": 5
+    },
+    {
+      "type": "janitor",
+      "x": 5,
+      "y": 2
+    },
+    {
+      "type": "janitor",
+      "x": 5,
+      "y": 5
+    },
+    {
+      "type": "nerd",
+      "x": 9,
+      "y": 3
+    }
+  ]
+}
