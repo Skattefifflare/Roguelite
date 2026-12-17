@@ -34,7 +34,7 @@ public class Player extends Living {
         spriteRun = new Sprite("PlayerRunnnig", 32, 32, 6, 0.2);
         currentSprite = spriteIdle;
 
-        text = TextHandler.createTextTexture("hello world", "MinecraftSeven", FontSizes.medium, Color.WHITE);
+        text = TextHandler.createTextTexture("      STEVE", "MinecraftSeven", FontSizes.medium, Color.WHITE);
         text.scale = new Vector2D(0.5, 0.5);
         speed = 50;
 
