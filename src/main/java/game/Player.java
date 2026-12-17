@@ -28,13 +28,13 @@ public class Player extends Living {
     private ShootingComponent shooting;
 
     public Player(){
-        super(new Vector2D(100,100), Vector2D.one(),new AABB(Vector2D.one(),100,100,16 *3,16*3), 3, Team.PLAYER);
-        spriteIdle = new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2 );
+        super(new Vector2D(100,100), Vector2D.one(),new AABB(Vector2D.one(), new Vector2D(100,100),20 ,32, new Vector2D(6,0)), 3, Team.PLAYER);
+        spriteIdle = new Sprite("PlayerIdle", 32, 32, 4, 0.2 );
         
-        spriteRun = new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05);
+        spriteRun = new Sprite("PlayerRunnnig", 32, 32, 6, 0.2);
         currentSprite = spriteIdle;
 
-        text = TextHandler.createTextTexture("hello world", "MinecraftSeven", FontSizes.medium, Color.WHITE);
+        text = TextHandler.createTextTexture("      STEVE", "MinecraftSeven", FontSizes.medium, Color.WHITE);
         text.scale = new Vector2D(0.5, 0.5);
         speed = 50;
 
@@ -67,8 +67,6 @@ public class Player extends Living {
         if (direction.getLength() != 0) {currentSprite = Sprite.play(delta, currentSprite, spriteRun);}
         else{currentSprite = Sprite.play(delta, currentSprite, spriteIdle);}
 
-
-
         if (direction.x > 0) {
             currentSprite.flipX(false);
         } else if (direction.x < 0) {
@@ -90,7 +88,7 @@ public class Player extends Living {
     
     public void forceMove(double delta){
         currentSprite = Sprite.play(delta, currentSprite, spriteRun);
-        super.move(Vector2D.multiply(new Vector2D(1, 0), speed/2), delta);
+        super.move(Vector2D.multiply(new Vector2D(1, 0), speed/1.5), delta);
     }
 
     private Vector2D getDirection(){

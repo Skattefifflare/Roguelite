@@ -1,10 +1,16 @@
 package game.projectile;
 import utils.Vector2D;
 
+/**
+ * Component which gives entities shooting capabilities
+ * 
+ * @author Jonathan Gustafsson
+ */
+
 public class ShootingComponent {
  
     private  final WeaponStats stats;
-    private final Team team;
+    private final Team team; // are we owned by an ENEMY or PLAYER
     private double cooldown = 0;
 
     public ShootingComponent(WeaponStats stats, Team team){
@@ -12,6 +18,7 @@ public class ShootingComponent {
         this.team = team;
     }
 
+    
     public void update(double dt){
         if(cooldown > 0){
             cooldown -= dt;
@@ -26,7 +33,7 @@ public class ShootingComponent {
         Vector2D aim = new Vector2D(pos2.x - pos1.x, pos2.y - pos1.y);
         double base = Math.atan2(aim.y, aim.x);
 
-        //Loop for all of our bullets
+        //Loop for every bullet that should be shot. 
         for (int i = 0; i < stats.count; i++) {
             //Calculates offset based on spreadAngle and amount of bullets
             double offset = stats.count == 1 ? 0
@@ -43,7 +50,6 @@ public class ShootingComponent {
         cooldown = stats.fireDelay; // reset shoot cooldown
     }
 
-    //useful for entitiy systems
     public boolean canShoot(){
         return cooldown <= 0;
     }

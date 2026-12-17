@@ -6,7 +6,7 @@ interface EnemyState {
     default void startState(Enemy e) {
     }
 
-    boolean update(Enemy e, double delta);
+    void update(Enemy e, double delta);
 
     default void endState(Enemy e) {
     }
@@ -23,7 +23,7 @@ class ChaseState implements EnemyState {
     }
 
     @Override
-    public boolean update(Enemy e, double delta) {
+    public void update(Enemy e, double delta) {
         e.animate(delta);
 
         double speed = e.getspeed();
@@ -31,17 +31,11 @@ class ChaseState implements EnemyState {
         diff.normalize();
 
         e.move(Vector2D.multiply(diff, speed), delta);
-
-        if (diff.x > 0) {
+         if (diff.x > 0) {
             e.flipSprite(false);
         } else if (diff.x < 0) {
             e.flipSprite(true);
         }
-
-        if (diff.getLength() > 20) {
-            return true;
-        }
-        return false;
     }
 }
 
@@ -51,15 +45,9 @@ class IdleState implements EnemyState {
     }
 
     @Override
-    public boolean update(Enemy e, double delta) {
+    public void update(Enemy e, double delta) {
         e.animate(delta);
-
-        Player player = e.getPlayer();
-        if (player == null)return false;
-
-        Vector2D diff = new Vector2D(player.position.x - e.position.x, player.position.y - e.position.y);
-        //diff.normalize();
-        return (diff.getLength() < 10) ? true : false;
+   
     }
 }
 
@@ -67,16 +55,21 @@ class AttackState implements EnemyState {
     double timer;
     boolean damageDealt;
     double damage = 1;
-
+    double maxRangeDiff = 30;
+    private boolean attackFinished = false;
     @Override
     public void startState(Enemy e) {
         timer = 0;
         damageDealt = false;
         e.setAnimation(EnemyAnimation.attack);
+        
+    }
+    public boolean attackFinished(){
+        return attackFinished;
     }
 
     @Override
-    public boolean update(Enemy e, double delta) {
+    public void update(Enemy e, double delta) {
         e.animate(delta);
 
          Vector2D diff = e.getPlayerDiff();
@@ -88,11 +81,14 @@ class AttackState implements EnemyState {
 
         Player player = e.getPlayer();
         timer += delta;
-        if (timer > 0.3 && !damageDealt) {
-            //player.damage(damage);
+        if (timer > 0.3 && !damageDealt && e.getPlayerDiff().getLength() < maxRangeDiff) {
+            player.damage(damage);
             damageDealt = true;
         }
-        return timer >= 0.4;
+        if (timer >= 0.4){
+            attackFinished = true;
+        }
+        
 
     }
 }
@@ -104,7 +100,7 @@ class FleeState implements EnemyState {
     }
 
     @Override
-    public boolean update(Enemy e, double delta) {
+    public void update(Enemy e, double delta) {
         e.animate(delta);
 
         double speed = e.getspeed();
@@ -118,6 +114,5 @@ class FleeState implements EnemyState {
         } else if (diff.x < 0) {
             e.flipSprite(true);
         }
-        return false;
     }
 }

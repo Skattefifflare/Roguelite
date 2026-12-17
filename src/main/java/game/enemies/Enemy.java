@@ -15,17 +15,15 @@ public abstract class Enemy extends Living {
     private     Healthbar   healthbar;
     protected   EnemyState  currentState;
     private     EnemyState  previousState;
-    protected   boolean     stateDone;
-
     protected   EnemyAnimation currentAnimation = EnemyAnimation.idle;
     protected   EnumMap<EnemyAnimation, Sprite> animations;
 
-    public Enemy(Vector2D pos, Vector2D scale, double speed, double hp){
+    public Enemy(Vector2D pos, Vector2D scale, AABB hitbox,double speed, double hp){
 
         super(
             pos,
             scale,
-            new AABB(Vector2D.one(), pos, 16, 16),
+            hitbox,
             30,
             Team.ENEMY
         );
@@ -47,7 +45,8 @@ public abstract class Enemy extends Living {
             previousState = currentState;
             currentState.startState(this);
         }
-        stateDone = currentState.update(this, delta);
+         currentState.update(this, delta);
+
 
         healthbar.update(hp);
     }
@@ -76,8 +75,9 @@ public abstract class Enemy extends Living {
         return speed;
     }
 
+    // Vector showing distance between player and enemy
     public Vector2D getPlayerDiff(){
-        return new Vector2D(player.position.x - position.x, player.position.y - position.y);
+        return new Vector2D(player.position.x - position.x, player.position.y - position.y); 
     }
 
 

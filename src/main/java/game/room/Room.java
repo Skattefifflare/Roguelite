@@ -8,12 +8,11 @@ import game.Player;
 import game.enemies.Enemy;
 import game.enemies.EnemyTypes;
 import game.projectile.BulletPool;
+import geometry.AABB;
 import graphics.Texture;
+import input.InputFacade;
+import input.KeyActions;
 import physics.collision.CollisionSystem;
-import java.util.*;
-import game.enemies.*;
-import game.projectile.*;
-import input.*;
 import physics.collision.rules.BulletStrategy;
 import physics.collision.rules.SolidStrategy;
 import utils.ScreenSize;
@@ -24,15 +23,27 @@ public class Room extends GameObject {
     private static final int TILE_SIZE = 32;
     private int tiles_x, tiles_y, tier;
     public final double width, height;
+    public boolean startCollision = false;
 
     private CollisionSystem cs;
     private RoomBackground background;
 
 
+    private boolean ToggleCollision = false; 
+
     private ArrayList<Obstacle> obstacles;
     private ArrayList<Enemy>    enemies;
     private Player              player;
     private final List<Living>  living;
+    private List <AABB> setWalls(){
+        
+        return List.of(
+            new AABB(Vector2D.one(),Vector2D.zero(), width + TILE_SIZE, TILE_SIZE, new Vector2D(-TILE_SIZE,TILE_SIZE)), //TOP
+            new AABB(Vector2D.one(),Vector2D.zero() ,TILE_SIZE, height + TILE_SIZE,new Vector2D(-TILE_SIZE,0)), //LEFT
+            new AABB(Vector2D.one(),Vector2D.zero(), TILE_SIZE, height + TILE_SIZE, new Vector2D(width,0)), //RIGHT
+            new AABB(Vector2D.one(),Vector2D.zero(), width + TILE_SIZE, TILE_SIZE, new Vector2D(0,height + TILE_SIZE))//BOT
+        );
+    }
 
     private BulletPool pool;
 
@@ -42,6 +53,8 @@ public class Room extends GameObject {
         this.tiles_x = tiles_x;
         this.tiles_y = tiles_y;
         this.tier = tier;
+
+
 
         width  = tiles_x * TILE_SIZE;
         height = (tiles_y+2) * TILE_SIZE; //magic number to account for wall height
@@ -91,8 +104,8 @@ public class Room extends GameObject {
         living.add(this.player);
 
         cs = new CollisionSystem(List.of(
-            new BulletStrategy(pool.getActive(), living, obstacles),
-            new SolidStrategy(living, obstacles)
+            new BulletStrategy(pool.getActive(), living, obstacles, setWalls()),
+            new SolidStrategy(living, obstacles,setWalls())
         ));
     }
 
@@ -109,7 +122,6 @@ public class Room extends GameObject {
             var newEnemy = enemy.getType().getDeclaredConstructor(Vector2D.class).newInstance(spawn);
             addChild(newEnemy);
             enemies.add(newEnemy);
-            //TODO: ugly hack fix
             living.add(newEnemy);
         } catch (ReflectiveOperationException e) {
             throw new RuntimeException(e);
@@ -144,16 +156,7 @@ public class Room extends GameObject {
         System.out.println(BulletPool.getAvailableCount());
        }
 
-        cs.update();
-
-        /*
-        for (var bullet : new ArrayList<>(pool.getActive())){
-            bullet.update(delta);
-            for (var e : enemies) {
-                cs.BulletCollision(bullet, e);
-            }
-        }
-        */
+       if(startCollision) cs.update();
     }
 
 

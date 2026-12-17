@@ -3,25 +3,47 @@
     "height": 7,
     "tier":3,
     "objects": [
-    {
-        "type": "nerd",
-        "x": 9,
-        "y": 5
-    },
-    {
-        "type": "janitor",
-        "x": 11,
-        "y": 4
-    },
-    {
-        "type":"desk",
-        "x":8,
-        "y": 1
-    },
-    {
-        "type":"desk",
-        "x":2,
-        "y": 5
-    }
+        {
+            "type": "janitor",
+            "x": 9,
+            "y": 4
+        },
+        {
+            "type": "janitor",
+            "x": 8,
+            "y": 4
+        },
+        {
+            "type": "nerd",
+            "x": 4,
+            "y": 5
+        },
+
+        {
+            "type":"desk",
+            "x":5,
+            "y": 5
+        },
+        {
+            "type": "janitor",
+            "x": 6,
+            "y": 4
+        },
+        {
+            "type":"desk",
+            "x":8,
+            "y": 1
+        },
+        {
+            "type":"desk",
+            "x":2,
+            "y": 5
+        },
+
+        {
+            "type":"desk",
+            "x":4,
+            "y": 2
+        }
     ]
 }

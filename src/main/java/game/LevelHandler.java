@@ -1,117 +1,197 @@
 package game;
-import input.*;
-import graphics.*;
-import input.mouse.*;
-import game.room.*;
-
+import game.room.FadeToBlack;
+import game.room.Room;
+import game.room.RoomParser;
+import graphics.RenderHandler;
+import input.InputHandler;
+import input.KeyActions;
+import input.mouse.MouseHandler;
 
 public final class LevelHandler {
-    private RenderHandler   rh;
+    private static final int MAX_ROOMS = 5;
+
+    private final RenderHandler rh;
+    private final Runnable onMainMenu;
 
     private Player player;
     private Hearts hearts;
+    private GameOverMenu gameOverMenu;
 
     private Room room;
     private FadeToBlack fade;
+    private int roomsCleared = 0;
 
-    private enum RoomState {ENTERING, RUNNING, EXITING, LOADING}
-    private RoomState currentState = RoomState.ENTERING;
+    private enum RoomState { INACTIVE, ENTERING, RUNNING, EXITING, LOADING, GAME_OVER }
+    private RoomState currentState = RoomState.INACTIVE;
 
-    public LevelHandler(RenderHandler rh){
+    public LevelHandler(RenderHandler rh, Runnable onMainMenu) {
         this.rh = rh;
+        this.onMainMenu = onMainMenu;
+
         InputHandler.init(rh.getPanel());
         MouseHandler.init(rh.getPanel());
         setKeyBinds();
+
+        gameOverMenu = new GameOverMenu();
+        rh.queue(gameOverMenu);
+    }
+
+    public void startNewRun() {
+        gameOverMenu.setVisible(false);
+        clearActiveGameObjects();
+
+        roomsCleared = 0;
+        RoomParser.reset();
 
         player = new Player();
         hearts = new Hearts(player);
 
         room = RoomParser.getNextRoom();
-        room.spawnPlayer(player);
-
-        fade = new FadeToBlack(0.5);
-
-
-        rh.queue(room); // will I have to requeue room after reassigning a new room?
-        rh.queue(hearts);
-        rh.queue(fade);
-    }
-
-    public void update(double delta){
-        InputHandler.takeSnapshot();
-        MouseHandler.takeSnapshot();
-
-        switch (currentState){
-            case ENTERING -> enterRoom(delta);
-            case RUNNING -> {
-                player.update(delta);
-                if (room.completed()) currentState = RoomState.EXITING;
-            }
-            case EXITING -> {
-                if (exitRoom(delta)){
-                    currentState = RoomState.LOADING;
-                    fade.start(this::loadRoom);
-                }
-            }
-            case LOADING -> {}
+        if (room == null) {
+            returnToMainMenu();
+            return;
         }
 
-        room.update(delta);
-        fade.update(delta);
-    }
-
-
-    private void loadRoom(){
-        rh.dequeue(room);
-        room = RoomParser.getNextRoom();
         room.spawnPlayer(player);
-        rh.queueFirst(room);
+        fade = new FadeToBlack(0.5);
+
+        rh.queue(room);
+        rh.queue(hearts);
+        rh.queue(fade);
+        
         currentState = RoomState.ENTERING;
     }
 
-    private void enterRoom(double delta){
-        if (player.position.x > 32){
+
+    public void update(double delta) {
+
+        bringMenuToFront();
+
+        if (currentState == RoomState.INACTIVE) {
+            return;
+        }
+
+        if (currentState != RoomState.GAME_OVER && player != null && player.isDead()) {
+            currentState = RoomState.GAME_OVER;
+            gameOverMenu.setVisible(true);
+            bringMenuToFront();
+        }
+
+        switch (currentState) {
+            case INACTIVE -> {}
+            case ENTERING -> enterRoom(delta);
+            case RUNNING -> {
+                player.update(delta);
+                if (room != null && room.completed()) {
+                    roomsCleared++;
+                    currentState = RoomState.EXITING;
+                }
+            }
+            case EXITING -> {
+                if (exitRoom(delta)) {
+                    if (roomsCleared >= MAX_ROOMS) {
+                        returnToMainMenu();
+                    } else {
+                        currentState = RoomState.LOADING;
+                        fade.start(this::loadRoom);
+                    }
+                }
+            }
+            case LOADING -> {
+                // Väntar på att fade.start(...) ska trigga loadRoom()
+            }
+            case GAME_OVER -> {
+                if (gameOverMenu.restartClicked()) {
+                    returnToMainMenu();
+                }
+            }
+        }
+
+        if (currentState != RoomState.GAME_OVER && currentState != RoomState.INACTIVE && room != null) {
+            room.update(delta);
+        }
+
+        if (fade != null) {
+            fade.update(delta);
+        }
+    }
+
+    private void loadRoom() {
+        fadetime = 0;
+        if (room != null) {
+            rh.dequeue(room);
+        }
+
+        Room nextRoom = RoomParser.getNextRoom();
+        if (nextRoom == null || roomsCleared > MAX_ROOMS) {
+            returnToMainMenu();
+            return;
+        }
+
+        room = nextRoom;
+        room.spawnPlayer(player);
+        rh.queueFirst(room);
+
+        bringMenuToFront();
+        currentState = RoomState.ENTERING;
+    }
+
+    private void returnToMainMenu() {
+        gameOverMenu.setVisible(false);
+        clearActiveGameObjects();
+        currentState = RoomState.INACTIVE;
+
+        if (onMainMenu != null) {
+            onMainMenu.run();
+        }
+    }
+
+    private void clearActiveGameObjects() {
+        if (room != null) {
+            rh.dequeue(room);
+            room = null;
+        }
+        if (hearts != null) {
+            rh.dequeue(hearts);
+            hearts = null;
+        }
+        if (fade != null) {
+            rh.dequeue(fade);
+            fade = null;
+        }
+    }
+
+    private void bringMenuToFront() {
+        rh.dequeue(gameOverMenu);
+        rh.queue(gameOverMenu);
+    }
+
+    private void enterRoom(double delta) {
+        if (player.position.x > 32) {
             currentState = RoomState.RUNNING;
+            room.startCollision = true;
             room.startEnemies();
             return;
         }
         player.forceMove(delta);
     }
-    private boolean exitRoom(double delta){
-        if (player.position.x > room.width) return true;
+
+    double fadetime;
+    private boolean exitRoom(double delta) { 
+        fadetime+=delta;
+        if (fadetime>1.1){
+            return true;
+        }
         player.forceMove(delta);
+        room.startCollision = false;
         return false;
     }
 
-    private void setKeyBinds(){
+    private void setKeyBinds() {
         InputHandler.bindkey("A", KeyActions.moveLeft);
         InputHandler.bindkey("D", KeyActions.moveRight);
         InputHandler.bindkey("W", KeyActions.moveUp);
         InputHandler.bindkey("S", KeyActions.moveDown);
         InputHandler.bindkey("E", KeyActions.skipLevel);
     }
-
-
-    //WIP code for granting effects capabilities. Move to the Room or something ig
-    /*
-    private void sort(Object object){
-        if (object instanceof IQuerent q) {q.receiveTheGreatWishGranter(this::grant); }
-    }
-
-    private final Map<Class<?>, Object> providers = Map.of(
-        EffectQueries.EnemyQuery.class, (EnemyQuery) () -> List.copyOf(enemies),
-        EffectQueries.PlayerQuery.class, (PlayerQuery) () -> player,
-        EffectQueries.SpawnQuery.class, (SpawnQuery) this::queueNewObject // will give an exception. Solve by queueing
-    );
-
-    private Map<Class<?>, Object> grant(Set<Class<?>> queries) {
-        Map<Class<?>, Object> granted = new HashMap<>();
-        for (Class<?> q : queries) {
-            Object p = providers.get(q);
-            if (p == null) throw new IllegalArgumentException("No provider for " + q);
-            granted.put(q, p);
-        }
-        return granted;
-    }
-    */
 }

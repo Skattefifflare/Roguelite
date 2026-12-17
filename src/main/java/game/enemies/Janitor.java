@@ -1,17 +1,23 @@
 package game.enemies;
-import java.util.*;
-import graphics.*;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+
+import geometry.AABB;
+import graphics.Sprite;
+import graphics.Texture;
 import utils.Vector2D;
 
 public final class Janitor extends Enemy{
 
-    private double attackRadius = 20;
+    private double attackRadius = 30;
     private double chaseRadius = 700;
 
     public Janitor(Vector2D startpos){
         super(
             startpos,
             Vector2D.one(),
+            new AABB(Vector2D.one(),startpos, 20, 32, new Vector2D(12,0)),
             8,
             50
         );
@@ -37,8 +43,8 @@ public final class Janitor extends Enemy{
             if (getPlayerDiff().getLength() < attackRadius) currentState = new AttackState();
             else if (getPlayerDiff().getLength() > chaseRadius) currentState = new IdleState();
         }
-        else if (currentState instanceof AttackState){
-            if (stateDone) currentState = new ChaseState();
+        else if (currentState instanceof AttackState a){
+            if (a.attackFinished()) currentState = new ChaseState();
         }
         super.update(delta);
     }

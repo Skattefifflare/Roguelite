@@ -7,5 +7,7 @@ public enum KeyActions {
     moveDown,
     moveLeft,
     moveRight,
-    skipLevel
+    pause,
+    skipLevel,
+    restart
 }

@@ -3,7 +3,6 @@ package physics.collision;
 import geometry.AABB;
 import utils.Vector2D;
 
-
 public class CollisionMath {
 
     public static Vector2D getOverlap(AABB a, AABB b){
