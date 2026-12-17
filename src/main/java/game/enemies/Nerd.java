@@ -23,14 +23,14 @@ public class Nerd extends Enemy {
     public Nerd(Vector2D startpos) {
         super(startpos,
             Vector2D.one(),
-            new AABB(Vector2D.one(),startpos.x, startpos.y, 16, 16),
-            10,
+            new AABB(Vector2D.one(),startpos.x, startpos.y, 32, 32),
+            35,
             50
         );
         shooting = new ShootingComponent(new WeaponStats(1, 70, 1), Team.ENEMY);
         animations = new EnumMap<>(Map.of(
-                EnemyAnimation.idle, new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2),
-                EnemyAnimation.run, new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05)
+                EnemyAnimation.idle, new Sprite("EnimyIdle", 32, 32, 4, 0.2),
+                EnemyAnimation.run, new Sprite("EnimyRunning", 32, 32, 6, 0.2)
         ));
     }
 

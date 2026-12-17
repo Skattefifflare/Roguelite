@@ -8,7 +8,7 @@ import input.KeyActions;
 import input.mouse.MouseHandler;
 
 public final class LevelHandler {
-    private static final int MAX_ROOMS = 4;
+    private static final int MAX_ROOMS = 5;
 
     private final RenderHandler rh;
     private final Runnable onMainMenu;
