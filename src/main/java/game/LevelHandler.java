@@ -1,8 +1,11 @@
 package game;
-import input.*;
-import graphics.*;
-import input.mouse.*;
-import game.room.*;
+import game.room.FadeToBlack;
+import game.room.Room;
+import game.room.RoomParser;
+import graphics.RenderHandler;
+import input.InputHandler;
+import input.KeyActions;
+import input.mouse.MouseHandler;
 
 
 public final class LevelHandler {
@@ -72,6 +75,7 @@ public final class LevelHandler {
     private void enterRoom(double delta){
         if (player.position.x > 32){
             currentState = RoomState.RUNNING;
+            room.startCollision = true;
             room.startEnemies();
             return;
         }
@@ -80,6 +84,7 @@ public final class LevelHandler {
     private boolean exitRoom(double delta){
         if (player.position.x > room.width) return true;
         player.forceMove(delta);
+        room.startCollision = false;
         return false;
     }
 

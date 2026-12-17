@@ -67,8 +67,6 @@ public class Player extends Living {
         if (direction.getLength() != 0) {currentSprite = Sprite.play(delta, currentSprite, spriteRun);}
         else{currentSprite = Sprite.play(delta, currentSprite, spriteIdle);}
 
-
-
         if (direction.x > 0) {
             currentSprite.flipX(false);
         } else if (direction.x < 0) {
@@ -90,7 +88,7 @@ public class Player extends Living {
     
     public void forceMove(double delta){
         currentSprite = Sprite.play(delta, currentSprite, spriteRun);
-        super.move(Vector2D.multiply(new Vector2D(1, 0), speed/2), delta);
+        super.move(Vector2D.multiply(new Vector2D(1, 0), speed/1.5), delta);
     }
 
     private Vector2D getDirection(){
