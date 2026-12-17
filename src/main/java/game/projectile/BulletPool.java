@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BulletPool {
-    private static final List<Bullet> available = new ArrayList<>();
-    private static final List<Bullet> active = new ArrayList<>();
+    private static final List<Bullet> available = new ArrayList<>(); // Bullets we have in the pool not in use
+    private static final List<Bullet> active = new ArrayList<>(); // Bullets alive in the game world
 
     
-    //init a set amount of objects at init
+    //init a set amount of bullets at init
     public BulletPool(int initalCap){
         for(int i = 0; i < initalCap; i++){
             available.add(new Bullet());
@@ -23,7 +23,6 @@ public class BulletPool {
 
         Bullet bullet = available.remove(available.size() - 1);
         active.add(bullet);
-        //Rendering för kulor on runtime?
         return bullet;
     }
 
@@ -38,6 +37,7 @@ public class BulletPool {
     public List<Bullet> getAvailalbe(){
         return available;
     }
+
     public List<Bullet> getActive() { return active; }
 
     //debugging methods to see if it works correctly

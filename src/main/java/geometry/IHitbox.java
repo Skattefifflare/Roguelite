@@ -2,13 +2,14 @@ package geometry;
 import utils.Vector2D;
 
 /**
+ * IHitbox
  * Interface for game Hitboxes
  * 
  * provides requirements for methods needed by a hitbox.
  * Uses double dispatch to choose intersection logic at runtime.
  * 
  * 
- * IHitbox
+ * @author Jonathan Gustafsson
  */
 public interface IHitbox {
 

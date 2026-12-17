@@ -122,7 +122,6 @@ public class Room extends GameObject {
             var newEnemy = enemy.getType().getDeclaredConstructor(Vector2D.class).newInstance(spawn);
             addChild(newEnemy);
             enemies.add(newEnemy);
-            //TODO: ugly hack fix
             living.add(newEnemy);
         } catch (ReflectiveOperationException e) {
             throw new RuntimeException(e);
