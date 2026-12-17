@@ -24,7 +24,7 @@ public class Player extends Living {
     private ShootingComponent shooting;
 
     public Player() {
-        super(new Vector2D(100, 100), Vector2D.one(), new AABB(Vector2D.one(), 100, 100, 16 * 3, 16 * 3), 3, Team.PLAYER);
+        super(new Vector2D(100, 100), Vector2D.one(), new AABB(Vector2D.one(), 100, 100, 16 , 16 ), 3, Team.PLAYER);
         spriteIdle = new Sprite("BIRDMANIDLE", 16, 16, 5, 0.2);
         spriteRun = new Sprite("BIRDMANRUNS", 16, 16, 7, 0.05);
         currentSprite = spriteIdle;
