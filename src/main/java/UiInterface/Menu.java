@@ -21,11 +21,10 @@ public abstract class Menu extends GameObject implements Updateable {
             new Vector2D(3 * btscale, 0.75 * btscale),
             label, textureName, action);
     }
-    private final double renderScale = 1.25;
-
+    
     protected void centerButtons() {
-        double screenW = ScreenSize.getWidth() / renderScale;
-        double screenH = ScreenSize.getHeight() / renderScale;
+        double screenW = ScreenSize.getWidth();
+        double screenH = ScreenSize.getHeight();
         double padding = screenH * 0.05;
 
         int count = 0;

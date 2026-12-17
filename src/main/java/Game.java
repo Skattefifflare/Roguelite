@@ -63,7 +63,7 @@ public class Game {
             started = true;
     }
     public void resume(){
-        rh.deQueue(pauseMenu);
+        rh.dequeue(pauseMenu);
         paused = false;
     }
     private void pause() {
@@ -82,7 +82,7 @@ public class Game {
         MouseHandler.takeSnapshot();
     } else {
         if (menu != null) {
-            rh.deQueue(menu);
+            rh.dequeue(menu);
             menu = null;
         }
 
