@@ -38,7 +38,7 @@ class ChaseState implements EnemyState {
             e.flipSprite(true);
         }
 
-        if (diff.getLength() > 20) {
+        if (e.getPlayerDiff().getLength() > 20) {
             return true;
         }
         return false;
@@ -67,12 +67,14 @@ class AttackState implements EnemyState {
     double timer;
     boolean damageDealt;
     double damage = 1;
+    double maxRangeDiff = 30;
 
     @Override
     public void startState(Enemy e) {
         timer = 0;
         damageDealt = false;
         e.setAnimation(EnemyAnimation.attack);
+        
     }
 
     @Override
@@ -88,7 +90,7 @@ class AttackState implements EnemyState {
 
         Player player = e.getPlayer();
         timer += delta;
-        if (timer > 0.3 && !damageDealt) {
+        if (timer > 0.3 && !damageDealt && e.getPlayerDiff().getLength() < maxRangeDiff) {
             player.damage(damage);
             damageDealt = true;
         }

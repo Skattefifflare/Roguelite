@@ -19,10 +19,10 @@ public class MainMenu extends Menu {
         addChild(background);
 
         if (onResume != null) {
-            addChild(makeButton("Resume", "buttonsketch", onResume));
+            addChild(createButton("Resume", "buttonsketch", onResume));
         }
-        addChild(makeButton("Start", "buttonsketch", onStart));
-        addChild(makeButton("Quit", "buttonsketch", () -> System.exit(0)));
+        addChild(createButton("Start", "buttonsketch", onStart));
+        addChild(createButton("Quit", "buttonsketch", () -> System.exit(0)));
 
         centerButtons();
     }

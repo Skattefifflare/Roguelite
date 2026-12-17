@@ -75,8 +75,9 @@ public abstract class Enemy extends Living {
         return speed;
     }
 
+    // Vector showing distance between player and enemy
     public Vector2D getPlayerDiff(){
-        return new Vector2D(player.position.x - position.x, player.position.y - position.y);
+        return new Vector2D(player.position.x - position.x, player.position.y - position.y); 
     }
 
 
