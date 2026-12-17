@@ -59,12 +59,15 @@ public final class LevelHandler {
         rh.queue(room);
         rh.queue(hearts);
         rh.queue(fade);
-
-        bringMenuToFront();
+        
         currentState = RoomState.ENTERING;
     }
 
+
     public void update(double delta) {
+
+        bringMenuToFront();
+
         if (currentState == RoomState.INACTIVE) {
             return;
         }

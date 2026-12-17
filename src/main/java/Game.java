@@ -3,19 +3,26 @@ import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
 import UiInterface.MainMenu;
+import UiInterface.PauseMenu;
 import graphics.RenderHandler;
 import input.InputHandler;
+import input.KeyActions;
 import input.mouse.MouseHandler;
 import game.*;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 import utils.*;
+import input.InputFacade;
 
 public class Game {
     private RenderHandler rh;
     private LevelHandler lh;
     private MainMenu menu;
     private boolean started = false;
+
+    PauseMenu pauseMenu;
+    boolean paused = false;
+
 
     public Game() throws InterruptedException, InvocationTargetException {
         System.setProperty("sun.java2d.opengl", "false");
@@ -35,9 +42,14 @@ public class Game {
 
             ScreenSize.init(gd);
         });
-
+        
         lh = new LevelHandler(rh, this::openMainMenu);
+        pauseMenu = new PauseMenu(this::resume, this::mainMenu);
+       
+        InputHandler.bindkey("ESCAPE", KeyActions.pause);
+
         openMainMenu();
+        
     }
 
     public void run() {
@@ -52,25 +64,49 @@ public class Game {
         lh.startNewRun();
         started = true;
     }
-
-    public void openMainMenu() {
+    public void resume(){
+        rh.dequeue(pauseMenu);
+        paused = false;
+    }
+    private void pause() {
+    rh.queue(pauseMenu);
+    paused = true;
+    }
+    private void mainMenu(){
+        
+    }
+    public void openMainMenu(){
         started = false;
         if (menu == null) {
-            menu = new MainMenu(Vector2D.zero(), this::start);
+            menu = new MainMenu(this::start);
             rh.queue(menu);
         }
     }
+
 
     private void update(double delta) {
         InputHandler.takeSnapshot();
         MouseHandler.takeSnapshot();
 
-        if (!started) {
-            if (menu != null) {
-                menu.update(delta);
-            }
+    if (!started) {
+        menu.update(delta);
+
+    } else {
+        if (menu != null) {
+            rh.dequeue(menu);
+            menu = null;
+        }
+
+        if (paused) {
+            if (InputFacade.justpressed(KeyActions.pause)) resume();
+            else pauseMenu.update(delta);
+
+        } else if (InputFacade.justpressed(KeyActions.pause)) {
+            pause();
+
         } else {
-            lh.update(delta);
+            lh.update(delta);              
+            }
         }
     }
 

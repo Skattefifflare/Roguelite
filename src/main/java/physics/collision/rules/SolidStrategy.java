@@ -28,7 +28,8 @@ public class SolidStrategy implements CollisionStrategy{
     private void hitObstacle(Living l){
         for(Obstacle o : obstacles){
             if(l.getHitBox().intersect(o.getHitBox())){
-                CollisionResolver.update(l, o.getHitBox()); //TODO: fix this thing, we basically need to be able to guarantee aabb vs aabb intersection, for living and Obstacles, apparently they are Eentities aaaaaahh
+                System.out.println(l.getHitBox().intersect(o.getHitBox()));
+                CollisionResolver.update(l, o.getHitBox()); 
             }
         }
     }

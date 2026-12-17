@@ -1,8 +1,8 @@
 package game.room;
 
+import geometry.AABB;
 import graphics.ImageLoader;
 import utils.Vector2D;
-import geometry.*;
 
 public class ObstacleFactory{
 
@@ -13,7 +13,7 @@ public class ObstacleFactory{
             texture, 
             position, 
             Vector2D.one(), 
-            new AABB(Vector2D.one(), position, 48*scale, 28*scale)
+            new AABB(Vector2D.one(), position.x,position.y, 48, 46)
         );
     }
 }
