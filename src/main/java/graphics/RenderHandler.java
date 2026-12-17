@@ -16,7 +16,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
-import game.GameObject;
+import game.objects.GameObject;
 import utils.Vector2D;
 import utils.Viewport;
 

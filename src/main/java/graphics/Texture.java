@@ -17,29 +17,25 @@ public class Texture {
     public Vector2D         origin;
 
     public Texture(String path) {
-        this(
-            path, 
-            null, 
-            new Vector2D(1, 1), 
-            Color.WHITE,
-            false, 
-            0.0, 
-            new Vector2D(0, 0), 
-            new Vector2D(0, 0)
-        );
+        this(ImageLoader.loadImage(path));
     }
     
-    public Texture(String path, 
+    public Texture(BufferedImage image) {
+        this(image, null, Vector2D.one(), Color.WHITE, false, 0.0, Vector2D.zero(), Vector2D.zero());
+    }
+
+    public Texture(
+        BufferedImage image, 
         Rectangle src, 
-        Vector2D scale,
-        Color color, 
+        Vector2D scale, 
+        Color color,
         boolean horizontalFlip, 
-        double rotation,
+        double rotation, 
         Vector2D offset, 
         Vector2D origin) {
-
-        this.image = ImageLoader.loadImage(path);
-        this.src = src;
+            
+        this.image = image;
+        this.src = src != null ? src : new Rectangle(0, 0, image.getWidth(), image.getHeight());
         this.scale = scale;
         this.color = color;
         this.horizontalFlip = horizontalFlip;

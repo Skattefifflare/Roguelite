@@ -1,4 +1,4 @@
-package game;
+package game.objects;
 import utils.Vector2D;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -18,7 +18,7 @@ public class GameObject {
     public  int                     layer = 1; // 0 background, 1 entities, 2 bullets
     private GameObject              parent;
     
-    private Map<String,Texture>     textures = new LinkedHashMap<>();
+    protected Map<String,Texture>   textures = new LinkedHashMap<>();
     public  List<GameObject>        children = new ArrayList<>();
     private final List<GameObject>  childrenView = Collections.unmodifiableList(children);
      
