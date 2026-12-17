@@ -22,28 +22,28 @@ public class ShootingComponent {
 
         if(!canShoot()) return;
         
-        //Starting aim and rotation for our bullet
+
         Vector2D aim = new Vector2D(pos2.x - pos1.x, pos2.y - pos1.y);
         double base = Math.atan2(aim.y, aim.x);
 
-        //Loop for all of our bullets
+
         for (int i = 0; i < stats.count; i++) {
-            //Calculates offset based on spreadAngle and amount of bullets
+
             double offset = stats.count == 1 ? 0
             : stats.spreadAngle * ((double) i / (stats.count - 1) - 0.5);
 
-            //Calculates direction for each bullet
+
             Vector2D dir = new Vector2D(Math.cos(base + offset), Math.sin(base + offset));
 
-            //"Creates" bullet
+
             Bullet bullet = BulletPool.getBullet();
             bullet.init(pos1, dir, stats, team);
         }
 
-        cooldown = stats.fireDelay; // reset shoot cooldown
+        cooldown = stats.fireDelay; //
     }
 
-    //useful for entitiy systems
+
     public boolean canShoot(){
         return cooldown <= 0;
     }

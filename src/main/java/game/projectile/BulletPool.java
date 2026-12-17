@@ -8,14 +8,14 @@ public class BulletPool {
     private static final List<Bullet> active = new ArrayList<>();
 
     
-    //init a set amount of objects at init
+
     public BulletPool(int initalCap){
         for(int i = 0; i < initalCap; i++){
             available.add(new Bullet());
         }
     }
 
-    //Adds a bullet to the active list
+
     public static Bullet getBullet(){
         if(available.isEmpty()){
             available.add(new Bullet());
@@ -27,7 +27,7 @@ public class BulletPool {
         return bullet;
     }
 
-    //Removes a bullet from the active list
+
     public static void Release (Bullet bullet){ 
         if(active.remove(bullet)){
             bullet.reset();
@@ -38,9 +38,9 @@ public class BulletPool {
     public List<Bullet> getAvailalbe(){
         return available;
     }
+
     public List<Bullet> getActive() { return active; }
 
-    //debugging methods to see if it works correctly
     public static int getActiveCount(){
         return active.size();
     }

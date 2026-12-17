@@ -13,19 +13,13 @@ import utils.Vector2D;
 
 public class Bullet extends Entity{
     private final Texture bulletTexture;
-    private final Set<Living> alreadyHit = new HashSet<>(); //TODO: when adding bounce logic we need to make it so we can hit the same enemy again
+    private final Set<Living> alreadyHit = new HashSet<>();
 
     private boolean active;
     private Vector2D velocity;
     private Team team;
     private int damage;
     private int pierceLeft;
-    //TODO: Add bounce logic
-    //TODO: make sizing work
-    //TODO: make textures changeable
-
-
-    //Add list of Effects
 
 
     public Bullet(){
@@ -48,9 +42,7 @@ public class Bullet extends Entity{
         this.active = true;
     }
 
-    //TODO: Method to return damage see if it can be integrated with the enemy states.
-    //TODO: Needs to be called through a shared Collision resolving class i think.
-    //Am currently working on such a class, but need to figure out a good way to abstract it.
+
     public int onHit(Living target){
         if(!active || target.getTeam() == team || !alreadyHit.add(target)) return 0; //no hit
         if(pierceLeft-- <= 0) deactivate(); //check pierce count the lower it by 1, if 0 deactivate.

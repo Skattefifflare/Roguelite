@@ -14,9 +14,9 @@ import utils.Vector2D;
 
 public class Nerd extends Enemy {
 
-    private double minDist = 50;     // För nära -> backa (valfritt)
-    private double desiredDist = 110; // Lagom avstånd -> sluta jaga / sluta backa
-    private double maxDist = 140;     // För långt bort -> börja jaga
+    private double minDist = 70;
+    private double desiredDist = 140;
+    private double maxDist = 145;
 
     private ShootingComponent shooting;
 
@@ -24,7 +24,7 @@ public class Nerd extends Enemy {
         super(startpos,
             Vector2D.one(),
             new AABB(Vector2D.one(),startpos, 16, 16),
-            10,
+            45,
             50
         );
         shooting = new ShootingComponent(new WeaponStats(1, 70, 1), Team.ENEMY);
@@ -50,16 +50,16 @@ public class Nerd extends Enemy {
         double dist = getPlayerDiff().getLength();
 
         if (currentState instanceof ChaseState) {
-            // Sluta jaga när den kommit in på önskat avstånd
+
             if (dist <= desiredDist) {
                 currentState = new IdleState();
             }
         } else if (currentState instanceof FleeState) {
-            // Sluta backa när den kommit ut till önskat avstånd
+
             if (dist >= desiredDist) {
                 currentState = new IdleState();
             }
-        } else { // t.ex. IdleState
+        } else {
             if (dist > maxDist) {
                 currentState = new ChaseState();
             } else if (dist < minDist) {
@@ -67,7 +67,7 @@ public class Nerd extends Enemy {
             }
         }
 
-        // Skjut när spelaren är inom skjutavstånd (t.ex. under maxDist)
+
         if (dist <= maxDist) {
             shooting.shoot(position, player.position);
         }
