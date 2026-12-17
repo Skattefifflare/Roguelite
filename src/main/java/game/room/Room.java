@@ -9,11 +9,9 @@ import game.enemies.Enemy;
 import game.enemies.EnemyTypes;
 import game.projectile.BulletPool;
 import graphics.Texture;
+import input.InputFacade;
+import input.KeyActions;
 import physics.collision.CollisionSystem;
-import java.util.*;
-import game.enemies.*;
-import game.projectile.*;
-import input.*;
 import physics.collision.rules.BulletStrategy;
 import physics.collision.rules.SolidStrategy;
 import utils.ScreenSize;
@@ -32,7 +30,7 @@ public class Room extends GameObject {
     private ArrayList<Obstacle> obstacles;
     private ArrayList<Enemy>    enemies;
     private Player              player;
-    private final List<Living> living;
+    private final List<Living>  living;
 
     private BulletPool pool;
 
@@ -145,15 +143,6 @@ public class Room extends GameObject {
        }
 
         cs.update();
-
-        /*
-        for (var bullet : new ArrayList<>(pool.getActive())){
-            bullet.update(delta);
-            for (var e : enemies) {
-                cs.BulletCollision(bullet, e);
-            }
-        }
-        */
     }
 
 
