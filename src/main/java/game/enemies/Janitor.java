@@ -17,7 +17,7 @@ public final class Janitor extends Enemy{
         super(
             startpos,
             Vector2D.one(),
-            new AABB(Vector2D.one(),startpos.x, startpos.y, 20, 32),
+            new AABB(Vector2D.one(),startpos, 20, 32, new Vector2D(12,0)),
             8,
             50
         );

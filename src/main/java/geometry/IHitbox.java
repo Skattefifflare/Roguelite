@@ -15,12 +15,7 @@ public interface IHitbox {
         //Hitbox, point intersection
         boolean contains(Vector2D point);
 
-        //overloads for double dispatch
-        public boolean intersect(IHitbox other);
         public boolean intersect(AABB other);
-        public boolean intersect(Circle other);
-
-
         public void setPosition(Vector2D oPos);
 
 }

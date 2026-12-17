@@ -13,7 +13,7 @@ public class ObstacleFactory{
             texture, 
             position, 
             Vector2D.one(), 
-            new AABB(Vector2D.one(), position.x,position.y, 48, 46)
+            new AABB(Vector2D.one(),position, 48, 46)
         );
     }
 }

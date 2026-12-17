@@ -38,10 +38,10 @@ public class Room extends GameObject {
     private List <AABB> setWalls(){
         
         return List.of(
-            new AABB(scale, new Vector2D(-32,0), width, 5), //TOP
-            new AABB(scale, new Vector2D(-32,0), 5, height), //LEFT
-            new AABB(scale, new Vector2D(width,0), 5, height), //RIGHT
-            new AABB(scale, new Vector2D(0, height + 32 ), width, 5)//BOT
+            new AABB(Vector2D.one(),Vector2D.zero(), width, TILE_SIZE, new Vector2D(-TILE_SIZE,TILE_SIZE)), //TOP
+            new AABB(Vector2D.one(),Vector2D.zero() ,TILE_SIZE, height + TILE_SIZE,new Vector2D(-TILE_SIZE,0)), //LEFT
+            new AABB(Vector2D.one(),Vector2D.zero(), TILE_SIZE, height + TILE_SIZE, new Vector2D(width,0)), //RIGHT
+            new AABB(Vector2D.one(),Vector2D.zero(), width, TILE_SIZE, new Vector2D(0,height + TILE_SIZE))//BOT
         );
     }
 

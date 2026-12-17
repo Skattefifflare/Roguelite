@@ -23,7 +23,7 @@ public class Nerd extends Enemy {
     public Nerd(Vector2D startpos) {
         super(startpos,
             Vector2D.one(),
-            new AABB(Vector2D.one(),startpos.x, startpos.y, 16, 16),
+            new AABB(Vector2D.one(),startpos, 16, 16),
             10,
             50
         );
