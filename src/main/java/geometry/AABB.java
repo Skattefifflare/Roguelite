@@ -2,8 +2,12 @@ package geometry;
 import utils.Vector2D;
 
 
-//offset, scale, something more? we will see?
-//Clean up this mess
+/**
+ * Class for square HitBox
+ * used for all areas where we need to detect things on screen
+ * 
+ * @author Jonathan Gustafsson
+ */
 
 public final class AABB implements IHitbox{
     public double x,y,w,h;

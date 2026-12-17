@@ -38,10 +38,10 @@ public class Room extends GameObject {
     private List <AABB> setWalls(){
         
         return List.of(
-            new AABB(Vector2D.one(),Vector2D.zero(), width, TILE_SIZE, new Vector2D(-TILE_SIZE,TILE_SIZE)), //TOP
+            new AABB(Vector2D.one(),Vector2D.zero(), width + TILE_SIZE, TILE_SIZE, new Vector2D(-TILE_SIZE,TILE_SIZE)), //TOP
             new AABB(Vector2D.one(),Vector2D.zero() ,TILE_SIZE, height + TILE_SIZE,new Vector2D(-TILE_SIZE,0)), //LEFT
             new AABB(Vector2D.one(),Vector2D.zero(), TILE_SIZE, height + TILE_SIZE, new Vector2D(width,0)), //RIGHT
-            new AABB(Vector2D.one(),Vector2D.zero(), width, TILE_SIZE, new Vector2D(0,height + TILE_SIZE))//BOT
+            new AABB(Vector2D.one(),Vector2D.zero(), width + TILE_SIZE, TILE_SIZE, new Vector2D(0,height + TILE_SIZE))//BOT
         );
     }
 
@@ -122,7 +122,6 @@ public class Room extends GameObject {
             var newEnemy = enemy.getType().getDeclaredConstructor(Vector2D.class).newInstance(spawn);
             addChild(newEnemy);
             enemies.add(newEnemy);
-            //TODO: ugly hack fix
             living.add(newEnemy);
         } catch (ReflectiveOperationException e) {
             throw new RuntimeException(e);

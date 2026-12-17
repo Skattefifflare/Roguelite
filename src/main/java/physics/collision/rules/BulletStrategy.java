@@ -8,6 +8,16 @@ import game.projectile.BulletPool;
 import game.room.Obstacle;
 import geometry.AABB;
 
+/**
+ *  Strategy for Bullet Collisions
+ * checks and handles collisions between:
+ * Bullet and Solid objects
+ * Bullet and living objects
+ *
+ * 
+ * @author Jonathan Gustafsson
+ */
+
 public class BulletStrategy implements CollisionStrategy {
     private final List<Bullet> bullets;
     private final List<Living> living;
