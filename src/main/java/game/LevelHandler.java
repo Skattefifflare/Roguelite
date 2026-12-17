@@ -117,6 +117,7 @@ public final class LevelHandler {
     }
 
     private void loadRoom() {
+        fadetime = 0;
         if (room != null) {
             rh.dequeue(room);
         }
@@ -175,8 +176,10 @@ public final class LevelHandler {
         player.forceMove(delta);
     }
 
-    private boolean exitRoom(double delta) {
-        if (player.position.x > room.width) {
+    double fadetime;
+    private boolean exitRoom(double delta) { 
+        fadetime+=delta;
+        if (fadetime>1.1){
             return true;
         }
         player.forceMove(delta);
