@@ -43,13 +43,13 @@ public class Game {
             ScreenSize.init(gd);
         });
         
-        lh = new LevelHandler(rh);
+        lh = new LevelHandler(rh, this::openMainMenu);
+        pauseMenu = new PauseMenu(this::resume, this::mainMenu);
+       
         InputHandler.bindkey("ESCAPE", KeyActions.pause);
 
-        menu = new MainMenu(this::start);
-        rh.queue(menu);
-
-        pauseMenu = new PauseMenu(this::resume, this::mainMenu);
+        openMainMenu();
+        
     }
 
     public void run() {
@@ -75,13 +75,22 @@ public class Game {
     private void mainMenu(){
         
     }
+    public void openMainMenu(){
+        started = false;
+        if (menu == null) {
+            menu = new MainMenu(this::start);
+            rh.queue(menu);
+        }
+    }
+
 
     private void update(double delta) {
+        InputHandler.takeSnapshot();
+        MouseHandler.takeSnapshot();
+
     if (!started) {
         menu.update(delta);
 
-        InputHandler.takeSnapshot();
-        MouseHandler.takeSnapshot();
     } else {
         if (menu != null) {
             rh.dequeue(menu);
@@ -92,18 +101,12 @@ public class Game {
             if (InputFacade.justpressed(KeyActions.pause)) resume();
             else pauseMenu.update(delta);
 
-            InputHandler.takeSnapshot();
-            MouseHandler.takeSnapshot();
         } else if (InputFacade.justpressed(KeyActions.pause)) {
             pause();
 
-            InputHandler.takeSnapshot();   
-            MouseHandler.takeSnapshot();
         } else {
             lh.update(delta);              
             }
-        } else {
-            lh.update(delta);
         }
     }
 
