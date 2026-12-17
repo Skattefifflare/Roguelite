@@ -24,7 +24,7 @@ class MouseState {
 
     MouseState carryOver() {
         MouseState n = new MouseState();
-        n.pos = new Vector2D(pos.x, pos.y);
+        n.pos = pos;
 
         buttonMap.forEach((key, value) -> {
             MouseButtonState state = n.buttonMap.get(key);

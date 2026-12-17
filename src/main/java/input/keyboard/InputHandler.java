@@ -1,4 +1,4 @@
-package input;
+package input.keyboard;
 import javax.swing.*;
 import java.util.EnumMap;
 import java.util.Map;

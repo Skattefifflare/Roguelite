@@ -3,6 +3,7 @@ import javax.swing.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseWheelEvent;
+import utils.Vector2D;
 
 
 public class MouseHandler extends MouseAdapter {
@@ -39,8 +40,7 @@ public class MouseHandler extends MouseAdapter {
     }
 
     private void updatePosition(MouseEvent event){
-        asyncState.pos.x = event.getX();
-        asyncState.pos.y = event.getY();
+        asyncState.pos = new Vector2D(event.getX(), event.getY());
     }
 
 

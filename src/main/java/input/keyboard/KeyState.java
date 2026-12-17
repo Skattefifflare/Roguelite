@@ -1,4 +1,4 @@
-package input;
+package input.keyboard;
 
 class KeyState {
     public boolean pressed,justpressed,justreleased;

@@ -1,6 +1,8 @@
-package input;
+package input.keyboard;
 import java.util.EnumMap;
 import java.util.Map;
+
+import input.keyboard.KeyState;
 
 
 public class InputFacade {

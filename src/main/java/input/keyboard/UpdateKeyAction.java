@@ -1,4 +1,4 @@
-package input;
+package input.keyboard;
 import java.awt.event.ActionEvent;
 import javax.swing.*;
 
