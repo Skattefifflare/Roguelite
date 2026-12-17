@@ -72,8 +72,23 @@ public class Game {
     rh.queue(pauseMenu);
     paused = true;
     }
-    private void mainMenu(){
-        
+    private void mainMenu() {
+    rh.dequeue(pauseMenu);
+    paused = false;
+    started = false;
+    if (menu != null) {
+        rh.dequeue(menu);
+    }
+    menu = new MainMenu(this::resumeLevel, this::start);
+    rh.queue(menu);
+}
+
+private void resumeLevel() {
+    if (menu != null) {
+        rh.dequeue(menu);
+        menu = null;
+    }
+    started = true;
     }
     public void openMainMenu(){
         started = false;
