@@ -5,13 +5,13 @@ import utils.Vector2D;
 
 public final class Janitor extends Enemy{
 
-    private double attackRadius = 20;
+    private double attackRadius = 15;
     private double chaseRadius = 700;
 
     public Janitor(Vector2D startpos){
         super(
             startpos,
-            Vector2D.one(),
+            new Vector2D(0.5, 0.5),
             8,
             50
         );
