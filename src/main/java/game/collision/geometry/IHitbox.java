@@ -6,9 +6,6 @@ import utils.Vector2D;
  * IHitbox
  * Interface for game Hitboxes
  * 
- * provides requirements for methods needed by a hitbox.
- * 
- * 
  * 
  * @author Jonathan Gustafsson
  */
