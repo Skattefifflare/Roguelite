@@ -23,9 +23,9 @@ public class Nerd extends Enemy {
     public Nerd(Vector2D startpos) {
         super(startpos,
             Vector2D.one(),
-            new AABB(Vector2D.one(),startpos, 16, 16),
-            10,
-            50
+            new AABB(Vector2D.one(),startpos, 32, 32),
+            25,
+            60
         );
         shooting = new ShootingComponent(new WeaponStats(1, 70, 1), Team.ENEMY);
         animations = new EnumMap<>(Map.of(

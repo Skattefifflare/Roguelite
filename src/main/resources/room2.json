@@ -5,18 +5,18 @@
     "objects": [
         {
             "type": "janitor",
-            "x": 9,
-            "y": 4
+            "x": 7,
+            "y": 6
         },
         {
             "type": "janitor",
             "x": 8,
-            "y": 4
+            "y": 6
         },
         {
             "type": "nerd",
             "x": 4,
-            "y": 5
+            "y": 7
         },
 
         {
@@ -27,7 +27,7 @@
         {
             "type": "janitor",
             "x": 6,
-            "y": 4
+            "y": 6
         },
         {
             "type":"desk",
