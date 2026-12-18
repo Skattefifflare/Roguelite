@@ -5,17 +5,22 @@ import game.objects.Hearts;
 
 public class LevelHandler {
 
-    private Room room;
+    private Room    room;
+    private int     roomIndex;
 
-    private Player player;
-    private Hearts hearts;
+    private FadeToBlack fade = new FadeToBlack(1);
+
+    private Player  player;
+    private Hearts  hearts;
 
 
     public LevelHandler(Player player){
         this.player = player;
         hearts = new Hearts();
+
+
     }
-    
+
     public void update(double delta){
         hearts.setHp(player.getHp());
     }
