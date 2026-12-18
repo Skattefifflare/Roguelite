@@ -10,27 +10,12 @@
     },
     {
       "type": "desk",
-      "x": 3,
-      "y": 2
-    },
-    {
-      "type": "desk",
       "x": 2,
       "y": 5
     },
     {
       "type": "desk",
-      "x": 3,
-      "y": 5
-    },
-    {
-      "type": "desk",
       "x": 7,
-      "y": 2
-    },
-    {
-      "type": "desk",
-      "x": 8,
       "y": 2
     },
     {
@@ -39,19 +24,14 @@
       "y": 5
     },
     {
-      "type": "desk",
-      "x": 8,
-      "y": 5
+      "type": "janitor",
+      "x": 5,
+      "y": 3
     },
     {
       "type": "janitor",
       "x": 5,
-      "y": 2
-    },
-    {
-      "type": "janitor",
-      "x": 5,
-      "y": 5
+      "y": 7
     },
     {
       "type": "nerd",
