@@ -10,7 +10,7 @@ import utils.Vector2D;
  */
 
 
-public class AABB extends IHitbox{
+public class AABB implements IHitbox{
     private double x,y,w,h; 
     private final double pivotX,pivotY;
     private double offsetX,offsetY;
@@ -40,11 +40,13 @@ public class AABB extends IHitbox{
     public double right() {return x + w;}
 
 
+    @Override
     public void setPosition(Vector2D Opos){
         this.x = Opos.x() - pivotX + offsetX;
         this.y = Opos.y() - pivotY + offsetY;
     }
 
+    @Override
     public boolean intersect(AABB other){
         return this.left() < other.right() &&
         this.right() > other.left() &&
@@ -53,6 +55,7 @@ public class AABB extends IHitbox{
     }
 
 
+    @Override
     public boolean contains(Vector2D point){
         return point.x() >= x && point.x() < right()
         && point.y() >= y && point.y() < bottom();
