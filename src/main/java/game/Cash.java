@@ -15,7 +15,7 @@ public class Cash extends Entity {
         super(
                 position,
                 new Vector2D(2, 2),
-                new AABB(1, position.x, position.y, 32, 32)
+                new AABB(Vector2D.one(), position, 32, 32)
         );
         this.value = value;
         this.cashTexture = new CashTexture("coin");
