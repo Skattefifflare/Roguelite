@@ -7,6 +7,7 @@ import java.io.*;
 import java.util.Optional;
 
 public final class RoomParser {
+    /*
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
     public Optional<Room> getRoom(int index) {
@@ -36,4 +37,6 @@ public final class RoomParser {
         }
         return room;
     }
+    */
+    
 }

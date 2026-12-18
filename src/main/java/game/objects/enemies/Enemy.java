@@ -32,7 +32,10 @@ public abstract class Enemy extends Living {
         healthbar = new Healthbar(new Vector2D(0, 0), hp);
         addChild(healthbar);
     }
+    
     public void bind(RoomContext context){this.context = context;}
+    public Vector2D DistToPlayer(){ return context.playerCenter().subtract(position); }
+    public void flip(boolean flipped){animations.get(currentAnimation).horizontalFlip = flipped;}
 
     public void update(double delta){
         if (currentState != previousState){

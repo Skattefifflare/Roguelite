@@ -8,9 +8,12 @@ import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 import input.keyboard.InputHandler;
 import input.mouse.MouseFacade;
+import game.GameHandler;
 
 public class Game {
-    private RenderHandler rh;
+    private RenderHandler   rh;
+    private GameHandler     gh;
+    
 
     public Game() throws InterruptedException, InvocationTargetException {
         System.setProperty("sun.java2d.opengl", "false");
@@ -31,14 +34,16 @@ public class Game {
  
         InputHandler.init(rh.getPanel());
         MouseHandler.init(rh.getPanel());
-        //MouseFacade.setViewTransform(rh::screenToView);       
+        //MouseFacade.setViewTransform(rh::screenToView); 
+         
+        gh = new GameHandler(rh);      
     }
     
     private void update(double delta) {
         InputHandler.takeSnapshot();
         MouseHandler.takeSnapshot();
 
-        // TODO: entry point
+        gh.update(delta);
     }
 
     public void gameLoop() {

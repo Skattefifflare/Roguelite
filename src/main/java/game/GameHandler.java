@@ -24,6 +24,9 @@ public class GameHandler {
     public GameHandler(RenderHandler renderHandler){
         this.renderHandler = renderHandler;
         setKeyBinds();
+
+        bg = new RoomBackground(32, 12, 6, 2);
+        renderHandler.queue(bg);
     }
 
     

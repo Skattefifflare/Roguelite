@@ -1,53 +1,40 @@
-package game.enemies;
-
+package game.objects.enemies;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-
-import game.projectile.ShootingComponent;
-import game.projectile.Team;
-import game.projectile.WeaponStats;
-import geometry.AABB;
+import game.shooting.*;
 import graphics.Sprite;
 import graphics.Texture;
 import utils.Vector2D;
 
 public class Nerd extends Enemy {
 
-    private double minDist = 50;     // För nära -> backa (valfritt)
+    private double minDist = 50;      // För nära -> backa (valfritt)
     private double desiredDist = 110; // Lagom avstånd -> sluta jaga / sluta backa
-    private double maxDist = 110;     // För långt bort -> börja jaga
+    private double maxDist = 110;     // För långt bort -> börja jaga //TODO: why are these two the same?
 
-    private ShootingComponent shooting;
+    //private ShootingComponent shooting;
 
     public Nerd(Vector2D startpos) {
-        super(startpos,
-            Vector2D.one(),
-            new AABB(Vector2D.one(),startpos, 16, 16),
-            10,
-            50
-        );
-        shooting = new ShootingComponent(new WeaponStats(1, 70, 1), Team.ENEMY);
+        super(startpos, 10, 50);
+        
+        //shooting = new ShootingComponent(new WeaponStats(1, 70, 1), Team.ENEMY);
+        
         animations = new EnumMap<>(Map.of(
-                EnemyAnimation.idle, new Sprite("EnimyIdle", 32, 32, 4, 0.2),
-                EnemyAnimation.run, new Sprite("EnimyRunning", 32, 32, 6, 0.2)
+                EnemyAnimation.idle, new Sprite("EnimyIdle",    32, 4, 0.2),
+                EnemyAnimation.run,  new Sprite("EnimyRunning", 32, 6, 0.2)
         ));
     }
 
-    @Override
-    protected final void queueTextures(List<Texture> out) {
-        out.add(animations.get(currentAnimation).getCurrentFrame());
-    }
-
-    @Override
     public void update(double delta) {
-        if (player == null) {
+        
+        if (!context.enemiesActive()) {
             super.update(delta);
-            shooting.update(delta);
+            //shooting.update(delta);
             return;
         }
 
-        double dist = getPlayerDiff().getLength();
+        double dist = playerDistance().getLength();
 
         if (currentState instanceof ChaseState) {
             // Sluta jaga när den kommit in på önskat avstånd
@@ -69,10 +56,10 @@ public class Nerd extends Enemy {
 
         // Skjut när spelaren är inom skjutavstånd (t.ex. under maxDist)
         if (dist <= maxDist) {
-            shooting.shoot(position, player.position);
+            //shooting.shoot(position, player.position);
         }
 
         super.update(delta);
-        shooting.update(delta);
+        //shooting.update(delta);
     }
 }

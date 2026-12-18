@@ -10,11 +10,7 @@ public final class Janitor extends Enemy{
     private double chaseRadius = 700;
 
     public Janitor(Vector2D startpos){
-        super(
-            startpos,
-            8,
-            50
-        );
+        super(startpos, 8, 50);
         
         animations = new EnumMap<>(Map.of(
             EnemyAnimation.idle,    new Sprite("Enemy/Janitor/JanitorIdlefr",   32, 5, 0.2 ),

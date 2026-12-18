@@ -13,12 +13,12 @@ public final class RoomBackground extends GameObject {
     
     private static final int WALL_ROWS = 3;
 
-    RoomBackground(int tileSize, int width, int height, int tier) {
+    public RoomBackground(int tileSize, int width, int height, int tier) {
         super(Vector2D.zero());
         
-        var floor  = ImageLoader.loadImage("office/floors/floor"   + tier + ".png");
-        var wall   = ImageLoader.loadImage("office/walls/wall"     + tier + ".png");
-        var window = ImageLoader.loadImage("office/windows/window" + tier + ".png");
+        var floor  = ImageLoader.loadImage("office/floors/floor"   + tier);
+        var wall   = ImageLoader.loadImage("office/walls/wall"     + tier);
+        var window = ImageLoader.loadImage("office/windows/window" + tier);
 
         var background = new BufferedImage(
             width * tileSize, 
