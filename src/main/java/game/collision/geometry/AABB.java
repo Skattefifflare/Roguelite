@@ -4,7 +4,7 @@ import utils.Vector2D;
 
 /**
  * Class for square HitBox
- * used for all areas where we need to detect things on screen
+ * used for all areas where we need to detect things on screen.
  * 
  * @author Jonathan Gustafsson
  */
@@ -30,7 +30,7 @@ public class AABB implements IHitbox{
         this.pivotY = pivot.y();
         this.offsetX = offset.x();
         this.offsetY = offset.y();
-        setPosition(position);
+        setPosition(position); //sets the position
     }
 
     public double top() {return y;}
