@@ -18,23 +18,23 @@ public class GameHandler {
     private GameState currentState = GameState.MAIN_MENU;
     public void changeState(GameState newState){currentState = newState;}
 
-    RoomBackground bg;
-
     
     public GameHandler(RenderHandler renderHandler){
         this.renderHandler = renderHandler;
         setKeyBinds();
-
-        bg = new RoomBackground(32, 12, 6, 2);
-        renderHandler.queue(bg);
     }
 
     
 
-
+    // this is where ui should affect the game
     public void update(double delta){
         switch (currentState){
-            
+            case MAIN_MENU -> {
+                
+            }
+            case IN_GAME -> {
+                
+            }
         }
     }
 
