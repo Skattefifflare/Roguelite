@@ -35,7 +35,9 @@ public class Player extends Living {
             textures.get(currentSprite).horizontalFlip = false;
         }
 
-        // TODO: add move
+        if (direction.getLength() > 0){
+            position = position.add(direction.multiplied(speed*delta));
+        }
     }
 
     private Vector2D getDirection(){

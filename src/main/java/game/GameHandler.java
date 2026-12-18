@@ -3,6 +3,7 @@ import graphics.RenderHandler;
 import input.keyboard.InputHandler;
 import input.keyboard.KeyActions;
 import game.room.*;
+
 /**
  * this is the outermost layer of the game logic where changes are allowed. 
  * switching between parts of the
@@ -16,6 +17,9 @@ public class GameHandler {
     public enum GameState{MAIN_MENU, IN_GAME, PAUSE, GAME_OVER}
     private GameState currentState = GameState.MAIN_MENU;
     public void changeState(GameState newState){currentState = newState;}
+
+    RoomBackground bg;
+
     
     public GameHandler(RenderHandler renderHandler){
         this.renderHandler = renderHandler;

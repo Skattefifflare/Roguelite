@@ -4,7 +4,12 @@ import java.awt.image.*;
 import java.io.*;
 
 
-class ImageLoader {
+public class ImageLoader {
+
+    /**
+    * don't call this method unless you really need a BufferedImage.
+    * new Texture() is probably what you want to use instead.
+    */
     public static BufferedImage loadImage(String name) {
         try (var stream = ImageLoader.class.getResourceAsStream("/images/" + name + ".png")) { //to make path relative to ImageLoader
             if (stream == null) {
