@@ -1,4 +1,7 @@
 package game;
+import input.InputFacade;
+import graphics.Sprite;
+import input.KeyActions;
 import java.awt.Color;
 import java.util.List;
 
@@ -16,11 +19,12 @@ import input.mouse.MouseButtons;
 import input.mouse.MouseFacade;
 import utils.Vector2D;
 
-public class Player extends Living {
+public class Player extends Living implements PickupCollector{
     private Sprite spriteIdle;
     private Sprite spriteRun;
     private Sprite currentSprite;
-
+    private int cash;
+    private int maxHp = 3;
     private Texture text;
     private double speed;
 
@@ -30,7 +34,7 @@ public class Player extends Living {
     public Player(){
         super(new Vector2D(100,100), Vector2D.one(),new AABB(Vector2D.one(), new Vector2D(100,100),20 ,32, new Vector2D(6,0)), 3, Team.PLAYER);
         spriteIdle = new Sprite("PlayerIdle", 32, 32, 4, 0.2 );
-        
+
         spriteRun = new Sprite("PlayerRunnnig", 32, 32, 6, 0.2);
         currentSprite = spriteIdle;
 
@@ -48,6 +52,8 @@ public class Player extends Living {
         this.text.offset.y = -50.0;
     }
 
+
+
     @Override
     protected final void queueTextures(List<Texture> out) {
         out.add(currentSprite.getCurrentFrame());
@@ -62,6 +68,8 @@ public class Player extends Living {
             currentSprite = Sprite.play(delta, currentSprite, spriteIdle);
             return;
         }
+
+
         super.move(Vector2D.multiply(direction, speed), delta);
 
         if (direction.getLength() != 0) {currentSprite = Sprite.play(delta, currentSprite, spriteRun);}
@@ -75,17 +83,17 @@ public class Player extends Living {
 
 
         shooting.update(delta);
-        
+
         if (MouseFacade.clicked(MouseButtons.left)){
             shooting.shoot(position, screenToLocal.apply(MouseFacade.getMousePos()));
         }
     }
     private java.util.function.UnaryOperator<Vector2D> screenToLocal = v -> v;
-    
+
     public void setScreenToLocal(java.util.function.UnaryOperator<Vector2D> f) {
         screenToLocal = f;
     }
-    
+
     public void forceMove(double delta){
         currentSprite = Sprite.play(delta, currentSprite, spriteRun);
         super.move(Vector2D.multiply(new Vector2D(1, 0), speed/1.5), delta);
@@ -102,6 +110,23 @@ public class Player extends Living {
     public void forceWalk(double delta){
             position.x += 2;
             currentSprite = Sprite.play(delta, currentSprite, spriteRun);
+    }
+
+    public int getCash(){return cash;}
+
+    public void collectCoins(Cash cash) {
+        if (isDead() || cash == null || cash.isCollected()) {
+            return;
+        }
+
+        int value = cash.getValue();
+        if (value > 0) {
+            this.cash += value;
+            cash.collect();
+        }
+    }
+    public int getMaxHp() {
+        return this.maxHp;
     }
 
 }
